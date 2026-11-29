@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { renderEmailLayout } from "@/lib/messaging/emailLayout";
 import { campaignFooter } from "@/lib/server/messaging/templates";
 
-const LOCALES = ["en", "ru", "uk", "de", "es", "it", "ja", "ka", "pl", "ro"];
+const LOCALES = ["en", "ru", "uk", "de", "es", "it", "ja", "ka", "pl", "ro", "vi"];
 const DEEP_LINKS = ["", "home", "budgets", "autopilot", "forecast"];
 const KEY_STORAGE = "lumi-messaging-admin-key";
 

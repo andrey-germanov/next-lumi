@@ -1,4 +1,4 @@
-// Transactional / triggered email templates, in all 10 app locales.
+// Transactional / triggered email templates, in all 11 app locales.
 //
 //   welcome         — new account (daily cron, accounts created in the last 72 h)
 //   pro_started     — Adapty trial_started / subscription_started
@@ -10,7 +10,7 @@ import type { EmailContent } from "./email";
 import { APP_STORE_URL } from "../../constants";
 
 export type TemplateId = "welcome" | "pro_started" | "trial_cancelled";
-export const LOCALES = ["en", "ru", "uk", "de", "es", "it", "ja", "ka", "pl", "ro"] as const;
+export const LOCALES = ["en", "ru", "uk", "de", "es", "it", "ja", "ka", "pl", "ro", "vi"] as const;
 type Locale = (typeof LOCALES)[number];
 
 interface Localized {
@@ -33,6 +33,7 @@ const FOOTER: Record<Locale, { reason: string; unsubscribe: string }> = {
   ka: { reason: "ამ წერილს იღებთ, რადგან გაქვთ Lumi-ის ანგარიში.", unsubscribe: "გამოწერის გაუქმება" },
   pl: { reason: "Otrzymujesz tę wiadomość, ponieważ masz konto Lumi.", unsubscribe: "Wypisz się" },
   ro: { reason: "Primești acest e-mail pentru că ai un cont Lumi.", unsubscribe: "Dezabonare" },
+  vi: { reason: "Bạn nhận được email này vì bạn có tài khoản Lumi.", unsubscribe: "Hủy đăng ký nhận email" },
 };
 
 const TEMPLATES: Record<TemplateId, Record<Locale, Localized>> = {
@@ -87,6 +88,11 @@ const TEMPLATES: Record<TemplateId, Record<Locale, Localized>> = {
       body: "Îți mulțumim că ți-ai creat un cont Lumi!\n\nTrei lucruri de încercat la început:\n• Scanează un bon — Lumi recunoaște suma și categoria pentru tine.\n• Setează un buget lunar pentru categoria la care cheltui cel mai mult.\n• Adaugă widgetul Lumi pe ecranul principal ca să notezi o cheltuială din două atingeri.\n\nÎntrebări sau idei? Răspunde la acest e-mail.",
       cta: "Deschide Lumi",
     },
+    vi: {
+      subject: "Chào mừng bạn đến với Lumi",
+      body: "Cảm ơn bạn đã tạo tài khoản Lumi!\n\nBa điều nên thử đầu tiên:\n• Quét hóa đơn — Lumi tự nhận diện số tiền và danh mục giúp bạn.\n• Đặt ngân sách tháng cho danh mục bạn hay chi quá tay nhất.\n• Thêm tiện ích Lumi vào màn hình chính để ghi một khoản chi chỉ với hai chạm.\n\nCó câu hỏi hoặc ý tưởng? Chỉ cần trả lời email này.",
+      cta: "Mở Lumi",
+    },
   },
   pro_started: {
     en: {
@@ -139,6 +145,11 @@ const TEMPLATES: Record<TemplateId, Record<Locale, Localized>> = {
       body: "Lumi Pro este acum activ în contul tău.\n\nCe se deblochează:\n• Scanări nelimitate ale bonurilor cu AI\n• Bugete nelimitate\n• Prognoza cheltuielilor și compararea perioadelor\n• Sincronizare și backup în cloud între dispozitive\n\nPoți gestiona sau anula abonamentul oricând din setările App Store.",
       cta: "Deschide Lumi",
     },
+    vi: {
+      subject: "Lumi Pro đã được bật",
+      body: "Lumi Pro hiện đã kích hoạt trên tài khoản của bạn.\n\nNhững gì đã được mở khóa:\n• Quét hóa đơn bằng AI không giới hạn\n• Ngân sách không giới hạn\n• Dự báo chi tiêu và so sánh các kỳ\n• Đồng bộ đám mây và sao lưu giữa các thiết bị\n\nBạn có thể quản lý hoặc hủy gói đăng ký bất cứ lúc nào trong phần cài đặt App Store.",
+      cta: "Mở Lumi",
+    },
   },
   trial_cancelled: {
     en: {
@@ -180,6 +191,10 @@ const TEMPLATES: Record<TemplateId, Record<Locale, Localized>> = {
     ro: {
       subject: "O întrebare scurtă",
       body: "Ai dezactivat reînnoirea în perioada de probă Lumi Pro — nicio problemă, Pro rămâne activ până la finalul perioadei de probă.\n\nNe spui într-un rând ce ți-a lipsit sau ce nu a funcționat? Răspunde pur și simplu la acest e-mail — citim fiecare răspuns.",
+    },
+    vi: {
+      subject: "Một câu hỏi nhanh",
+      body: "Bạn đã tắt gia hạn trong thời gian dùng thử Lumi Pro — không sao cả, Pro vẫn hoạt động đến khi hết thời gian dùng thử.\n\nBạn có thể cho chúng tôi biết trong một dòng điều gì còn thiếu hoặc chưa ổn với bạn không? Chỉ cần trả lời email này — chúng tôi đọc mọi câu trả lời.",
     },
   },
 };

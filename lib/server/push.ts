@@ -117,6 +117,16 @@ const STRINGS: Record<string, Strings> = {
     group_deleted: "{actor} a șters grupul",
     more: " și încă {count}",
   },
+  vi: {
+    expense_added: "{actor} đã thêm “{title}” · {amount}",
+    expense_edited: "{actor} đã sửa “{title}”",
+    expense_deleted: "{actor} đã xóa “{title}”",
+    expense_restored: "{actor} đã khôi phục “{title}”",
+    settlement_added: "{actor} đã ghi nhận một khoản thanh toán · {amount}",
+    member_joined: "{actor} đã tham gia nhóm",
+    group_deleted: "{actor} đã xóa nhóm",
+    more: " và {count} mục khác",
+  },
 };
 
 const fill = (template: string, vars: Record<string, string | number>) =>

@@ -266,7 +266,7 @@ export interface UserProfile {
 
 export interface AppSettings {
   currency: CurrencySettings;
-  language: string; // 'en' | 'ru' | 'uk' | 'de' | 'es' | 'it' | 'ja' | 'pl' | 'ro'
+  language: string; // 'en' | 'ru' | 'uk' | 'de' | 'es' | 'it' | 'ja' | 'ka' | 'pl' | 'ro' | 'vi'
   theme: ThemePreference;
 }
 

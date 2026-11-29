@@ -4,10 +4,10 @@ import type { Locale } from "./i18n";
 
 // Invite/trip pages serve app users (any app language), so they keep locales
 // the marketing site no longer ships.
-export type GroupsLocale = Locale | "pl" | "ja" | "ka";
+export type GroupsLocale = Locale | "pl" | "ja" | "ka" | "vi";
 
 /** Intl tags for the group-only locales (site locales use INTL_LOCALE). */
-export const GROUPS_INTL: Partial<Record<GroupsLocale, string>> = { pl: "pl-PL", ja: "ja-JP", ka: "ka-GE" };
+export const GROUPS_INTL: Partial<Record<GroupsLocale, string>> = { pl: "pl-PL", ja: "ja-JP", ka: "ka-GE", vi: "vi-VN" };
 
 export interface GroupsCopy {
   getLumi: string;
@@ -254,6 +254,26 @@ const COPY: Record<GroupsLocale, GroupsCopy> = {
       copiedMessage: "შეტყობინება კოპირებულია", disabledTitle: "ბმული აღარ არის აქტიური", disabledBody: "სთხოვეთ ჯგუფის მფლობელს ახალი ბმული.",
       ctaTitle: "გსურთ თავად დაამატოთ ხარჯები?", ctaBody: "დააინსტალირეთ Lumi და სთხოვეთ ჯგუფში მოწვევა.",
       former: "გავიდა", viewOnly: "მხოლოდ ნახვა", noExpenses: "ხარჯები ჯერ არ არის",
+    },
+  },
+  vi: {
+    getLumi: "Tải Lumi", appStore: "App Store",
+    invite: {
+      eyebrow: "Lời mời", title: "{owner} mời bạn tham gia", members: "{count} thành viên", openInApp: "Mở trong Lumi",
+      howTitle: "Bạn chưa có Lumi?", step1: "Cài Lumi từ App Store.",
+      step2: "Quay lại trang này và chạm “Mở trong Lumi”.", codeLabel: "Hoặc nhập mã này trong Lumi → Chia hóa đơn",
+      copy: "Sao chép mã", copied: "Đã sao chép", invalidTitle: "Lời mời này không còn hiệu lực",
+      invalidBody: "Hãy xin người đã mời bạn một liên kết mới.", full: "Nhóm này đã đủ thành viên.",
+      metaDescription: "{owner} mời bạn cùng chia chi tiêu cho “{group}” trên Lumi.",
+    },
+    trip: {
+      eyebrow: "Chi tiêu chung", totalSpent: "Tổng đã chi", updated: "Cập nhật {time}", whoPays: "Ai trả cho ai",
+      allSettled: "Mọi người đã thanh toán xong", balances: "Số dư", expenses: "Khoản chi", paidBy: "{name} đã trả",
+      payment: "{from} đã trả cho {to}", refund: "Hoàn tiền", youOwe: "{name}, bạn nợ {amount}", youAreOwed: "{name}, bạn được nợ {amount}",
+      youSettled: "{name}, bạn đã thanh toán xong", tellPaid: "Báo là mình đã trả", paidMessage: "Mình đã trả {amount} cho “{group}” 👌",
+      copiedMessage: "Đã sao chép tin nhắn", disabledTitle: "Liên kết này không còn hoạt động", disabledBody: "Hãy xin chủ nhóm một liên kết mới.",
+      ctaTitle: "Bạn muốn tự thêm khoản chi?", ctaBody: "Cài Lumi và xin lời mời vào nhóm.",
+      former: "đã rời", viewOnly: "Chỉ xem", noExpenses: "Chưa có khoản chi nào",
     },
   },
 };

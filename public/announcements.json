@@ -74,6 +74,12 @@
           "subtitle": "Orice card, fără tastare. Șterge întâi automatizarea veche Apple Pay.",
           "body": "Pe iOS 27 Lumi înregistrează o cheltuială imediat ce sosește notificarea de plată a băncii — cu orice card, nu doar Apple Pay. Configurează din Setări → Notificări bancare.\n\nImportant: șterge întâi automatizarea veche Lumi pentru Apple Pay — cea care pornește când plătești cu Wallet, indiferent pe ce versiune iOS ai configurat-o (Scurtături → Automatizare → glisează la stânga → Șterge). Cea nouă o înlocuiește, altfel plățile cu Apple Pay se vor înregistra de două ori. Back Tap rămâne cum este.",
           "cta": "Configurează"
+        },
+        "vi": {
+          "title": "iOS 27: ghi chi tiêu từ thông báo ngân hàng",
+          "subtitle": "Mọi loại thẻ, tự động ghi lại. Trước tiên hãy xóa mục tự động hóa Apple Pay cũ.",
+          "body": "Trên iOS 27, Lumi ghi khoản chi ngay khi thông báo mua hàng từ ngân hàng của bạn đến — với mọi loại thẻ, không chỉ Apple Pay. Thiết lập trong Cài đặt → Thông báo ngân hàng.\n\nQuan trọng: trước tiên hãy xóa mục tự động hóa Lumi cũ cho Apple Pay — mục chạy khi bạn thanh toán bằng Ví, dù bạn đã thiết lập nó trên phiên bản iOS nào (Phím tắt → Tự động hóa → vuốt sang trái → Xóa). Mục mới sẽ thay thế mục cũ, nếu không các giao dịch Apple Pay sẽ bị ghi hai lần. Giữ nguyên Chạm vào mặt sau.",
+          "cta": "Thiết lập"
         }
       }
     },
@@ -147,6 +153,12 @@
           "subtitle": "Застосунок від команди Lumi",
           "body": "Нагадування про прийом ліків і щоденник самопочуття під час курсу, зокрема антидепресантів. Перед візитом до лікаря можна зібрати історію курсу.",
           "cta": "Переглянути в App Store"
+        },
+        "vi": {
+          "title": "Một người bạn của Lumi: Kurso",
+          "subtitle": "Ứng dụng từ đội ngũ Lumi",
+          "body": "Nhắc uống thuốc và nhật ký sức khỏe tinh thần trong suốt liệu trình, kể cả thuốc chống trầm cảm. Trước khi đi khám, bạn có thể tổng hợp lại lịch sử liệu trình.",
+          "cta": "Xem trên App Store"
         }
       }
     },
@@ -219,6 +231,12 @@
           "subtitle": "Запитайте ШІ про свої гроші - він відповість вашими цифрами.",
           "body": "Підключіть Lumi до Claude і питайте: «Як відкладати на 15% більше щомісяця?» або «Які підписки можна скасувати?». Claude бачить ваші витрати, бюджети й цілі та відповідає реальними цифрами.\n\nЯк підключити:\n1. У Claude відкрийте Налаштування → Конектори → Додати власний конектор\n2. Вставте: https://lumi.herman-apps.com/api/mcp\n3. Увійдіть в акаунт Lumi та дозвольте доступ на читання\n\nЛише читання - нічого не можна змінити. Працює також з ChatGPT і будь-яким MCP-агентом. Доступно в Lumi Pro.",
           "cta": "Читати в Telegram"
+        },
+        "vi": {
+          "title": "Lumi giờ đã hoạt động với Claude",
+          "subtitle": "Hỏi AI về tiền của bạn - AI trả lời bằng số liệu thật của bạn.",
+          "body": "Kết nối Lumi với Claude và hỏi những câu như \"Làm sao để mỗi tháng tiết kiệm thêm 15%?\" hoặc \"Tôi có thể hủy những khoản đăng ký nào?\". Claude đọc chi tiêu, ngân sách và mục tiêu của bạn rồi trả lời bằng số liệu thực tế.\n\nCách kết nối:\n1. Trong Claude, mở Cài đặt → Trình kết nối → Thêm trình kết nối tùy chỉnh\n2. Dán: https://lumi.herman-apps.com/api/mcp\n3. Đăng nhập bằng tài khoản Lumi và cho phép quyền đọc\n\nChỉ đọc - không thể thay đổi gì. Cũng hoạt động với ChatGPT và mọi tác nhân MCP. Có trong Lumi Pro.",
+          "cta": "Đọc trên Telegram"
         }
       }
     },
@@ -291,6 +309,12 @@
           "subtitle": "3 варіанти, один голос - ваша думка важлива.",
           "body": "Ми оновлюємо іконку застосунку Lumi і не можемо обрати між трьома варіантами: сейф, гаманець і скарбничка.\n\nВаша думка для нас дуже важлива - ви бачите її на екрані щодня. Відкрийте наш Telegram-канал і проголосуйте за улюблену.",
           "cta": "Голосувати в Telegram"
+        },
+        "vi": {
+          "title": "Giúp chúng tôi chọn biểu tượng mới cho Lumi",
+          "subtitle": "3 lựa chọn, một lá phiếu - ý kiến của bạn rất quan trọng.",
+          "body": "Chúng tôi đang làm mới biểu tượng ứng dụng Lumi và chưa thể chọn giữa ba phương án: két sắt, ví tiền và heo đất.\n\nÝ kiến của bạn là quan trọng nhất - chính bạn là người nhìn thấy nó trên màn hình chính mỗi ngày. Hãy mở kênh Telegram của chúng tôi và bình chọn cho phương án bạn thích.",
+          "cta": "Bình chọn trên Telegram"
         }
       }
     },
@@ -363,6 +387,12 @@
           "subtitle": "Якщо у вас є друзі на Android - кличте!",
           "body": "У Lumi з'явилася версія для Android - з тим самим дизайном і функціями, що й на iOS.\n\nЯкщо ваші друзі чи близькі користуються Android, надішліть їм посилання. Усі подробиці - у нашому Telegram-каналі.",
           "cta": "Детальніше"
+        },
+        "vi": {
+          "title": "Lumi sắp có mặt trên Android",
+          "subtitle": "Bạn bè dùng Android? Mời họ ngay!",
+          "body": "Lumi giờ đã có phiên bản Android - với cùng thiết kế và tính năng như bạn đã quen trên iOS.\n\nNếu bạn bè hoặc người thân dùng Android, hãy gửi cho họ đường dẫn. Mọi chi tiết có trên kênh Telegram của chúng tôi.",
+          "cta": "Đọc thêm"
         }
       }
     },
@@ -436,6 +466,12 @@
           "subtitle": "Вже налаштували? Все ок. Якщо ні - натисніть по нове посилання.",
           "body": "На iOS 27 для автообліку Apple Pay потрібне нове посилання для встановлення.\n\nНалаштували до оновлення на iOS 27? Все ок - він продовжить працювати, робити нічого не потрібно.\n\nЩе не налаштовували? Натисніть кнопку нижче, щоб отримати нове посилання.\n\nКнопка \"Додати шорткат\" у налаштуваннях поки відкриває старе посилання - те, що для версій нижче 27. Виправимо у вівторок.",
           "cta": "Отримати нове посилання"
+        },
+        "vi": {
+          "title": "Tự động ghi Apple Pay trên iOS 27",
+          "subtitle": "Đã thiết lập rồi? Mọi thứ ổn. Nếu chưa - chạm để lấy đường dẫn mới.",
+          "body": "Trên iOS 27, tính năng tự động ghi Apple Pay cần một đường dẫn thiết lập mới.\n\nBạn đã thiết lập trước khi cập nhật lên iOS 27? Mọi thứ vẫn ổn - tính năng tiếp tục hoạt động, bạn không cần làm gì.\n\nChưa thiết lập? Chạm vào nút bên dưới để lấy đường dẫn mới.\n\nNút \"Thêm phím tắt\" trong Cài đặt vẫn mở đường dẫn cũ, dành cho iOS dưới 27. Chúng tôi sẽ sửa vào thứ Ba.",
+          "cta": "Lấy đường dẫn mới"
         }
       }
     },
@@ -494,6 +530,11 @@
           "title": "Регулярні платежі під контролем",
           "subtitle": "Налаштовується одразу при створенні витрати чи доходу.",
           "body": "Позначте будь-яку операцію як повторювану одразу при додаванні — і Lumi заздалегідь підготує кожне майбутнє списання. Підтверджуйте або відхиляйте кожне — нічого не потрапить у бюджет без вашого відома."
+        },
+        "vi": {
+          "title": "Khoản thanh toán định kỳ, đã sắp xếp gọn",
+          "subtitle": "Thiết lập ngay khi bạn thêm khoản chi hoặc khoản thu.",
+          "body": "Đánh dấu bất kỳ khoản chi hay khoản thu nào là định kỳ ngay khi thêm, và Lumi sẽ xếp sẵn mọi lần tiếp theo trước khi đến hạn. Xác nhận hoặc từ chối từng khoản — không có gì được ghi lại mà bạn không biết."
         }
       }
     },
@@ -566,6 +607,12 @@
           "subtitle": "Разом вести бюджет — на 20% ефективніше.",
           "body": "Запросіть ще одну людину до свого Premium — це дешевше за дві окремі підписки. Кожна транзакція позначається іменем того, хто її додав, тож ви завжди знаєте, хто на що витратив, не питаючи.",
           "cta": "Увімкнути спільний доступ"
+        },
+        "vi": {
+          "title": "Chia sẻ Lumi với người ấy",
+          "subtitle": "Cùng nhau quản lý ngân sách giúp tăng 20% khả năng thành công.",
+          "body": "Mời thêm một người vào gói Premium của bạn — rẻ hơn hai gói đăng ký riêng lẻ. Mỗi giao dịch đều được gắn tên người đã thêm, nên bạn luôn biết ai đã chi gì mà không cần hỏi.",
+          "cta": "Bật Chia sẻ gia đình"
         }
       }
     },
@@ -640,6 +687,12 @@
           "subtitle": "Веб-версія вже доступна — ваші фінанси на великому екрані.",
           "body": "Увійдіть у той самий акаунт — і все синхронізується миттєво: транзакції, бюджети, цілі та аналітика. Додавайте витрати з ноутбука, переглядайте місяць на великих графіках і продовжуйте з того самого місця, де зупинилися на телефоні.",
           "cta": "Відкрити веб-версію"
+        },
+        "vi": {
+          "title": "Lumi giờ đã chạy trên trình duyệt",
+          "subtitle": "Phiên bản web đã ra mắt — tiền của bạn trên màn hình lớn.",
+          "body": "Đăng nhập bằng cùng tài khoản và mọi thứ đồng bộ tức thì: giao dịch, ngân sách, mục tiêu và phân tích. Thêm khoản chi từ máy tính, xem lại cả tháng trên biểu đồ kích thước lớn và tiếp tục ngay trên điện thoại từ chỗ bạn đã dừng.",
+          "cta": "Mở phiên bản web"
         }
       }
     },
@@ -714,6 +767,12 @@
           "subtitle": "Новини, оновлення та поради про гроші — з перших вуст.",
           "body": "Розповідаємо про нові функції ще до того, як вони потраплять у список оновлень, ділимося планами та публікуємо короткі гайди, як отримати від Lumi максимум. Запитання та ідеї вітаються в коментарях.",
           "cta": "Підписатися в Telegram"
+        },
+        "vi": {
+          "title": "Lumi giờ đã có kênh Telegram",
+          "subtitle": "Tin tức, cập nhật và mẹo quản lý tiền — từ nguồn đầu tiên.",
+          "body": "Chúng tôi đăng mọi tính năng mới trước khi chúng có trong nhật ký thay đổi, chia sẻ những gì đang làm tiếp theo và gửi các hướng dẫn ngắn để bạn dùng Lumi hiệu quả hơn. Câu hỏi và ý tưởng luôn được chào đón trong phần bình luận.",
+          "cta": "Theo dõi trên Telegram"
         }
       }
     }
