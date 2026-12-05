@@ -5,6 +5,7 @@
 // join one, happens here with the Admin SDK — clients can't write those fields
 // (firestore.rules). Expenses and activity are client-written.
 import { randomBytes } from "crypto";
+import { deleteSupportData } from "./support";
 import { FieldValue, Timestamp, type DocumentReference, type Firestore } from "firebase-admin/firestore";
 import { adminDb } from "./firebaseAdmin";
 import { HttpError } from "./http";
@@ -562,6 +563,7 @@ export async function cleanupAccount(uid: string) {
     }
   }
   await userGroupsRef(uid).delete();
+  await deleteSupportData(uid);
   return { cleaned: true };
 }
 

@@ -6,6 +6,7 @@
 import { cert, getApps, initializeApp, type App } from "firebase-admin/app";
 import { getAuth, type Auth } from "firebase-admin/auth";
 import { getFirestore, type Firestore } from "firebase-admin/firestore";
+import { getStorage } from "firebase-admin/storage";
 
 let app: App | undefined;
 
@@ -57,4 +58,10 @@ export function adminDb(): Firestore {
 
 export function adminAuth(): Auth {
   return getAuth(adminApp());
+}
+
+/** Default bucket of money-tracker-46f60 (support screenshots). */
+export function adminBucket() {
+  const name = process.env.FIREBASE_STORAGE_BUCKET?.trim() || "money-tracker-46f60.firebasestorage.app";
+  return getStorage(adminApp()).bucket(name);
 }
