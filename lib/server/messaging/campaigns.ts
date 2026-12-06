@@ -12,6 +12,7 @@ import { emailAudience, pushAudience, type AudienceFilter } from "./audience";
 import { sendEmails } from "./email";
 import { sendExpoPushes } from "./expoPush";
 import { campaignFooter } from "./templates";
+import { legacyConfigured, sendLegacyPush } from "./onesignal";
 
 /** Push deep links the app already routes (HomeScreen handleDeepLink). */
 export const DEEP_LINK_TARGETS = ["home", "budgets", "autopilot", "forecast"] as const;
@@ -26,6 +27,12 @@ export interface CampaignInput {
   subject?: string;
   /** Push body, or email body (plain text, blank line = new paragraph). */
   body: string;
+  /**
+   * Push only, default true: also reach installs that haven't migrated off
+   * OneSignal yet (old app versions). Expo then sends only to migrated
+   * installs, OneSignal only to the rest — one push per device.
+   */
+  legacy?: boolean;
   /** Push only: screen to open on tap. */
   deepLink?: (typeof DEEP_LINK_TARGETS)[number];
   /** Email only: optional button. */
@@ -54,6 +61,7 @@ export function parseCampaign(body: Record<string, unknown>): CampaignInput {
   const input: CampaignInput = { channel, body: text, audience, name: str(body.name, 120), dryRun: body.dryRun === true };
   if (channel === "push") {
     input.title = str(body.title, 120);
+    input.legacy = body.legacy !== false;
     const deepLink = body.deepLink;
     if (typeof deepLink === "string" && (DEEP_LINK_TARGETS as readonly string[]).includes(deepLink)) {
       input.deepLink = deepLink as CampaignInput["deepLink"];
@@ -76,11 +84,26 @@ export async function runCampaign(input: CampaignInput) {
   const db = adminDb();
 
   if (input.channel === "push") {
-    const targets = await pushAudience(input.audience);
-    if (input.dryRun) return { dryRun: true, recipients: targets.length };
+    const platforms = input.audience.platforms ?? [];
+    // Legacy OneSignal had working subscriptions on iOS only; test sends target our own uids.
+    const useLegacy =
+      input.legacy !== false &&
+      legacyConfigured() &&
+      !input.audience.uids?.length &&
+      (platforms.length === 0 || platforms.includes("ios"));
+    const targets = await pushAudience(input.audience, { onlyMigrated: useLegacy });
+    if (input.dryRun) {
+      return { dryRun: true, recipients: targets.length, legacy: useLegacy ? "not_counted" : "off" };
+    }
 
     const ref = db.collection("messagingCampaigns").doc();
-    await ref.set({ ...stripUndefined(input), status: "sending", recipients: targets.length, createdAt: FieldValue.serverTimestamp() });
+    await ref.set({
+      ...stripUndefined(input),
+      legacy: useLegacy,
+      status: "sending",
+      recipients: targets.length,
+      createdAt: FieldValue.serverTimestamp(),
+    });
     const result = await sendExpoPushes(
       targets.map((target) => ({
         tokenRef: target.ref,
@@ -93,12 +116,26 @@ export async function runCampaign(input: CampaignInput) {
         },
       })),
     );
-    await ref.update({ status: "sent", result, sentAt: FieldValue.serverTimestamp() });
-    return { id: ref.id, recipients: targets.length, ...result };
+    const legacyResult = useLegacy
+      ? await sendLegacyPush({
+          campaignId: ref.id,
+          name: input.name,
+          title: input.title,
+          body: input.body,
+          locales: input.audience.locales,
+        })
+      : null;
+    await ref.update({
+      status: "sent",
+      result: { ...result, legacy: legacyResult },
+      sentAt: FieldValue.serverTimestamp(),
+    });
+    return { id: ref.id, recipients: targets.length, ...result, legacy: legacyResult };
   }
 
-  const targets = await emailAudience(input.audience);
-  if (input.dryRun) return { dryRun: true, recipients: targets.length };
+  const stats = { noLocale: 0 };
+  const targets = await emailAudience(input.audience, stats);
+  if (input.dryRun) return { dryRun: true, recipients: targets.length, skippedNoLocale: stats.noLocale };
 
   const ref = db.collection("messagingCampaigns").doc();
   await ref.set({ ...stripUndefined(input), status: "sending", recipients: targets.length, createdAt: FieldValue.serverTimestamp() });

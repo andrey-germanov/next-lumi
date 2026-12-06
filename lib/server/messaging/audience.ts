@@ -23,6 +23,15 @@ export interface AudienceFilter {
   emails?: string[];
 }
 
+export interface PushAudienceOptions {
+  /**
+   * Only tokens written by the current app's pushTokenService (`lumiPush`).
+   * Those installs are tagged lumi_migrated in OneSignal; every other install
+   * is reached by the legacy OneSignal send instead, so nobody gets both.
+   */
+  onlyMigrated?: boolean;
+}
+
 export interface PushTarget {
   uid: string;
   token: string;
@@ -43,6 +52,7 @@ interface RawToken {
   locale?: unknown;
   language?: unknown;
   platform?: unknown;
+  lumiPush?: unknown;
   updatedAt?: Timestamp;
 }
 
@@ -50,7 +60,7 @@ const short = (value: unknown) => (typeof value === "string" && value ? value.sl
 const list = (values?: string[]) => (values ?? []).map((v) => v.trim()).filter(Boolean);
 
 /** All device tokens, freshest first, deduped by token. */
-async function allTokens(uids?: string[]): Promise<PushTarget[]> {
+async function allTokens(uids?: string[], options: PushAudienceOptions = {}): Promise<PushTarget[]> {
   const db = adminDb();
   const docs = uids?.length
     ? (
@@ -69,6 +79,8 @@ async function allTokens(uids?: string[]): Promise<PushTarget[]> {
     .filter((doc) => doc.ref.parent.parent?.parent.id === "users")
     .map((doc) => ({ doc, data: doc.data() as RawToken }))
     .filter(({ data }) => isExpoToken(data.token))
+    // Before dedupe: the same token may also sit in an unmarked devices doc.
+    .filter(({ data }) => !options.onlyMigrated || data.lumiPush === 1)
     .sort((a, b) => (b.data.updatedAt?.toMillis() ?? 0) - (a.data.updatedAt?.toMillis() ?? 0));
 
   const seen = new Set<string>();
@@ -88,11 +100,11 @@ async function allTokens(uids?: string[]): Promise<PushTarget[]> {
   return out;
 }
 
-export async function pushAudience(filter: AudienceFilter): Promise<PushTarget[]> {
+export async function pushAudience(filter: AudienceFilter, options: PushAudienceOptions = {}): Promise<PushTarget[]> {
   const locales = list(filter.locales);
   const platforms = list(filter.platforms);
   const uids = list(filter.uids);
-  return (await allTokens(uids.length ? uids : undefined)).filter(
+  return (await allTokens(uids.length ? uids : undefined, options)).filter(
     (target) =>
       (!locales.length || locales.includes(target.locale)) &&
       (!platforms.length || (target.platform !== null && platforms.includes(target.platform))),
@@ -108,7 +120,12 @@ async function deviceInfoByUid(uids?: string[]): Promise<Map<string, { locale: s
   return map;
 }
 
-export async function emailAudience(filter: AudienceFilter): Promise<EmailTarget[]> {
+export interface EmailAudienceStats {
+  /** Accounts left out because a language was selected and theirs is unknown (no device token). */
+  noLocale: number;
+}
+
+export async function emailAudience(filter: AudienceFilter, stats?: EmailAudienceStats): Promise<EmailTarget[]> {
   const auth = adminAuth();
   const uids = list(filter.uids);
   const emails = list(filter.emails).map(normalizeEmail);
@@ -141,7 +158,11 @@ export async function emailAudience(filter: AudienceFilter): Promise<EmailTarget
     seen.add(email);
     const device = devices.get(user.uid);
     const locale = device?.locale ?? null;
-    if (locales.length && (!locale || !locales.includes(locale))) continue;
+    if (locales.length && !locale) {
+      if (stats) stats.noLocale += 1;
+      continue;
+    }
+    if (locales.length && !locales.includes(locale!)) continue;
     out.push({ uid: user.uid, email, locale, platform: device?.platform ?? null });
   }
   // Explicit test addresses with no Lumi account still get the email.

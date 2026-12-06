@@ -12,6 +12,26 @@ const KEY_STORAGE = "lumi-messaging-admin-key";
 
 type Channel = "push" | "email";
 
+type LegacyResult =
+  | { status: "sent"; notificationId: string; recipients: number | null }
+  | { status: "no_recipients" }
+  | { status: "skipped"; reason: string }
+  | { status: "failed"; httpStatus: number; error: string };
+
+function describeLegacy(legacy: LegacyResult | null | undefined): string | null {
+  if (!legacy) return null;
+  switch (legacy.status) {
+    case "sent":
+      return `OneSignal: sent${legacy.recipients != null ? ` to ${legacy.recipients}` : ""}`;
+    case "no_recipients":
+      return "OneSignal: nobody left on old versions";
+    case "skipped":
+      return "OneSignal: skipped (no API key)";
+    case "failed":
+      return `OneSignal failed (${legacy.httpStatus}): ${legacy.error}`;
+  }
+}
+
 interface Campaign {
   id: string;
   channel: Channel;
@@ -20,7 +40,7 @@ interface Campaign {
   body: string;
   status: string;
   recipients: number;
-  result: { sent?: number; failed?: number; suppressed?: number; removedTokens?: number } | null;
+  result: { sent?: number; failed?: number; suppressed?: number; removedTokens?: number; legacy?: LegacyResult | null } | null;
   createdAt: string | null;
 }
 
@@ -41,6 +61,7 @@ export default function MessagingAdmin() {
   const [subject, setSubject] = useState("");
   const [body, setBody] = useState("");
   const [deepLink, setDeepLink] = useState("");
+  const [legacy, setLegacy] = useState(true);
   const [ctaLabel, setCtaLabel] = useState("");
   const [ctaUrl, setCtaUrl] = useState("");
   const [locales, setLocales] = useState<string[]>([]);
@@ -98,7 +119,7 @@ export default function MessagingAdmin() {
       body,
       dryRun,
       ...(channel === "push"
-        ? { title: title || undefined, deepLink: deepLink || undefined }
+        ? { title: title || undefined, deepLink: deepLink || undefined, legacy }
         : { subject, cta: ctaLabel && ctaUrl ? { label: ctaLabel, url: ctaUrl } : undefined }),
       audience: test
         ? channel === "push"
@@ -119,19 +140,26 @@ export default function MessagingAdmin() {
     setBusy(true);
     try {
       if (mode === "send") {
-        const { recipients } = await call("POST", payload(false, true));
-        const ok = window.confirm(`Send this ${channel} to ${recipients} recipient${recipients === 1 ? "" : "s"}? This can't be undone.`);
+        const { recipients, legacy: legacyMode } = await call("POST", payload(false, true));
+        const extra = legacyMode === "not_counted" ? " via Lumi push, plus everyone still on old app versions via OneSignal" : "";
+        const ok = window.confirm(
+          `Send this ${channel} to ${recipients} recipient${recipients === 1 ? "" : "s"}${extra}? This can't be undone.`,
+        );
         if (!ok) return;
       }
       const result = await call("POST", payload(mode === "test", mode === "count"));
       if (mode === "count") {
-        setStatus({ tone: "ok", text: `${result.recipients} recipient${result.recipients === 1 ? "" : "s"} match.` });
+        let extra = result.legacy === "not_counted" ? " (Lumi push) + old app versions via OneSignal (not counted)" : "";
+        if (result.skippedNoLocale) extra += `; ${result.skippedNoLocale} more account${result.skippedNoLocale === 1 ? "" : "s"} skipped: language unknown`;
+        setStatus({ tone: "ok", text: `${result.recipients} recipient${result.recipients === 1 ? "" : "s"} match${extra}.` });
       } else {
         const parts = [`sent ${result.sent ?? 0} of ${result.recipients}`];
         if (result.failed) parts.push(`${result.failed} failed`);
         if (result.suppressed) parts.push(`${result.suppressed} unsubscribed`);
         if (result.removedTokens) parts.push(`${result.removedTokens} dead tokens removed`);
-        setStatus({ tone: result.failed ? "error" : "ok", text: `${mode === "test" ? "Test" : "Campaign"}: ${parts.join(", ")}.` });
+        const legacyText = describeLegacy(result.legacy);
+        if (legacyText) parts.push(legacyText);
+        setStatus({ tone: result.failed || result.legacy?.status === "failed" ? "error" : "ok", text: `${mode === "test" ? "Test" : "Campaign"}: ${parts.join(", ")}.` });
         loadCampaigns();
       }
     } catch (error) {
@@ -202,6 +230,17 @@ export default function MessagingAdmin() {
                 ))}
               </select>
             </Field>
+            <label className="flex items-start gap-2.5 text-sm">
+              <input type="checkbox" className="mt-1" checked={legacy} onChange={(e) => setLegacy(e.target.checked)} />
+              <span>
+                <span className="font-semibold">Also reach old app versions via OneSignal</span>
+                <span className="block text-[var(--color-text-muted)]">
+                  Users who haven&apos;t updated yet get it from OneSignal; updated users get it from Lumi push. One push per
+                  device. Old versions open the app without a deep link. Test sends never use OneSignal. With a language
+                  selected, OneSignal matches the iPhone&apos;s language, not the app&apos;s.
+                </span>
+              </span>
+            </label>
           </>
         ) : (
           <>
@@ -293,6 +332,7 @@ export default function MessagingAdmin() {
               {c.status} · {c.result?.sent ?? 0}/{c.recipients} sent
               {c.result?.failed ? ` · ${c.result.failed} failed` : ""}
               {c.result?.suppressed ? ` · ${c.result.suppressed} unsubscribed` : ""}
+              {describeLegacy(c.result?.legacy) ? ` · ${describeLegacy(c.result?.legacy)}` : ""}
             </div>
           </div>
         ))}
