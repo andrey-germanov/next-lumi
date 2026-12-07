@@ -11,6 +11,7 @@ import type { DocumentReference, Timestamp } from "firebase-admin/firestore";
 import { adminAuth, adminDb } from "../firebaseAdmin";
 import { isExpoToken } from "./expoPush";
 import { normalizeEmail } from "./email";
+import { isPremium } from "../premium";
 
 export interface AudienceFilter {
   /** Two-letter app locales; empty = everyone. */
@@ -21,6 +22,40 @@ export interface AudienceFilter {
   uids?: string[];
   /** Email only: only these addresses (test sends). */
   emails?: string[];
+  /** Subscription state via the Adapty Server API; empty = everyone. Guests (no Adapty identity) count as free. */
+  premium?: "premium" | "free";
+}
+
+export interface PremiumStats {
+  /** Users left out because the Adapty check failed. */
+  premiumUnknown: number;
+}
+
+/** Keeps only uids whose Premium state matches. Failed checks are left out and counted. */
+async function filterByPremium<T extends { uid: string }>(
+  targets: T[],
+  want: "premium" | "free" | undefined,
+  stats?: PremiumStats,
+): Promise<T[]> {
+  if (!want) return targets;
+  const uids = [...new Set(targets.map((t) => t.uid).filter(Boolean))];
+  const state = new Map<string, boolean | null>();
+  for (let i = 0; i < uids.length; i += 10) {
+    await Promise.all(
+      uids.slice(i, i + 10).map(async (uid) => {
+        try {
+          state.set(uid, await isPremium(uid));
+        } catch {
+          state.set(uid, null);
+        }
+      }),
+    );
+  }
+  if (stats) stats.premiumUnknown += [...state.values()].filter((v) => v === null).length;
+  return targets.filter((t) => {
+    const value = state.get(t.uid);
+    return value !== null && value !== undefined && value === (want === "premium");
+  });
 }
 
 export interface PushAudienceOptions {
@@ -100,15 +135,20 @@ async function allTokens(uids?: string[], options: PushAudienceOptions = {}): Pr
   return out;
 }
 
-export async function pushAudience(filter: AudienceFilter, options: PushAudienceOptions = {}): Promise<PushTarget[]> {
+export async function pushAudience(
+  filter: AudienceFilter,
+  options: PushAudienceOptions = {},
+  stats?: PremiumStats,
+): Promise<PushTarget[]> {
   const locales = list(filter.locales);
   const platforms = list(filter.platforms);
   const uids = list(filter.uids);
-  return (await allTokens(uids.length ? uids : undefined, options)).filter(
+  const matched = (await allTokens(uids.length ? uids : undefined, options)).filter(
     (target) =>
       (!locales.length || locales.includes(target.locale)) &&
       (!platforms.length || (target.platform !== null && platforms.includes(target.platform))),
   );
+  return filterByPremium(matched, filter.premium, stats);
 }
 
 /** uid → { locale, platform } of the user's freshest device. */
@@ -120,7 +160,7 @@ async function deviceInfoByUid(uids?: string[]): Promise<Map<string, { locale: s
   return map;
 }
 
-export interface EmailAudienceStats {
+export interface EmailAudienceStats extends PremiumStats {
   /** Accounts left out because a language was selected and theirs is unknown (no device token). */
   noLocale: number;
 }
@@ -165,11 +205,12 @@ export async function emailAudience(filter: AudienceFilter, stats?: EmailAudienc
     if (locales.length && !locales.includes(locale!)) continue;
     out.push({ uid: user.uid, email, locale, platform: device?.platform ?? null });
   }
+  const filtered = await filterByPremium(out, filter.premium, stats);
   // Explicit test addresses with no Lumi account still get the email.
   for (const email of emails) {
-    if (!seen.has(email)) out.push({ uid: "", email, locale: null, platform: null });
+    if (!seen.has(email)) filtered.push({ uid: "", email, locale: null, platform: null });
   }
-  return out;
+  return filtered;
 }
 
 /** Locale/platform for one user (transactional emails). */

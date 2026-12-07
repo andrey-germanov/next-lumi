@@ -66,6 +66,7 @@ export default function MessagingAdmin() {
   const [ctaUrl, setCtaUrl] = useState("");
   const [locales, setLocales] = useState<string[]>([]);
   const [platforms, setPlatforms] = useState<string[]>([]);
+  const [premium, setPremium] = useState<"" | "premium" | "free">("");
   const [testRecipients, setTestRecipients] = useState("");
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
@@ -125,7 +126,7 @@ export default function MessagingAdmin() {
         ? channel === "push"
           ? { uids: testList }
           : { emails: testList }
-        : { locales, platforms: channel === "push" ? platforms : [] },
+        : { locales, platforms: channel === "push" ? platforms : [], premium: premium || undefined },
     };
   };
 
@@ -150,6 +151,7 @@ export default function MessagingAdmin() {
       const result = await call("POST", payload(mode === "test", mode === "count"));
       if (mode === "count") {
         let extra = result.legacy === "not_counted" ? " (Lumi push) + old app versions via OneSignal (not counted)" : "";
+        if (result.premiumUnknown) extra += `; ${result.premiumUnknown} user${result.premiumUnknown === 1 ? "" : "s"} skipped: Adapty check failed`;
         if (result.skippedNoLocale) extra += `; ${result.skippedNoLocale} more account${result.skippedNoLocale === 1 ? "" : "s"} skipped: language unknown`;
         setStatus({ tone: "ok", text: `${result.recipients} recipient${result.recipients === 1 ? "" : "s"} match${extra}.` });
       } else {
@@ -284,6 +286,20 @@ export default function MessagingAdmin() {
             </div>
           </Field>
         )}
+        <Field label="Subscription (Adapty)">
+          <div className="flex gap-2">
+            {(["", "premium", "free"] as const).map((p) => (
+              <button key={p || "all"} type="button" className={chip(premium === p)} onClick={() => setPremium(p)}>
+                {p === "" ? "Everyone" : p === "premium" ? "Premium" : "Free"}
+              </button>
+            ))}
+          </div>
+          {premium && channel === "push" && (
+            <p className="mt-2 text-sm text-[var(--color-text-muted)]">
+              OneSignal has no user ids, so old app versions are skipped: this goes to Lumi push only.
+            </p>
+          )}
+        </Field>
         {channel === "email" && (
           <p className="text-sm text-[var(--color-text-muted)]">
             Accounts with an email (Firebase Auth). Language comes from the user&apos;s device token; users without one only

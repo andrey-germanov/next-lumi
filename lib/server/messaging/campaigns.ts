@@ -57,6 +57,7 @@ export function parseCampaign(body: Record<string, unknown>): CampaignInput {
     platforms: strList(audienceRaw.platforms),
     uids: strList(audienceRaw.uids),
     emails: strList(audienceRaw.emails),
+    premium: audienceRaw.premium === "premium" || audienceRaw.premium === "free" ? audienceRaw.premium : undefined,
   };
   const input: CampaignInput = { channel, body: text, audience, name: str(body.name, 120), dryRun: body.dryRun === true };
   if (channel === "push") {
@@ -90,10 +91,18 @@ export async function runCampaign(input: CampaignInput) {
       input.legacy !== false &&
       legacyConfigured() &&
       !input.audience.uids?.length &&
+      // OneSignal subscriptions have no uid, so a Premium filter can't apply to them.
+      !input.audience.premium &&
       (platforms.length === 0 || platforms.includes("ios"));
-    const targets = await pushAudience(input.audience, { onlyMigrated: useLegacy });
+    const pushStats = { premiumUnknown: 0 };
+    const targets = await pushAudience(input.audience, { onlyMigrated: useLegacy }, pushStats);
     if (input.dryRun) {
-      return { dryRun: true, recipients: targets.length, legacy: useLegacy ? "not_counted" : "off" };
+      return {
+        dryRun: true,
+        recipients: targets.length,
+        legacy: useLegacy ? "not_counted" : "off",
+        premiumUnknown: pushStats.premiumUnknown,
+      };
     }
 
     const ref = db.collection("messagingCampaigns").doc();
@@ -133,9 +142,11 @@ export async function runCampaign(input: CampaignInput) {
     return { id: ref.id, recipients: targets.length, ...result, legacy: legacyResult };
   }
 
-  const stats = { noLocale: 0 };
+  const stats = { noLocale: 0, premiumUnknown: 0 };
   const targets = await emailAudience(input.audience, stats);
-  if (input.dryRun) return { dryRun: true, recipients: targets.length, skippedNoLocale: stats.noLocale };
+  if (input.dryRun) {
+    return { dryRun: true, recipients: targets.length, skippedNoLocale: stats.noLocale, premiumUnknown: stats.premiumUnknown };
+  }
 
   const ref = db.collection("messagingCampaigns").doc();
   await ref.set({ ...stripUndefined(input), status: "sending", recipients: targets.length, createdAt: FieldValue.serverTimestamp() });
