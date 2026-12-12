@@ -36,7 +36,7 @@ import {
   type Locale,
 } from "./shared";
 
-const APP_LINKS = ["", "premium", "paywall", "settings", "budgets", "savings", "forecast", "analytics", "transactions", "categories", "groups", "quick-add", "scan", "voice-input", "potential"];
+const APP_LINKS = ["", "premium", "paywall", "settings", "app-icon", "budgets", "savings", "forecast", "analytics", "transactions", "categories", "groups", "quick-add", "scan", "voice-input", "potential"];
 const SETUP_LABELS: Record<(typeof SETUP_FLAGS)[number], string> = {
   notifications: "Push notifications allowed",
   applePay: "Apple Pay / Android payments automation",
