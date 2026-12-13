@@ -5,6 +5,9 @@ import { adminBucket, adminDb } from "../firebaseAdmin";
 import { HttpError } from "../http";
 import {
   contentInputSchema,
+  DEFAULT_HOME_RULES,
+  homeRulesSchema,
+  type HomeRules,
   emptyStats,
   eventSchema,
   kindProblems,
@@ -15,6 +18,7 @@ import {
 
 const CONTENT = "content";
 const STATS = "contentStats";
+const CONFIG = "contentConfig";
 
 const iso = (value: unknown): string | null => {
   const ts = value as Timestamp | undefined;
@@ -263,4 +267,20 @@ export async function startUpload(input: { itemId?: unknown; fileName?: unknown;
   });
   const publicUrl = `https://firebasestorage.googleapis.com/v0/b/${bucket.name}/o/${encodeURIComponent(path)}?alt=media&token=${token}`;
   return { uploadUrl, publicUrl, path };
+}
+
+
+// ── Home rules ────────────────────────────────────────────────────────────────
+
+export async function getHomeRules(): Promise<HomeRules> {
+  const snap = await adminDb().collection(CONFIG).doc("home").get();
+  const parsed = homeRulesSchema.safeParse({ ...DEFAULT_HOME_RULES, ...(snap.data() ?? {}), nativePriority: { ...DEFAULT_HOME_RULES.nativePriority, ...(snap.get("nativePriority") ?? {}) } });
+  return parsed.success ? parsed.data : DEFAULT_HOME_RULES;
+}
+
+export async function saveHomeRules(raw: unknown): Promise<HomeRules> {
+  const parsed = homeRulesSchema.safeParse(raw);
+  if (!parsed.success) throw new HttpError(400, "invalid_rules", { problems: parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`) });
+  await adminDb().collection(CONFIG).doc("home").set({ ...parsed.data, updatedAt: FieldValue.serverTimestamp() });
+  return parsed.data;
 }

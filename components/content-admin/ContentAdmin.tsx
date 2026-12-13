@@ -13,6 +13,7 @@ import {
   type ContentKind,
 } from "@/lib/server/content/model";
 import { Metrics } from "./Metrics";
+import { HomeRulesPanel } from "./HomeRules";
 import { MediaUploader } from "./Uploader";
 import { Icon, PhonePreview, TONE } from "./Preview";
 import {
@@ -62,6 +63,7 @@ export default function ContentAdmin() {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<Status>(null);
   const [picker, setPicker] = useState(false);
+  const [rulesOpen, setRulesOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -106,6 +108,7 @@ export default function ContentAdmin() {
 
   const open = (item: ListedItem) => {
     if (!confirmLeave()) return;
+    setRulesOpen(false);
     const { stats: _s, placement: _p, createdAt: _c, updatedAt: _u, publishedAt: _pa, ...rest } = item;
     setDraft(structuredClone(rest) as Draft);
     setIsNew(false);
@@ -215,8 +218,11 @@ export default function ContentAdmin() {
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[300px_minmax(0,1fr)_395px]">
         {/* ── List ── */}
         <aside className="flex flex-col gap-3 xl:sticky xl:top-6">
-          <button type="button" onClick={() => confirmLeave() && setPicker(true)} className="min-h-11 rounded-full bg-[#141414] px-4 text-[14px] font-semibold text-white">
+          <button type="button" onClick={() => confirmLeave() && (setRulesOpen(false), setPicker(true))} className="min-h-11 rounded-full bg-[#141414] px-4 text-[14px] font-semibold text-white">
             + New item
+          </button>
+          <button type="button" onClick={() => { setPicker(false); setRulesOpen(true); }} className="min-h-11 rounded-full border border-[var(--color-border)] px-4 text-[14px] font-semibold">
+            Home rules · priorities
           </button>
           <div className="flex flex-wrap gap-1.5">
             {(["all", "banners", "reading", "archived"] as const).map((f) => (
@@ -255,6 +261,17 @@ export default function ContentAdmin() {
 
         {/* ── Editor ── */}
         <main className="flex min-w-0 flex-col gap-4">
+          {rulesOpen && (
+            <HomeRulesPanel
+              adminKey={adminKey}
+              items={items}
+              onClose={() => setRulesOpen(false)}
+              onOpen={(i) => {
+                setRulesOpen(false);
+                open(i);
+              }}
+            />
+          )}
           {picker && (
             <Section title="What do you want to make?" aside={<button type="button" className="text-[13px] font-semibold" onClick={() => setPicker(false)}>Cancel</button>}>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -278,7 +295,7 @@ export default function ContentAdmin() {
             </div>
           )}
 
-          {draft && !picker && (
+          {draft && !picker && !rulesOpen && (
             <>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-[#F2F2F3] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.06em]">{KIND_INFO[draft.kind].label}</span>
@@ -688,7 +705,7 @@ function BehaviorEditor({ draft, update }: { draft: Draft; update: (fn: (d: Draf
           <Field label="Show until (incl.)" hint="Empty = no end">
             <input type="date" className={inputClass} value={draft.schedule.until ?? ""} onChange={(e) => update((d) => void (d.schedule.until = e.target.value || undefined))} />
           </Field>
-          <Field label="Priority" hint="0–1000. Higher shows first. Alert always wins.">
+          <Field label="Priority" hint="0–1000, one scale with app banners (Home rules). Alert always shows.">
             <input className={inputClass} inputMode="numeric" value={draft.priority} onChange={(e) => update((d) => void (d.priority = numberOrUndefined(e.target.value) ?? 0))} />
           </Field>
         </div>

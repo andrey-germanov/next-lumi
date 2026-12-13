@@ -263,3 +263,31 @@ export const emptyStats = (): ContentStats => ({
   votes: {},
   steps: {},
 });
+
+
+// ── Home rules: how much the Home screen may show at once ─────────────────────
+// Sent with the feed; the app keeps its own copy of these defaults for offline.
+
+/** Banners the app draws itself; their priority sits on the same 0–1000 scale as items. */
+export const NATIVE_NOTICES = ["update", "yearRecap", "aiScanLimit", "support"] as const;
+
+export const homeRulesSchema = z.object({
+  /** Notices on Home at once. Problems (Wallet errors, alerts) never count. */
+  maxNotices: z.number().int().min(0).max(6),
+  /** The same while the setup checklist or the first-record card is on Home. */
+  maxNoticesOnboarding: z.number().int().min(0).max(6),
+  /** Compact news cards in the carousel at once; the rest rotate. */
+  carouselMax: z.number().int().min(1).max(10),
+  /** After the user closes or answers a notice, its slot stays empty this long. */
+  quietHours: z.number().min(0).max(168),
+  nativePriority: z.object(Object.fromEntries(NATIVE_NOTICES.map((n) => [n, z.number().int().min(0).max(1000)])) as Record<(typeof NATIVE_NOTICES)[number], z.ZodNumber>),
+});
+export type HomeRules = z.infer<typeof homeRulesSchema>;
+
+export const DEFAULT_HOME_RULES: HomeRules = {
+  maxNotices: 2,
+  maxNoticesOnboarding: 1,
+  carouselMax: 3,
+  quietHours: 6,
+  nativePriority: { update: 600, yearRecap: 450, aiScanLimit: 300, support: 40 },
+};
