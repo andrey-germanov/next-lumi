@@ -155,8 +155,9 @@ export default function ContentAdmin() {
       const item = { ...draft, status: nextStatus ?? draft.status };
       // Empty languages (no title) are dropped rather than rejected.
       item.copy = Object.fromEntries(Object.entries(item.copy).filter(([, c]) => c?.title?.trim())) as Draft["copy"];
-      await api(adminKey, "/api/content/admin", { method: "POST", body: { item, create: isNew } });
-      setDraft(item);
+      const saved = await api<{ item: Draft }>(adminKey, "/api/content/admin", { method: "POST", body: { item, create: isNew } });
+      // The server may fill in the end date of an article or tip (Home rules → reading days).
+      setDraft({ ...item, schedule: saved.item?.schedule ?? item.schedule });
       setIsNew(false);
       setDirty(false);
       setStatus({ tone: "ok", text: item.status === "published" ? "Published. The app picks it up within 30 minutes (or on the next Home refresh after a restart)." : item.status === "archived" ? "Archived. Hidden in the app; numbers are kept." : "Saved as draft." });
@@ -702,7 +703,7 @@ function BehaviorEditor({ draft, update }: { draft: Draft; update: (fn: (d: Draf
           <Field label="Show from" hint="Empty = right after publish">
             <input type="date" className={inputClass} value={draft.schedule.start ?? ""} onChange={(e) => update((d) => void (d.schedule.start = e.target.value || undefined))} />
           </Field>
-          <Field label="Show until (incl.)" hint="Empty = no end">
+          <Field label="Show until (incl.)" hint={reading ? "Empty = ends after the Home rules days (4 by default)" : "Empty = no end"}>
             <input type="date" className={inputClass} value={draft.schedule.until ?? ""} onChange={(e) => update((d) => void (d.schedule.until = e.target.value || undefined))} />
           </Field>
           <Field label="Priority" hint="0–1000, one scale with app banners (Home rules). Alert always shows.">

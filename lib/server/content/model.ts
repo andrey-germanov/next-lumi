@@ -280,6 +280,8 @@ export const homeRulesSchema = z.object({
   carouselMax: z.number().int().min(1).max(10),
   /** After the user closes or answers a notice, its slot stays empty this long. */
   quietHours: z.number().min(0).max(168),
+  /** Articles and tips published without an end date show this many days (incl. the first). */
+  readingDays: z.number().int().min(1).max(60),
   nativePriority: z.object(Object.fromEntries(NATIVE_NOTICES.map((n) => [n, z.number().int().min(0).max(1000)])) as Record<(typeof NATIVE_NOTICES)[number], z.ZodNumber>),
 });
 export type HomeRules = z.infer<typeof homeRulesSchema>;
@@ -289,5 +291,6 @@ export const DEFAULT_HOME_RULES: HomeRules = {
   maxNoticesOnboarding: 1,
   carouselMax: 3,
   quietHours: 6,
+  readingDays: 4,
   nativePriority: { update: 600, yearRecap: 450, aiScanLimit: 300, support: 40 },
 };

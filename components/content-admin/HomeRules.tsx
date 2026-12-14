@@ -86,7 +86,7 @@ export function HomeRulesPanel({ adminKey, items, onOpen, onClose }: {
         The other notices share the slots below, highest priority first. Compact news cards live in the carousel and do not take a slot.
       </p>
 
-      <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-5">
         <Field label="Notices at once" hint={`Default ${defaults?.maxNotices}`}>
           <input className={inputClass} inputMode="numeric" value={rules.maxNotices} onChange={(e) => set({ maxNotices: num(e.target.value) })} />
         </Field>
@@ -98,6 +98,9 @@ export function HomeRulesPanel({ adminKey, items, onOpen, onClose }: {
         </Field>
         <Field label="Quiet hours" hint="After a close, the slot stays empty">
           <input className={inputClass} inputMode="decimal" value={rules.quietHours} onChange={(e) => set({ quietHours: num(e.target.value) })} />
+        </Field>
+        <Field label="Article / tip days" hint="Set as the end date when you publish without one">
+          <input className={inputClass} inputMode="numeric" value={rules.readingDays} onChange={(e) => set({ readingDays: num(e.target.value) })} />
         </Field>
       </div>
 

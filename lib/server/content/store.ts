@@ -60,6 +60,13 @@ export async function saveContent(raw: unknown, options: { create: boolean }): P
     });
   }
   const input = parsed.data;
+  // Articles and tips are short-lived: published without an end date, they get one.
+  // The app compares dates in UTC, so an item goes at about 01:00–02:00 in Europe.
+  if (input.status === "published" && (input.kind === "article" || input.kind === "tip") && !input.schedule.until) {
+    const { readingDays } = await getHomeRules();
+    const from = input.schedule.start?.slice(0, 10) ?? new Date().toISOString().slice(0, 10);
+    input.schedule.until = new Date(Date.parse(`${from}T00:00:00Z`) + (readingDays - 1) * 86_400_000).toISOString().slice(0, 10);
+  }
   const problems = kindProblems(input);
   if (problems.length && input.status === "published") throw new HttpError(400, "invalid_content", { problems });
 
