@@ -45,7 +45,9 @@ export function newDraft(kind: ContentKind): Draft {
     kind,
     status: "draft",
     priority: kind === "alert" ? 100 : kind === "steps" ? 80 : kind === "offer" ? 60 : 50,
-    audience: {},
+    // New users first see a clean Home: items show from the second day after install.
+    // Alerts are urgent and reach everyone at once.
+    audience: kind === "alert" ? {} : { installedDays: { min: 1 } },
     schedule: {},
     behavior: { dismissible: kind !== "alert", likes: true, ...(kind === "tip" ? { shareable: true } : {}), ...(kind === "steps" ? { snoozeDays: 3 } : {}) },
     tone: kind === "offer" ? "gold" : kind === "alert" ? "red" : kind === "hero" ? "green" : "neutral",
