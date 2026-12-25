@@ -1,13 +1,17 @@
 name: IndexNow
 
 on:
-  # 1. Immediately after a successful production deploy (if Vercel posts GitHub deployment statuses)
+  # 1. Immediately after a successful production deploy (Vercel posts GitHub deployment statuses)
   deployment_status:
-  # 2. Manual "Run workflow" button — use to submit the whole sitemap on demand
+  # 2. Manual "Run workflow" button
   workflow_dispatch:
-  # 3. Weekly safety net so the full sitemap is resubmitted even if deploy events never fire
+  # 3. Weekly safety net in case a deploy event was missed
   schedule:
     - cron: '17 6 * * 1'
+
+permissions:
+  contents: read
+  actions: read
 
 jobs:
   submit:
@@ -20,7 +24,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the script diffs against an earlier commit
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node scripts/indexnow.mjs
+      # Submit every post changed since the last run that succeeded, not only the last commit.
+      # Skipped runs (preview deploys) do not count as success.
+      - name: Submit changed posts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(gh run list --workflow indexnow.yml --status success --limit 1 --json headSha --jq '.[0].headSha // empty')
+          if [ -z "$since" ] || ! git merge-base --is-ancestor "$since" HEAD; then since=HEAD~1; fi
+          node scripts/indexnow.mjs --since "$since"
