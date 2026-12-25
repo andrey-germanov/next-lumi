@@ -1,14 +1,27 @@
 ---
-title: "How to See Your Apple Pay Transaction History (and Why It's Incomplete)"
-seoTitle: "How to See Apple Pay Transaction History on iPhone (2026)"
-description: "Wallet → your card → Transactions shows recent Apple Pay payments. Where to find the full history, why Wallet's list is incomplete, and how to fix it."
+title: "How to See Your Apple Pay History and How Much You Spent"
+seoTitle: "Apple Pay History: See Every Payment and Total Spent (2026)"
+description: "Wallet → your card shows recent Apple Pay payments. Where to see the total you spent, which cards support it, and what to do when Wallet shows no total."
 date: "2026-07-16"
+updated: "2026-12-26"
 author: "Lumi Team"
 image: "/images/blog/how-to-see-apple-pay-transaction-history.png"
 tags: ["apple pay transaction history", "apple pay", "wallet app", "expense tracking", "iphone budgeting", "spending tracker"]
 ---
 
-You tapped your phone at the register, the terminal beeped, and now you're wondering where that payment actually went. Apple Pay transaction history exists — but it's scattered across places, and none of them gives you the full picture of your spending. Here's where to look, what each view can and can't show, and how to turn taps into an actual spending record.
+**To see your Apple Pay history, open Wallet on your iPhone and tap a card: its latest transactions appear below it. The total you spent is in a different place, and Wallet shows it only for some cards.** Here is where to find both, and what to do if your card has no total.
+
+## How to see how much you spent on Apple Pay
+
+Open **Wallet**, tap **⋯** and choose **Insights** (iOS 27): it shows your total spending by week, month or year. It works only for cards whose bank lets you connect the account to Wallet, and it counts the card's other purchases too, not only Apple Pay. For any other card Wallet shows a list without a total.
+
+| Your card | Where the total is |
+|---|---|
+| Apple Card | Wallet → Apple Card → Monthly Activity |
+| Card with a connected account | Wallet → ⋯ → Insights |
+| Any other card | Not in Wallet: use your bank's app or an expense tracker |
+
+Apple's list of [banks that can connect](https://support.apple.com/en-us/111117) is mostly British. In the US it names the PayPal debit card. If your bank is not there, you will not see a total.
 
 ## Where to find Apple Pay transactions
 
@@ -16,9 +29,9 @@ You tapped your phone at the register, the terminal beeped, and now you're wonde
 
 Open **Wallet**, tap a card, and you'll see **Latest Transactions** — recent Apple Pay payments made with that card on this device. Tap a transaction for details: merchant, amount, date, and sometimes a map. Two catches: history is shown *per card*, not combined, and what appears depends on your bank — some banks feed rich detail into Wallet, others show little or nothing.
 
-### In Settings, per device
+### On an iPad or Mac
 
-Go to **Settings → Wallet & Apple Pay**, tap a card, and open the **Transactions** tab. Useful for checking what was paid from a specific device — an Apple Watch, for instance, keeps its own list.
+On an iPad, go to **Settings → Wallet & Apple Pay**. On a Mac with Touch ID, open the same section in **System Settings**. Select a card, then the **Transactions** tab. On an Apple Watch, open the Wallet app and tap a card.
 
 ### In your bank's app — the source of truth
 
@@ -26,7 +39,7 @@ Every Apple Pay payment is ultimately a card payment, so your bank's app or stat
 
 ## Why Wallet history isn't a spending tracker
 
-Wallet answers "did this payment go through?" — it doesn't answer "how much did I spend on groceries this month?" Four structural gaps: history is fragmented per card and device rather than combined; detail depends on your bank's integration; cash, physical-card swipes, and transfers never appear at all; and there are no categories, budgets, or totals. Checking Wallet tells you about the last tap. It cannot tell you about your month.
+Wallet answers "did this payment go through?" For most cards it does not answer "how much did I spend on groceries this month?" There are four gaps: without a connected account the history is split by card and has no total; the detail depends on your bank; physical-card payments appear only for some banks; and cash never appears. Wallet also has no budget that warns you before you overspend.
 
 ## Turn Apple Pay taps into a real spending record
 
@@ -40,7 +53,7 @@ Since iOS 17, the Shortcuts app has a **Transaction** trigger that fires the mom
 
 ### Can I see all my Apple Pay transactions in one list?
 
-Not natively. Wallet shows history per card, per device, with detail depending on your bank. The only combined views are your bank statements (per bank) or an expense tracker that captures each transaction as it happens via the Shortcuts Transaction trigger.
+Not for most cards. Wallet shows a separate list for each card. If your bank lets you connect the account, Wallet can show history for all your connected cards. Otherwise, the combined views are your bank statements or an expense tracker that logs each payment as it happens.
 
 ### Why is a transaction missing from Wallet?
 

@@ -170,18 +170,18 @@ export const COMPARISON_DATA = [
 
 export const FREE_FEATURES = [
   "10 AI receipt scans / month",
-  "2 budgets",
+  "3 budgets",
   "Basic analytics",
   "Unlimited manual entries",
-  "Back Tap quick logging",
-  "Apple Pay auto-import",
-  "Voice input logging",
+  "30 auto-logged expenses (Apple Pay, bank notifications, Back Tap)",
+  "4 voice entries",
   "1 primary + 1 additional currency",
 ];
 
 export const PREMIUM_FEATURES = [
   "Unlimited AI receipt scans",
   "Unlimited budgets",
+  "Unlimited auto-logging and voice",
   "Full multi-currency (150+ currencies)",
   "AI Spending Forecast",
   "Advanced analytics + period comparison",
@@ -193,7 +193,7 @@ export const FAQ = [
   {
     question: "Does Lumi require access to my bank account?",
     answer:
-      "No. Lumi never asks for bank credentials, card numbers, or financial institution access. All data is stored locally on your device. Apple Pay transactions are imported via iOS Shortcuts — a one-time setup that requires no third-party access.",
+      "No. Lumi never asks for bank credentials, card numbers, or financial institution access. Apple Pay transactions are imported via iOS Shortcuts — a one-time setup that requires no third-party access.",
   },
   {
     question: "How does Back Tap logging work?",
@@ -228,7 +228,7 @@ export const FAQ = [
   {
     question: "Is my financial data private and secure?",
     answer:
-      "All your data is stored exclusively on your device — Lumi has no servers storing your transactions. There is no account required to use the app. No data is sold or shared with third parties. You can export or delete everything at any time.",
+      "You can use Lumi without an account. In that case your records stay on your device. Cloud sync is a Premium feature: when you sign in and use it, a copy is stored in Google Firebase so you can sync devices and restore your data. Receipt photos go to OpenAI and voice text goes to Anthropic only when you use those features. We do not sell your data. You can export or delete it at any time. Details are in the [Privacy Policy](/privacy).",
   },
   {
     question: "How does the receipt scanner work?",
@@ -238,7 +238,7 @@ export const FAQ = [
   {
     question: "How do category budgets work in Lumi?",
     answer:
-      "Set a monthly spending limit for any category — groceries, dining, transport, subscriptions, anything. Lumi tracks your spend against the limit in real time with a live progress bar and warns you as you approach it, instead of only telling you after you've overspent. Free plan includes 2 budgets; Premium is unlimited.",
+      "Set a monthly spending limit for any category — groceries, dining, transport, subscriptions, anything. Lumi tracks your spend against the limit in real time with a live progress bar and warns you as you approach it, instead of only telling you after you've overspent. Free plan includes 3 budgets; Premium is unlimited.",
   },
   {
     question: "How do savings goals work in Lumi?",
@@ -248,11 +248,11 @@ export const FAQ = [
   {
     question: "Is Lumi free to use?",
     answer:
-      "Yes. The free plan includes 10 AI receipt scans per month, 2 budgets, Back Tap logging, Apple Pay auto-import, voice input, and basic analytics. Lumi Premium ($4.99/month or $39.99/year) unlocks unlimited scans, unlimited budgets, AI forecasting, advanced analytics, and full multi-currency support.",
+      "Yes. The free plan includes 10 AI receipt scans per month, 3 budgets, 4 voice entries, basic analytics, and unlimited manual entries. Your first 30 auto-logged expenses are also free: Apple Pay, bank notifications, and Back Tap count together. Lumi Premium ($4.99/month or $39.99/year) unlocks unlimited auto-logging, voice, scans, and budgets, cloud sync, AI forecasting, advanced analytics, and full multi-currency support.",
   },
   {
     question: "What makes Lumi different from YNAB, Copilot, or Monarch?",
     answer:
-      "Three things no competitor offers simultaneously: (1) Back Tap instant logging — log without opening the app. (2) Apple Pay auto-import — zero-effort automatic logging. (3) Local-first privacy — no bank login, no cloud, your data never leaves your phone. YNAB, Monarch, and Copilot all require bank account access and store data in the cloud.",
+      "Lumi combines three things: (1) Back Tap instant logging — log without opening the app. (2) Apple Pay auto-import — zero-effort automatic logging. (3) Privacy — no bank login and no required account. Monarch and Copilot are built around linked bank accounts. YNAB can link a bank or work with manual entry, and it needs an account.",
   },
 ] as const;

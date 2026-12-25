@@ -4,6 +4,9 @@ import { PREFIXED_LOCALES, type Locale } from "@/lib/i18n";
 
 export const metadata = rootMetadata;
 
+// `/anything-else` is a static 404, not a render of this layout.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return PREFIXED_LOCALES.map((locale) => ({ locale }));
 }

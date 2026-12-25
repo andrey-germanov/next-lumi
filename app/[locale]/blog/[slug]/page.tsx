@@ -5,8 +5,14 @@ import { getPostBySlug, getAllSlugs, hasTranslation, isNoindexPost, translatedLo
 import { SITE_URL } from "@/lib/constants";
 import { postLanguagesMap, PREFIXED_LOCALES, type Locale } from "@/lib/i18n";
 
+// Only real translations are built. Untranslated URLs redirect to the English
+// post (next.config.ts); anything else is a static 404.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-  return PREFIXED_LOCALES.flatMap((locale) => getAllSlugs().map((slug) => ({ locale, slug })));
+  return PREFIXED_LOCALES.flatMap((locale) =>
+    getAllSlugs().filter((slug) => hasTranslation(slug, locale)).map((slug) => ({ locale, slug }))
+  );
 }
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/blog/[slug]">): Promise<Metadata> {
@@ -15,21 +21,17 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/blog/[sl
     const post = getPostBySlug(slug, locale);
     const url = `${SITE_URL}/${locale}/blog/${slug}`;
     const metaTitle = post.seoTitle ?? post.title;
-    // When no translation exists this route still renders — but it renders the
-    // English file. Point the canonical at the English URL and keep it out of
-    // hreflang so it doesn't compete with /blog/<slug> in the index.
-    const translated = hasTranslation(slug, locale);
     return {
       title: { absolute: metaTitle },
       description: post.description,
       authors: [{ name: post.author }],
       openGraph: { type: "article", title: metaTitle, description: post.description, publishedTime: post.date, modifiedTime: post.updated ?? post.date, authors: [post.author], url, locale },
       twitter: { card: "summary_large_image", title: metaTitle, description: post.description },
-      robots: translated && !isNoindexPost(slug) ? undefined : { index: false, follow: true },
+      robots: isNoindexPost(slug) ? { index: false, follow: true } : undefined,
       alternates: {
-        canonical: translated ? url : `${SITE_URL}/blog/${slug}`,
+        canonical: url,
         languages: postLanguagesMap(SITE_URL, slug, translatedLocales(slug)),
-        types: { "text/markdown": [{ url: `${SITE_URL}/blog/${slug}.md`, title: "Markdown version" }] },
+        types: { "text/markdown": [{ url: `${url}.md`, title: "Markdown version" }] },
       },
     };
   } catch {

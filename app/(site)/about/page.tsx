@@ -31,7 +31,7 @@ const jsonLd = {
       url: FOUNDER.url,
       sameAs: FOUNDER.sameAs,
     },
-    owns: { "@type": "SoftwareApplication", name: BRAND_ENTITY_NAME, operatingSystem: "iOS", applicationCategory: "FinanceApplication", url: APP_STORE_URL },
+    owns: { "@type": "SoftwareApplication", name: BRAND_ENTITY_NAME, operatingSystem: "iOS, Android", applicationCategory: "FinanceApplication", url: APP_STORE_URL },
   },
 };
 
@@ -46,9 +46,9 @@ export default function AboutPage() {
 
           <div className="prose mt-8">
             <p>
-              {BRAND_ENTITY_NAME} is an iPhone app for logging spending in seconds — by voice, with a Back Tap,
-              or automatically from Apple Pay. It never asks for a bank login, and your transactions are stored
-              on your device, not on our servers.
+              {BRAND_ENTITY_NAME} is an iPhone and Android app for logging spending in seconds — by voice, with a Back Tap,
+              or automatically from Apple Pay. It never asks for a bank login. Without an account, your records stay on your device. Cloud
+              sync is an optional Premium feature that stores a copy in Google Firebase.
             </p>
 
             <h2>Who builds it</h2>
@@ -70,7 +70,7 @@ export default function AboutPage() {
             <ul>
               <li>Tracking fails because of friction, not because people are bad with money.</li>
               <li>A budgeting app doesn&apos;t need your bank password to be useful.</li>
-              <li>Your financial history belongs on your phone, not in someone else&apos;s cloud.</li>
+              <li>You decide if your financial history leaves your phone. Cloud sync is optional.</li>
             </ul>
 
             <h2>How the blog is written</h2>

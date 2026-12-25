@@ -1,7 +1,7 @@
 import { faqMarkdown, markdownSegments, postMarkdown, toolMarkdown } from "@/lib/markdown";
 import { PREFIXED_LOCALES, type Locale } from "@/lib/i18n";
 
-// Internal target of the rewrites in proxy.ts: `/blog/<slug>.md` and
+// Internal target of the rewrites in next.config.ts: `/blog/<slug>.md` and
 // `Accept: text/markdown` requests land here. Prerendered at build time, so
 // no runtime filesystem access.
 export const dynamicParams = false;

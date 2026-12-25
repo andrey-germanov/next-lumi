@@ -1,8 +1,16 @@
 import { renderOgImage, ogImageSize } from "@/lib/og-image";
-import { getPostBySlug } from "@/lib/blog";
+import { getAllSlugs, getPostBySlug } from "@/lib/blog";
 
 export const size = ogImageSize;
 export const contentType = "image/png";
+
+// Drawn once at build time. Without this every crawler hit rendered the PNG in
+// a function, which is what used up the Vercel CPU allowance in December 2026.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return getAllSlugs().map((slug) => ({ slug }));
+}
 
 export default async function Image({
   params,

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { faqSegments } from "@/lib/faqI18n";
 
 interface FAQEntry {
@@ -45,37 +45,39 @@ function FAQItem({ item, index }: { item: FAQEntry; index: number }) {
         </div>
       </button>
 
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}
+      {/* The answer is always in the HTML so crawlers without JS can read it. */}
+      <div
+        inert={!open}
+        style={{
+          display: "grid",
+          gridTemplateRows: open ? "1fr" : "0fr",
+          opacity: open ? 1 : 0,
+          transition: "grid-template-rows 0.25s ease, opacity 0.25s ease",
+        }}
+      >
+        <div style={{ overflow: "hidden", minHeight: 0 }}>
+          <div
+            style={{
+              padding: "0 24px 20px",
+              borderTop: "1px solid rgba(0,0,0,0.08)",
+              paddingTop: 16,
+              fontSize: 14,
+              color: "#63636B",
+              lineHeight: 1.7,
+            }}
           >
-            <div
-              style={{
-                padding: "0 24px 20px",
-                borderTop: "1px solid rgba(0,0,0,0.08)",
-                paddingTop: 16,
-                fontSize: 14,
-                color: "#63636B",
-                lineHeight: 1.7,
-              }}
-            >
-              {faqSegments(item.answer).map((seg, i) =>
-                "text" in seg ? (
-                  seg.text
-                ) : (
-                  <Link key={i} href={seg.href} style={{ color: "#6C63FF", fontWeight: 600 }} className="underline underline-offset-2">
-                    {seg.label}
-                  </Link>
-                ),
-              )}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            {faqSegments(item.answer).map((seg, i) =>
+              "text" in seg ? (
+                seg.text
+              ) : (
+                <Link key={i} href={seg.href} style={{ color: "#6C63FF", fontWeight: 600 }} className="underline underline-offset-2">
+                  {seg.label}
+                </Link>
+              ),
+            )}
+          </div>
+        </div>
+      </div>
     </motion.div>
   );
 }

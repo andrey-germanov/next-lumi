@@ -1,6 +1,6 @@
 // Markdown renderings of content pages for AI agents (llms-visibility).
 // Served at `/blog/<slug>.md` and `/tools/<slug>.md` and via
-// `Accept: text/markdown` negotiation in proxy.ts. Built from the same sources
+// `Accept: text/markdown` negotiation in next.config.ts. Built from the same sources
 // as the HTML pages so the two never drift apart.
 
 import { getAllSlugs, getPostBySlug, hasTranslation, isNoindexPost } from "@/lib/blog";

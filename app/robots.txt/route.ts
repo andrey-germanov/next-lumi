@@ -13,6 +13,11 @@ const AI_CRAWLERS = [
   "Amazonbot", "DuckAssistBot", "meta-externalagent", "CCBot",
 ];
 
+// Meta AI search. Stays allowed (it is how Meta AI can cite us), but it re-reads
+// these service pages tens of thousands of times a month, so they are off-limits.
+// A crawler follows only its own group, so the common rules are repeated here.
+const META_INDEXER_DISALLOW = ["/api/", "/login", "/terms", "/refund-policy", "/privacy"];
+
 export const dynamic = "force-static";
 
 export function GET() {
@@ -30,7 +35,14 @@ export function GET() {
     )
     .join("\n\n");
 
-  return new Response(`${groups}\n\nSitemap: ${SITE_URL}/sitemap.xml\n`, {
+  const metaIndexer = [
+    "User-Agent: meta-webindexer",
+    "Content-Signal: search=yes, ai-input=yes",
+    "Allow: /",
+    ...META_INDEXER_DISALLOW.map((path) => `Disallow: ${path}`),
+  ].join("\n");
+
+  return new Response(`${groups}\n\n${metaIndexer}\n\nSitemap: ${SITE_URL}/sitemap.xml\n`, {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
       "Cache-Control": "public, max-age=3600",

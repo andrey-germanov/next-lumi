@@ -90,11 +90,11 @@ export default function RootDocument({
               name: BRAND_ENTITY_NAME,
               alternateName: "Lumi — Voice Money Manager",
               image: `${SITE_URL}/images/logo/logo-512.png`,
-              operatingSystem: "iOS 16.0 or later",
+              operatingSystem: "iOS 16.0 or later, Android",
               applicationCategory: "FinanceApplication",
               applicationSubCategory: "Personal Finance",
               description:
-                "Lumi logs expenses by voice — say “coffee, five euros” and AI records the amount, merchant, and category. Apple Pay auto-import, Back Tap logging, AI month-end forecast, receipt scanner, budgets, savings goals. No bank login. Data stored on your device.",
+                "Lumi logs expenses by voice — say “coffee, five euros” and AI records the amount, merchant, and category. Apple Pay auto-import, Back Tap logging, AI month-end forecast, receipt scanner, budgets, savings goals. No bank login. No account required.",
               url: "https://apps.apple.com/app/lumi-bills-spending-log/id6754805457",
               downloadUrl: "https://apps.apple.com/app/lumi-bills-spending-log/id6754805457",
               offers: [
@@ -102,7 +102,7 @@ export default function RootDocument({
                   "@type": "Offer",
                   price: "0",
                   priceCurrency: "USD",
-                  description: "Free plan with 10 AI scans/month and 2 budgets",
+                  description: "Free plan with 10 AI scans/month, 3 budgets, 4 voice entries and 30 auto-logged expenses",
                 },
                 {
                   "@type": "Offer",
@@ -122,7 +122,7 @@ export default function RootDocument({
                 "150+ currencies with real-time conversion",
                 "Works offline — no internet required",
                 "No bank login required",
-                "Data stored locally on device — not in the cloud",
+                "Works without an account — records stay on the device unless you use Premium cloud sync",
                 "PDF, CSV, and JSON export",
               ],
             }),

@@ -6,6 +6,8 @@ import { translate, pageLanguagesMap, PREFIXED_LOCALES, type Locale } from "@/li
 import { TOOL_SLUGS, getTool } from "@/lib/tools";
 import { getToolFaq } from "@/lib/toolsFaq";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return PREFIXED_LOCALES.flatMap((locale) => TOOL_SLUGS.map((slug) => ({ locale, slug })));
 }

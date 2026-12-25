@@ -121,12 +121,10 @@ export function getAllSlugs(): string[] {
 }
 
 /**
- * Posts kept live (existing links, citations) but out of the index: the
- * cost-of-living city pages rank 60–80 in GSC and pull traffic unrelated to the
- * app. They're noindexed, dropped from the sitemap, and not suggested as
- * related reading. Delete the prefix here to bring them back.
+ * Slug prefixes of posts that stay live but out of the index, the sitemap and
+ * related reading. Empty since the cost-of-living city pages were deleted.
  */
-const NOINDEX_PREFIXES = ["cost-of-living-"];
+const NOINDEX_PREFIXES: string[] = [];
 
 export function isNoindexPost(slug: string): boolean {
   return NOINDEX_PREFIXES.some((prefix) => slug.startsWith(prefix));

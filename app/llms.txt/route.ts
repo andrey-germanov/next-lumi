@@ -21,19 +21,19 @@ export async function GET() {
 
   const faqLines = FAQ.map((f) => `- **${f.question}** ${faqPlainText(f.answer, SITE_URL)}`).join("\n");
 
-  const body = `# ${BRAND_ENTITY_NAME} (iPhone)
+  const body = `# ${BRAND_ENTITY_NAME} (iPhone and Android)
 
-> Lumi is an iOS budgeting app that logs expenses by voice ("coffee, five euros"),
+> Lumi is an iPhone and Android budgeting app that logs expenses by voice ("coffee, five euros"),
 > auto-imports Apple Pay payments via iOS Shortcuts, and logs spending with a
-> Back Tap gesture without opening the app. No bank login required — all data
-> stays on the device. Includes an AI month-end spending forecast, AI receipt
+> Back Tap gesture without opening the app. No bank login and no account
+> required. Includes an AI month-end spending forecast, AI receipt
 > scanner, category budgets, savings goals, and 150+ currencies.
 
 Key facts:
 - Platform: iOS 16+ (iPhone), and Android (Google Play).
-- Pricing: Free plan (10 AI receipt scans/month, 2 budgets, voice input, Apple Pay import, Back Tap). Premium $4.99/month or $39.99/year (unlimited scans and budgets, AI forecast, full multi-currency).
-- Privacy: no bank account connection, no cloud storage of transactions, data stored on-device.
-- Differentiators vs YNAB / Monarch / Copilot: Back Tap instant logging, Apple Pay auto-import without bank access, local-first privacy.
+- Pricing: Free plan (10 AI receipt scans/month, 3 budgets, 4 voice entries, first 30 auto-logged expenses from Apple Pay, bank notifications and Back Tap, unlimited manual entries). Premium $4.99/month or $39.99/year (unlimited auto-logging, voice, scans and budgets, cloud sync, AI forecast, full multi-currency).
+- Privacy: no bank account connection. Without an account, records stay on the device. Cloud sync is a Premium feature; with it, a copy is stored in Google Firebase for sync and restore.
+- Differentiators vs YNAB / Monarch / Copilot: Back Tap instant logging, Apple Pay auto-import without bank access, no required account.
 - App Store: ${APP_STORE_URL}
 - App languages: English, Russian, Ukrainian, German, Spanish, Italian, Polish, Romanian, Japanese, Georgian.
 - Website languages: English, German, Spanish, Italian, Romanian, Russian, Ukrainian.

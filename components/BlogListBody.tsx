@@ -1,11 +1,11 @@
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { getAllPosts } from "@/lib/blog";
+import { getAllPosts, hasTranslation } from "@/lib/blog";
 import { translate, INTL_LOCALE, localePath, type Locale } from "@/lib/i18n";
 
 export default function BlogListBody({ locale }: { locale: Locale }) {
-  const posts = getAllPosts(locale);
+  const posts = getAllPosts(locale).filter((post) => hasTranslation(post.slug, locale));
   const t = (k: string) => translate(locale, k);
   const intl = INTL_LOCALE[locale];
   const base = locale === "en" ? "/blog" : `${localePath(locale)}/blog`;

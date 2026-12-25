@@ -1,14 +1,27 @@
 ---
-title: "Apple-Pay-Transaktionsverlauf finden (und warum er unvollständig ist)"
-seoTitle: "Apple-Pay-Verlauf anzeigen: alle Zahlungen finden (2026)"
-description: "Apple-Pay-Verlauf auf dem iPhone: Wallet → Karte → Transaktionen. Warum dort nur ein Teil steht und wo du den vollständigen Verlauf findest."
+title: "Apple-Pay-Verlauf anzeigen und sehen, wie viel du ausgegeben hast"
+seoTitle: "Apple-Pay-Verlauf: alle Zahlungen und Gesamtausgaben (2026)"
+description: "Wallet → Karte zeigt die letzten Apple-Pay-Zahlungen. Wo du die Gesamtsumme siehst, für welche Karten es sie gibt und was du ohne Summe in Wallet tust."
 date: "2026-07-16"
+updated: "2026-12-26"
 author: "Lumi Team"
 image: "/images/blog/how-to-see-apple-pay-transaction-history.png"
 tags: ["Apple Pay Transaktionsverlauf", "Apple Pay", "Wallet-App", "Ausgaben verfolgen", "iPhone-Budgetierung", "Ausgaben-Tracker"]
 ---
 
-Du hast dein Handy ans Terminal gehalten, es hat gepiept, und jetzt fragst du dich, wo diese Zahlung eigentlich gelandet ist. Einen Apple-Pay-Transaktionsverlauf gibt es — aber er ist über mehrere Orte verstreut, und keiner davon zeigt dir das vollständige Bild deiner Ausgaben. Hier ist, wo du suchen musst, was jede Ansicht zeigen kann und was nicht, und wie du aus Taps einen echten Ausgabenverlauf machst.
+**Für deinen Apple-Pay-Verlauf öffnest du Wallet auf dem iPhone und tippst auf eine Karte: Darunter stehen die letzten Transaktionen. Die Gesamtsumme steht an einer anderen Stelle, und Wallet zeigt sie nur für manche Karten.** Hier erfährst du, wo du beides findest und was du tust, wenn es für deine Karte keine Summe gibt.
+
+## So siehst du, wie viel du mit Apple Pay ausgegeben hast
+
+Öffne **Wallet**, tippe auf **⋯** und wähle **Insights** (iOS 27): Dort steht die Summe deiner Ausgaben pro Woche, Monat oder Jahr. Das geht nur bei Karten, deren Bank die Verbindung des Kontos mit Wallet erlaubt, und es zählen auch andere Käufe mit der Karte, nicht nur Apple Pay. Bei allen anderen Karten zeigt Wallet eine Liste ohne Summe.
+
+| Deine Karte | Wo die Summe steht |
+|---|---|
+| Apple Card | Wallet → Apple Card → Monatsaktivität |
+| Karte mit verbundenem Konto | Wallet → ⋯ → Insights |
+| Jede andere Karte | Nicht in Wallet: Bank-App oder Ausgaben-Tracker |
+
+Auf Apples Liste der [Banken mit Kontoverbindung](https://support.apple.com/en-us/111117) stehen vor allem britische Banken. Fehlt deine Bank dort, siehst du in Wallet keine Summe.
 
 ## Wo du Apple-Pay-Transaktionen findest
 
@@ -16,9 +29,9 @@ Du hast dein Handy ans Terminal gehalten, es hat gepiept, und jetzt fragst du di
 
 Öffne **Wallet**, tippe auf eine Karte, und du siehst die **letzten Transaktionen** — kürzliche Apple-Pay-Zahlungen mit dieser Karte auf diesem Gerät. Tippe auf eine Transaktion für Details: Händler, Betrag, Datum, manchmal eine Karte. Zwei Haken: Der Verlauf ist *pro Karte*, nicht kombiniert, und was erscheint, hängt von deiner Bank ab — manche liefern reiche Details an Wallet, andere wenig bis nichts.
 
-### In den Einstellungen, pro Gerät
+### Auf dem iPad oder Mac
 
-Gehe zu **Einstellungen → Wallet & Apple Pay**, tippe auf eine Karte und öffne den Tab **Transaktionen**. Nützlich, um zu prüfen, was von einem bestimmten Gerät bezahlt wurde — eine Apple Watch führt zum Beispiel ihre eigene Liste.
+Auf dem iPad gehst du zu **Einstellungen → Wallet & Apple Pay**. Auf einem Mac mit Touch ID findest du denselben Bereich in den **Systemeinstellungen**. Wähle eine Karte und dann den Tab **Transaktionen**. Auf der Apple Watch öffnest du Wallet und tippst auf eine Karte.
 
 ### In der App deiner Bank — die Quelle der Wahrheit
 
@@ -26,7 +39,7 @@ Jede Apple-Pay-Zahlung ist am Ende eine Kartenzahlung, deine Bank-App oder der K
 
 ## Warum der Wallet-Verlauf kein Ausgaben-Tracker ist
 
-Wallet beantwortet „Ist die Zahlung durchgegangen?" — nicht „Wie viel habe ich diesen Monat für Lebensmittel ausgegeben?" Vier strukturelle Lücken: Der Verlauf ist pro Karte und Gerät fragmentiert statt kombiniert; die Details hängen von der Bank-Integration ab; Bargeld, physische Kartenzahlungen und Überweisungen tauchen gar nicht auf; und es gibt keine Kategorien, Budgets oder Summen. Ein Blick in Wallet sagt dir etwas über den letzten Tap. Über deinen Monat sagt er nichts.
+Wallet beantwortet „Ist die Zahlung durchgegangen?". Die Frage „Wie viel habe ich diesen Monat für Lebensmittel ausgegeben?" beantwortet es bei den meisten Karten nicht. Es gibt vier Lücken: Ohne verbundenes Konto ist der Verlauf nach Karten getrennt und hat keine Summe; die Details hängen von deiner Bank ab; Zahlungen mit der physischen Karte erscheinen nur bei manchen Banken; und Bargeld taucht nie auf. Außerdem hat Wallet kein Budget, das dich vor dem Überziehen warnt.
 
 ## Aus Apple-Pay-Taps einen echten Ausgabenverlauf machen
 
@@ -40,7 +53,7 @@ Seit iOS 17 hat die Kurzbefehle-App einen **Transaktion**-Auslöser, der in dem 
 
 ### Kann ich alle Apple-Pay-Transaktionen in einer Liste sehen?
 
-Nativ nicht. Wallet zeigt den Verlauf pro Karte, pro Gerät, mit bankabhängigen Details. Die einzigen kombinierten Ansichten sind deine Kontoauszüge (pro Bank) oder ein Ausgaben-Tracker, der jede Transaktion über den Kurzbefehle-Transaktion-Auslöser im Moment des Entstehens erfasst.
+Bei den meisten Karten nicht. Wallet zeigt für jede Karte eine eigene Liste. Erlaubt deine Bank die Kontoverbindung, kann Wallet den Verlauf aller verbundenen Karten zeigen. Sonst bleiben die Kontoauszüge oder ein Ausgaben-Tracker, der jede Zahlung sofort erfasst.
 
 ### Warum fehlt eine Transaktion in Wallet?
 
