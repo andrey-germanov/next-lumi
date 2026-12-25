@@ -183,7 +183,7 @@ export default function LoginForm() {
       </p>
 
       <p style={{ textAlign: "center", fontSize: 12, color: "#8E8E93", marginTop: 28, lineHeight: 1.6 }}>
-        Lumi is privacy-first — your financial data stays on your device.
+        Without an account, your records stay on your device. When you sign in, a copy is stored in Google Firebase for sync.
         <br />
         By continuing you agree to our{" "}
         <Link href="/terms" style={{ color: "#63636B" }} className="hover:text-text">Terms</Link>{" "}

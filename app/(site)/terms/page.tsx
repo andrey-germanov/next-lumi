@@ -18,7 +18,7 @@ export default function TermsPage() {
       <main className="pt-24">
         <div className="mx-auto max-w-3xl px-6 py-16">
           <h1 className="text-3xl font-bold">Terms of Service</h1>
-          <p className="mt-4 text-text-muted">Last updated: March 2026</p>
+          <p className="mt-4 text-text-muted">Last updated: December 2026</p>
 
           <div className="prose mt-8">
             <h2>Acceptance of Terms</h2>
@@ -38,18 +38,22 @@ export default function TermsPage() {
 
             <h2>User Accounts</h2>
             <p>
-              Lumi does not require account creation. All data is stored
-              locally on your device. You are responsible for maintaining the
-              security of your device and any data stored within the App.
+              You can use Lumi without an account. In that case your financial
+              records are stored on your device. If you sign in and use cloud
+              sync, a copy of your data is also stored in Google Firebase so
+              that it can be synced between your devices and restored. You are
+              responsible for maintaining the security of your device, your
+              account credentials, and any data stored within the App.
             </p>
 
             <h2>Subscriptions</h2>
             <p>
               Lumi offers a free tier and a premium subscription. Premium
-              subscriptions are billed through the Apple App Store. You can
-              manage or cancel your subscription through your App Store
-              account settings. Refunds are handled by Apple according to
-              their refund policy.
+              subscriptions are billed through the Apple App Store or Google
+              Play, depending on where you bought them. You can manage or
+              cancel your subscription in the account settings of that store.
+              Refunds are handled by Apple or Google according to their refund
+              policies.
             </p>
 
             <h2>AI Receipt Scanning</h2>
@@ -72,9 +76,10 @@ export default function TermsPage() {
             <h2>Data and Privacy</h2>
             <p>
               Your use of the App is also governed by our{" "}
-              <a href="/privacy">Privacy Policy</a>. Your financial data is
-              stored locally on your device. We do not have access to your
-              financial data.
+              <a href="/privacy">Privacy Policy</a>. It explains what is
+              stored on your device, what is stored in the cloud if you use
+              sync, and which data is sent to service providers when you use
+              features such as AI receipt scanning or voice input.
             </p>
 
             <h2>Intellectual Property</h2>

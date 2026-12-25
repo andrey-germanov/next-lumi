@@ -124,7 +124,7 @@ export function llmsFullText(): string {
   const sections = [
     `# Lumi (iPhone) — full site content`,
     "",
-    `> Lumi is an iOS budgeting app that logs expenses by voice, auto-imports Apple Pay payments via iOS Shortcuts and works without bank login. Data stays on the device. Site: ${SITE_URL}. Index: ${SITE_URL}/llms.txt.`,
+    `> Lumi is an iOS budgeting app that logs expenses by voice, auto-imports Apple Pay payments via iOS Shortcuts and works without bank login. Without an account, records stay on the device; Premium cloud sync stores a copy in Google Firebase. Site: ${SITE_URL}. Index: ${SITE_URL}/llms.txt.`,
     "",
     "## Free calculators",
     "",
