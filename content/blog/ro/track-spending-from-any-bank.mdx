@@ -1,0 +1,123 @@
+---
+title: "Cum urmărești cheltuielile din orice bancă fără să conectezi contul"
+seoTitle: "Cheltuieli din orice bancă, fără conectare la bancă (2026)"
+description: "Banca îți trimite deja o notificare la fiecare plată. Cum o transformi într-o cheltuială, ce bănci merg pe iPhone și Android și ce nu se înregistrează."
+date: "2026-12-26"
+author: "Lumi Team"
+image: ""
+tags: ["cheltuieli din orice bancă", "notificări bancare", "fără conectare la bancă", "evidența cheltuielilor iphone", "mai multe bănci", "scurtături ios 27"]
+---
+
+**Poți urmări cheltuielile din orice bancă fără să dai unei aplicații datele de acces la cont. Banca îți trimite deja o notificare când plătești, iar o aplicație de cheltuieli o poate citi și poate salva plata.** Pe un iPhone cu iOS 27 merge cu orice aplicație bancară care trimite notificări de plată. Pe Android merge cu o listă de bănci și cu orice card din Google Wallet.
+
+<BankPushDemo />
+
+## Cum funcționează
+
+1. Plătești cu cardul, în magazin sau online.
+2. Banca trimite notificarea obișnuită, cu suma și magazinul.
+3. [Lumi](/) citește textul, înregistrează cheltuiala și alege o categorie.
+
+Limba și formatul nu contează. „You spent £3.80”, „Kartenzahlung 42,90 €” și „Plata 185,00 MDL” devin toate cheltuieli obișnuite, în moneda corectă.
+
+## Ce bănci funcționează
+
+**Pe iPhone nu există o listă de bănci.** Alegi singur aplicațiile și poți adăuga mai multe într-o singură automatizare. Aceasta urmărește patru bănci din trei țări:
+
+![Automatizare pe iPhone care primește notificări de la maibank, monobank, Privat24 și Revolut](/images/landing/shared/bank-notifications-shortcut.jpg)
+
+**Pe Android, Lumi citește aceste aplicații:**
+
+| Regiune | Aplicații |
+|---|---|
+| Orice țară | Google Wallet, Samsung Wallet, PayPal |
+| Europa | Revolut, Wise, N26, Monzo, Starling, Commerzbank, Santander, BBVA, BNL, mBank, IKO, BT Pay |
+| Europa de Est, Caucaz | monobank, Privat24, Bank of Georgia, TBC, T-Bank, Sberbank |
+| Turcia | Garanti BBVA, Yapı Kredi |
+| Statele Unite | Chase, Bank of America |
+
+Banca ta nu e aici? Plătește cu telefonul prin Google Wallet. Wallet trimite propria notificare, așa că merge cardul oricărei bănci.
+
+## De ce nu ajunge aplicația unei singure bănci
+
+Cei mai mulți oameni nu țin toți banii într-un singur loc. Într-un [sondaj McKinsey](https://www.mckinsey.com/industries/financial-services/our-insights/at-last-customers-first-ai-powered-personalization-can-help-banks-create-value) din șase țări europene, în 2025 un client avea conturi la 2,6 bănci în medie. În 2021 erau două.
+
+<BarChart title="Bănci per client, șase țări europene" data="2021:2,0|2025:2,6" highlight="2025" note="Sursa: McKinsey Retail Banking Survey, 2025." />
+
+Fiecare aplicație bancară îți arată doar partea ei din lună. Și ai mult de adunat: în zona euro, oamenii fac [2,2 cumpărături pe zi](https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2026.en.html), adică vreo 66 pe lună. În 2026 au plătit în magazine cu cardul mai des decât cu numerar, pentru prima dată.
+
+<BarChart title="Cum se plătește în magazine, zona euro, 2026" unit="%" data="Card:45|Numerar:44|Aplicație mobilă:9" highlight="Card" note="Pondere din numărul plăților. Sursa: Banca Centrală Europeană, SPACE 2026." />
+
+Să scrii de mână 66 de cumpărături pe lună: aici renunță cei mai mulți. În Lumi, cam jumătate din înregistrări apar deja automat:
+
+<BarChart title="Cum ajung cheltuielile în Lumi" unit="%" data="De mână:39|Automatizarea Apple Wallet:33|Notificări bancare pe iPhone:14|Notificări de plată pe Android:3|Voce, bonuri, widgeturi și altele:11" highlight="Notificări bancare pe iPhone" note="Pondere din toate înregistrările, 25 noiembrie – 25 decembrie 2026. În acea lună, notificările bancare pe iPhone au venit din 30 de țări, în 25 de monede." />
+
+## Configurare pe iPhone
+
+Ai nevoie de iOS 27, care merge pe iPhone 11 și modele mai noi.
+
+1. Activează notificările în aplicația băncii, cu suma și magazinul vizibile.
+2. În Lumi, deschide **Setări → Notificări bancare** și atinge **Adaugă comanda rapidă**.
+3. În comandă, alege banca ta. Atinge **+** ca să adaugi altele.
+4. Extinde acțiunea și atinge **Activează**.
+5. Revino în Lumi și atinge **Verifică**. Lumi face un test și confirmă legătura.
+
+Pe un iPhone mai vechi, folosește [automatizarea Apple Wallet](/blog/how-to-track-apple-pay-spending). Merge de la iOS 17, dar numai cu Apple Pay.
+
+<ArticleCTA />
+
+## Configurare pe Android
+
+1. Instalează Lumi din [Google Play](https://play.google.com/store/apps/details?id=com.andrey5454germanov.moneytracker).
+2. În setări, deschide **Înregistrare automată plăți cu cardul** și permite accesul la notificări.
+3. Alege aplicațiile de plată pe care Lumi le poate citi. Pe celelalte le ignoră.
+
+## Ce se înregistrează și ce nu
+
+| Notificare | Ce face Lumi |
+|---|---|
+| Plată cu cardul sau online, abonament | Înregistrează o cheltuială |
+| Bani trimiși sau primiți | Îi sare. Pe iPhone poți activa opțiunea |
+| Plată respinsă, blocare temporară | O sare |
+| Rambursare, retragere de numerar | O sare: adaug-o de mână |
+| Reclamă, cashback, cod de unică folosință | O sare |
+
+## Notificări sau conectare la bancă?
+
+| | Notificări | Conectare la bancă |
+|---|---|---|
+| Acces la bancă | Nu e nevoie niciodată | Aprobi accesul la banca ta |
+| Bănci | Oricare trimite notificări (iPhone) | Doar cele de pe lista furnizorului |
+| Plăți din trecut | Nu, doar cele noi | De obicei da |
+| Soldul contului | Nu | Da |
+
+Dacă ai nevoie de sold și de tranzacțiile vechi, e mai bună o conectare. Dacă vrei să înregistrezi plățile noi fără să dai acces, ajung notificările. Mai multe: [ce știe despre tine aplicația de buget](/blog/what-your-budgeting-app-knows-about-you).
+
+## Ce se întâmplă cu textul
+
+Pe iPhone, Lumi șterge întâi numerele de card, soldurile și codurile de unică folosință, direct pe telefon. Dacă formatul e nou, trimite restul textului la un serviciu de IA (Claude, de la Anthropic), care găsește suma și magazinul. După ce a învățat un format, îl poate citi pe telefon. Pe Android, notificarea se citește pe telefon. Pentru un magazin necunoscut, Lumi trimite la IA numele și suma, ca să aleagă o categorie.
+
+## Limite de știut
+
+- **Notificarea trebuie să arate detaliile.** Dacă banca ascunde suma, nu e nimic de citit.
+- **Aplicațiile blocate nu merg.** Dacă protejezi aplicația băncii cu setarea iPhone „Solicită Face ID”, iOS nu transmite notificările ei.
+- **Numerarul nu se vede.** Adaugă-l [cu vocea sau cu Back Tap](/blog/how-to-log-expenses-without-typing).
+- **Planul gratuit:** primele 30 de cheltuieli automate. Apoi ai nevoie de Premium: 4,99 $ pe lună sau 39,99 $ pe an. Introducerea manuală e gratuită și fără limită.
+
+## Întrebări frecvente
+
+### Pot urmări mai multe bănci într-o singură aplicație?
+
+Da. Adaugă aplicația fiecărei bănci în automatizare. Toate plățile ajung într-o singură listă, cu un total în moneda ta principală.
+
+### E sigur ca o aplicație să citească notificările băncii?
+
+Riscul e mai mic decât cu datele de acces la bancă: o notificare nu poate muta bani și nu deschide contul. Pe iPhone, la Lumi ajung doar notificările aplicațiilor alese de tine. Pe Android, accesul e pentru toate notificările, dar Lumi citește doar aplicațiile alese.
+
+### Ce se întâmplă dacă nu am internet sau Lumi e închisă?
+
+Lumi nu trebuie să fie deschisă. Fără internet, păstrează notificarea și termină înregistrarea data viitoare când deschizi aplicația.
+
+### Se va înregistra aceeași plată de două ori?
+
+Dacă banca trimite același text de două ori într-un minut, Lumi îl salvează o singură dată. Nu folosi pentru același card și automatizarea Apple Wallet, și notificările băncii, pentru că sunt două surse diferite.

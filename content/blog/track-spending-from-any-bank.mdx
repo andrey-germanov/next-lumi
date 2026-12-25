@@ -1,0 +1,123 @@
+---
+title: "How to Track Spending From Any Bank Without Linking Your Account"
+seoTitle: "Track Spending From Any Bank, No Bank Login (2026)"
+description: "Your bank already sends a notification for every purchase. How to turn it into an expense, which banks work on iPhone and Android, and what is not logged."
+date: "2026-12-26"
+author: "Lumi Team"
+image: ""
+tags: ["track spending any bank", "bank notifications", "no bank login", "expense tracker iphone", "multiple bank accounts", "ios 27 shortcuts"]
+---
+
+**You can track spending from any bank without giving an app your bank login. Your bank already sends a notification when you pay, and an expense tracker can read that notification and save the purchase.** On an iPhone with iOS 27 this works with every bank app that sends purchase notifications. On Android it works with a list of banks and with any card in Google Wallet.
+
+<BankPushDemo />
+
+## How it works
+
+1. You pay by card, online or in a store.
+2. Your bank sends its usual notification with the amount and the store.
+3. [Lumi](/) reads the text, logs the expense and picks a category.
+
+The language and the format do not matter. "You spent £3.80", "Kartenzahlung 42,90 €" and "Plata 185,00 MDL" all become a normal expense in the right currency.
+
+## Which banks work
+
+**On iPhone there is no bank list.** You choose the apps yourself, and you can add several to one automation. This one listens to four banks from three countries:
+
+![iPhone automation that listens to notifications from maibank, monobank, Privat24 and Revolut](/images/landing/shared/bank-notifications-shortcut.jpg)
+
+**On Android, Lumi reads these apps:**
+
+| Region | Apps |
+|---|---|
+| Any country | Google Wallet, Samsung Wallet, PayPal |
+| Europe | Revolut, Wise, N26, Monzo, Starling, Commerzbank, Santander, BBVA, BNL, mBank, IKO, BT Pay |
+| Eastern Europe, Caucasus | monobank, Privat24, Bank of Georgia, TBC, T-Bank, Sberbank |
+| Turkey | Garanti BBVA, Yapı Kredi |
+| United States | Chase, Bank of America |
+
+Your bank is not there? Pay with your phone through Google Wallet. Wallet sends its own notification, so the card of any bank works.
+
+## Why one bank app is not enough
+
+Most people do not keep all their money in one place. In a [McKinsey survey](https://www.mckinsey.com/industries/financial-services/our-insights/at-last-customers-first-ai-powered-personalization-can-help-banks-create-value) of six European countries, customers had accounts at 2.6 banks on average in 2025. In 2021 it was two.
+
+<BarChart title="Banks per customer, six European countries" data="2021:2.0|2025:2.6" highlight="2025" note="Source: McKinsey Retail Banking Survey, 2025." />
+
+Each bank app shows only its own part of your month. And there is a lot to add up: people in the euro area make [2.2 purchases a day](https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2026.en.html), or about 66 a month. In 2026 they paid by card in stores more often than in cash for the first time.
+
+<BarChart title="How people pay in stores, euro area, 2026" unit="%" data="Card:45|Cash:44|Mobile app:9" highlight="Card" note="Share of the number of payments. Source: European Central Bank, SPACE 2026." />
+
+Typing 66 purchases a month is where most people stop. In Lumi, about half of all entries are now logged automatically:
+
+<BarChart title="How expenses get into Lumi" unit="%" data="By hand:39|Apple Wallet automation:33|Bank notifications on iPhone:14|Payment notifications on Android:3|Voice, receipts, widgets and other:11" highlight="Bank notifications on iPhone" note="Share of all entries, November 25 to December 25, 2026. In that month, bank notifications on iPhone came from 30 countries in 25 currencies." />
+
+## Set it up on iPhone
+
+You need iOS 27, which runs on iPhone 11 and newer.
+
+1. Turn on notifications in your bank app, with the amount and the store visible.
+2. In Lumi, open **Settings → Bank notifications** and tap **Add Shortcut**.
+3. In the shortcut, choose your bank. Tap **+** to add more.
+4. Expand the action and tap **Turn On**.
+5. Go back to Lumi and tap **Check**. Lumi runs a test and confirms the link.
+
+On an older iPhone, use the [Apple Wallet automation](/blog/how-to-track-apple-pay-spending). It works from iOS 17, but only for Apple Pay.
+
+<ArticleCTA />
+
+## Set it up on Android
+
+1. Install Lumi from [Google Play](https://play.google.com/store/apps/details?id=com.andrey5454germanov.moneytracker).
+2. Open **Auto-log card payments** in Settings and allow notification access.
+3. Choose the payment apps Lumi may read. It ignores all others.
+
+## What is logged and what is skipped
+
+| Notification | What Lumi does |
+|---|---|
+| Card or online purchase, subscription | Logs an expense |
+| Money you send or receive | Skips it. On iPhone you can turn it on |
+| Declined payment, temporary hold | Skips it |
+| Refund, cash withdrawal | Skips it: add it by hand |
+| Promo, cashback, one-time code | Skips it |
+
+## Notifications or a bank connection?
+
+| | Notifications | Bank connection |
+|---|---|---|
+| Bank login | Never needed | You approve access at your bank |
+| Banks | Any that sends notifications (iPhone) | Only banks on the provider's list |
+| Past purchases | No, only new ones | Usually yes |
+| Account balance | No | Yes |
+
+If you need your balance and old transactions, a connection is better. If you want new purchases logged without sharing access, notifications are enough. More on this: [what your budgeting app knows about you](/blog/what-your-budgeting-app-knows-about-you).
+
+## What happens to the text
+
+On iPhone, Lumi removes card numbers, balances and one-time codes on the phone first. When it sees a new notification format, it sends the remaining text to an AI service (Claude by Anthropic) to find the amount and the store. After it has learned a format, it can read it on the phone. On Android, the notification is read on the phone. For a store it does not know, Lumi sends the name and the amount to the AI to choose a category.
+
+## Limits to know about
+
+- **The notification must show the details.** If your bank hides the amount, there is nothing to read.
+- **Locked apps do not work.** If you protect the bank app with the iPhone setting **Require Face ID**, iOS does not pass its notifications on.
+- **Cash is invisible.** Add it [by voice or with Back Tap](/blog/how-to-log-expenses-without-typing).
+- **Free plan:** the first 30 automatic expenses. After that you need Premium: $4.99 a month or $39.99 a year. Typing expenses is free without a limit.
+
+## FAQ
+
+### Can I track several banks in one app?
+
+Yes. Add each bank app to the automation. All purchases go to one list, with one total in your main currency.
+
+### Is it safe to let an app read bank notifications?
+
+It is a smaller risk than a bank login: a notification cannot move money or open your account. On iPhone, only notifications from the apps you choose reach Lumi. On Android, access covers all notifications, but Lumi reads only the apps you pick.
+
+### What if my phone is offline or Lumi is closed?
+
+Lumi does not need to be open. If there is no internet, Lumi keeps the notification and finishes the expense the next time you open the app.
+
+### Will the same purchase be logged twice?
+
+If your bank sends the same text twice within a minute, Lumi saves it once. Do not use the Apple Wallet automation and bank notifications for the same card, because these are two different sources.

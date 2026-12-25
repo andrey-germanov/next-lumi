@@ -1,0 +1,123 @@
+---
+title: "Come registrare le spese di qualsiasi banca senza collegare il conto"
+seoTitle: "Registrare le spese di qualsiasi banca senza accesso (2026)"
+description: "La tua banca invia già una notifica per ogni acquisto. Come trasformarla in una spesa, quali banche funzionano su iPhone e Android e cosa non viene salvato."
+date: "2026-12-26"
+author: "Lumi Team"
+image: ""
+tags: ["registrare spese qualsiasi banca", "notifiche della banca", "senza accesso bancario", "app spese iphone", "più banche", "comandi rapidi ios 27"]
+---
+
+**Puoi registrare le spese di qualsiasi banca senza dare a un'app le credenziali del conto. La tua banca invia già una notifica quando paghi, e un'app per le spese può leggerla e salvare l'acquisto.** Su un iPhone con iOS 27 funziona con ogni app bancaria che invia notifiche di acquisto. Su Android funziona con un elenco di banche e con qualsiasi carta in Google Wallet.
+
+<BankPushDemo />
+
+## Come funziona
+
+1. Paghi con la carta, in negozio o online.
+2. La banca invia la solita notifica con l'importo e il negozio.
+3. [Lumi](/) legge il testo, registra la spesa e sceglie una categoria.
+
+La lingua e il formato non contano. "You spent £3.80", "Kartenzahlung 42,90 €" e "Plata 185,00 MDL" diventano tutte spese normali nella valuta giusta.
+
+## Quali banche funzionano
+
+**Su iPhone non c'è un elenco di banche.** Scegli tu le app e puoi aggiungerne diverse a una sola automazione. Questa ascolta quattro banche di tre Paesi:
+
+![Automazione iPhone che riceve le notifiche di maibank, monobank, Privat24 e Revolut](/images/landing/shared/bank-notifications-shortcut.jpg)
+
+**Su Android Lumi legge queste app:**
+
+| Area | App |
+|---|---|
+| Qualsiasi Paese | Google Wallet, Samsung Wallet, PayPal |
+| Europa | Revolut, Wise, N26, Monzo, Starling, Commerzbank, Santander, BBVA, BNL, mBank, IKO, BT Pay |
+| Europa dell'Est, Caucaso | monobank, Privat24, Bank of Georgia, TBC, T-Bank, Sberbank |
+| Turchia | Garanti BBVA, Yapı Kredi |
+| Stati Uniti | Chase, Bank of America |
+
+La tua banca non c'è? Paga con il telefono tramite Google Wallet. Wallet invia una sua notifica, quindi va bene la carta di qualsiasi banca.
+
+## Perché l'app di una sola banca non basta
+
+La maggior parte delle persone non tiene tutti i soldi in un posto solo. Secondo un [sondaggio McKinsey](https://www.mckinsey.com/industries/financial-services/our-insights/at-last-customers-first-ai-powered-personalization-can-help-banks-create-value) in sei Paesi europei, nel 2025 i clienti avevano conti in media presso 2,6 banche. Nel 2021 erano due.
+
+<BarChart title="Banche per cliente, sei Paesi europei" data="2021:2,0|2025:2,6" highlight="2025" note="Fonte: McKinsey Retail Banking Survey, 2025." />
+
+Ogni app bancaria mostra solo la sua parte del mese. E da sommare c'è molto: nell'area euro si fanno [2,2 acquisti al giorno](https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2026.en.html), circa 66 al mese. Nel 2026, per la prima volta, nei negozi si è pagato con la carta più spesso che in contanti.
+
+<BarChart title="Come si paga nei negozi, area euro, 2026" unit="%" data="Carta:45|Contanti:44|App mobile:9" highlight="Carta" note="Quota sul numero dei pagamenti. Fonte: Banca centrale europea, SPACE 2026." />
+
+Scrivere a mano 66 acquisti al mese: è qui che quasi tutti rinunciano. In Lumi circa metà delle voci è ormai registrata in automatico:
+
+<BarChart title="Come arrivano le spese in Lumi" unit="%" data="A mano:39|Automazione Apple Wallet:33|Notifiche della banca su iPhone:14|Notifiche di pagamento su Android:3|Voce, scontrini, widget e altro:11" highlight="Notifiche della banca su iPhone" note="Quota su tutte le voci, 25 novembre – 25 dicembre 2026. In quel mese le notifiche bancarie su iPhone sono arrivate da 30 Paesi in 25 valute." />
+
+## Configurazione su iPhone
+
+Serve iOS 27, che funziona su iPhone 11 e modelli successivi.
+
+1. Attiva le notifiche nell'app della banca, con importo e negozio visibili.
+2. In Lumi apri **Impostazioni → Notifiche della banca** e tocca **Aggiungi scorciatoia**.
+3. Nel comando rapido scegli la tua banca. Tocca **+** per aggiungerne altre.
+4. Espandi l'azione e tocca **Attiva**.
+5. Torna in Lumi e tocca **Verifica**. Lumi fa una prova e conferma il collegamento.
+
+Su un iPhone più vecchio usa l'[automazione di Apple Wallet](/blog/how-to-track-apple-pay-spending). Funziona da iOS 17, ma solo con Apple Pay.
+
+<ArticleCTA />
+
+## Configurazione su Android
+
+1. Installa Lumi da [Google Play](https://play.google.com/store/apps/details?id=com.andrey5454germanov.moneytracker).
+2. Nelle impostazioni apri **Registra pagamenti con carta** e consenti l'accesso alle notifiche.
+3. Scegli le app di pagamento che Lumi può leggere. Le altre vengono ignorate.
+
+## Cosa viene registrato e cosa no
+
+| Notifica | Cosa fa Lumi |
+|---|---|
+| Acquisto con carta o online, abbonamento | Registra una spesa |
+| Denaro inviato o ricevuto | Lo salta. Su iPhone puoi attivarlo |
+| Pagamento rifiutato, blocco temporaneo | Lo salta |
+| Rimborso, prelievo di contanti | Lo salta: aggiungilo a mano |
+| Promozione, cashback, codice monouso | Lo salta |
+
+## Notifiche o collegamento con la banca?
+
+| | Notifiche | Collegamento con la banca |
+|---|---|---|
+| Accesso bancario | Mai necessario | Autorizzi l'accesso presso la tua banca |
+| Banche | Tutte quelle che inviano notifiche (iPhone) | Solo quelle nell'elenco del fornitore |
+| Acquisti passati | No, solo quelli nuovi | Di solito sì |
+| Saldo del conto | No | Sì |
+
+Se ti servono il saldo e i movimenti passati, è meglio un collegamento. Se vuoi registrare i nuovi acquisti senza condividere l'accesso, bastano le notifiche. Per saperne di più: [cosa sa di te la tua app di budget](/blog/what-your-budgeting-app-knows-about-you).
+
+## Cosa succede al testo
+
+Su iPhone Lumi elimina prima i numeri di carta, i saldi e i codici monouso, direttamente sul telefono. Se il formato è nuovo, invia il testo rimanente a un servizio di IA (Claude di Anthropic) per trovare l'importo e il negozio. Quando ha imparato un formato, può leggerlo sul telefono. Su Android la notifica viene letta sul telefono. Se non conosce un negozio, Lumi invia il nome e l'importo all'IA per scegliere la categoria.
+
+## Limiti da conoscere
+
+- **La notifica deve mostrare i dettagli.** Se la banca nasconde l'importo, non c'è nulla da leggere.
+- **Le app bloccate non funzionano.** Se proteggi l'app della banca con l'impostazione iPhone "Richiedi Face ID", iOS non trasmette le sue notifiche.
+- **I contanti non si vedono.** Aggiungili [con la voce o con Back Tap](/blog/how-to-log-expenses-without-typing).
+- **Piano gratuito:** le prime 30 spese automatiche. Poi serve Premium: 4,99 $ al mese o 39,99 $ all'anno. Scrivere le spese a mano è gratis e senza limiti.
+
+## FAQ
+
+### Posso registrare più banche in una sola app?
+
+Sì. Aggiungi l'app di ogni banca all'automazione. Tutti gli acquisti finiscono in un unico elenco, con un totale nella tua valuta principale.
+
+### È sicuro far leggere a un'app le notifiche della banca?
+
+Il rischio è minore rispetto alle credenziali bancarie: una notifica non può spostare denaro né aprire il conto. Su iPhone a Lumi arrivano solo le notifiche delle app che scegli. Su Android il permesso vale per tutte le notifiche, ma Lumi legge solo le app scelte.
+
+### E se non c'è internet o Lumi è chiusa?
+
+Lumi non deve essere aperta. Senza internet conserva la notifica e completa la registrazione la prossima volta che apri l'app.
+
+### Lo stesso acquisto verrà registrato due volte?
+
+Se la banca invia lo stesso testo due volte in un minuto, Lumi lo salva una volta sola. Non usare per la stessa carta sia l'automazione di Apple Wallet sia le notifiche della banca, perché sono due fonti diverse.

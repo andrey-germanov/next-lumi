@@ -132,10 +132,19 @@ html { scroll-behavior: smooth; }
 .prose a  { color: #6C63FF; text-decoration: underline; text-underline-offset: 2px; }
 .prose a:hover { color: #5B53EE; }
 .prose ul, .prose ol { color: #63636B; margin-bottom: 1.25rem; padding-left: 1.5rem; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
 .prose li { margin-bottom: .5rem; line-height: 1.75; }
+.prose li::marker { color: #8E8E93; }
+.prose img { border-radius: 16px; }
 .prose blockquote { border-left: 2px solid rgba(0,0,0,0.12); padding-left: 1rem; color: #63636B; font-style: italic; margin: 1.5rem 0; }
 .prose table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
 .prose th, .prose td { border: 1px solid rgba(0,0,0,0.08); padding: .75rem; text-align: left; }
 .prose th { background: #F7F7F8; color: #0D0D0D; font-weight: 600; }
 .prose td { color: #63636B; }
+/* Wide tables scroll on their own instead of widening the page. */
+@media (max-width: 640px) {
+  .prose table { display: block; overflow-x: auto; font-size: .9rem; }
+  .prose th, .prose td { padding: .6rem; }
+}
 .prose hr { border: none; border-top: 1px solid rgba(0,0,0,0.08); margin: 2rem 0; }

@@ -1,0 +1,123 @@
+---
+title: "Ausgaben von jeder Bank erfassen, ohne dein Konto zu verknüpfen"
+seoTitle: "Ausgaben jeder Bank erfassen, ohne Bank-Login (2026)"
+description: "Deine Bank schickt bei jedem Kauf eine Mitteilung. So wird daraus eine Ausgabe, diese Banken gehen auf iPhone und Android, und das wird nicht erfasst."
+date: "2026-12-26"
+author: "Lumi Team"
+image: ""
+tags: ["Ausgaben jeder Bank erfassen", "Bank-Mitteilungen", "ohne Bank-Login", "Ausgaben-Tracker iPhone", "mehrere Banken", "iOS 27 Kurzbefehle"]
+---
+
+**Du kannst Ausgaben von jeder Bank erfassen, ohne einer App deinen Bank-Login zu geben. Deine Bank schickt beim Bezahlen ohnehin eine Mitteilung, und ein Ausgaben-Tracker kann sie lesen und den Kauf speichern.** Auf dem iPhone mit iOS 27 geht das mit jeder Bank-App, die Kaufmitteilungen schickt. Auf Android geht es mit einer Liste von Banken und mit jeder Karte in Google Wallet.
+
+<BankPushDemo />
+
+## So funktioniert es
+
+1. Du bezahlst mit Karte, im Laden oder online.
+2. Deine Bank schickt ihre normale Mitteilung mit Betrag und Händler.
+3. [Lumi](/) liest den Text, erfasst die Ausgabe und wählt eine Kategorie.
+
+Sprache und Format spielen keine Rolle. „You spent £3.80“, „Kartenzahlung 42,90 €“ und „Plata 185,00 MDL“ werden alle zu normalen Ausgaben in der richtigen Währung.
+
+## Welche Banken funktionieren
+
+**Auf dem iPhone gibt es keine Bankenliste.** Du wählst die Apps selbst und kannst mehrere in eine Automation aufnehmen. Diese hört auf vier Banken aus drei Ländern:
+
+![iPhone-Automation, die Mitteilungen von maibank, monobank, Privat24 und Revolut empfängt](/images/landing/shared/bank-notifications-shortcut.jpg)
+
+**Auf Android liest Lumi diese Apps:**
+
+| Region | Apps |
+|---|---|
+| Jedes Land | Google Wallet, Samsung Wallet, PayPal |
+| Europa | Revolut, Wise, N26, Monzo, Starling, Commerzbank, Santander, BBVA, BNL, mBank, IKO, BT Pay |
+| Osteuropa, Kaukasus | monobank, Privat24, Bank of Georgia, TBC, T-Bank, Sberbank |
+| Türkei | Garanti BBVA, Yapı Kredi |
+| USA | Chase, Bank of America |
+
+Deine Bank fehlt? Bezahle mit dem Telefon über Google Wallet. Wallet schickt eine eigene Mitteilung, deshalb funktioniert die Karte jeder Bank.
+
+## Warum eine Bank-App nicht reicht
+
+Die meisten Menschen haben nicht ihr ganzes Geld an einem Ort. Laut einer [McKinsey-Umfrage](https://www.mckinsey.com/industries/financial-services/our-insights/at-last-customers-first-ai-powered-personalization-can-help-banks-create-value) in sechs europäischen Ländern hatten Kunden 2025 im Schnitt Konten bei 2,6 Banken. 2021 waren es zwei.
+
+<BarChart title="Banken pro Kunde, sechs europäische Länder" data="2021:2,0|2025:2,6" highlight="2025" note="Quelle: McKinsey Retail Banking Survey, 2025." />
+
+Jede Bank-App zeigt nur ihren Teil deines Monats. Und es kommt viel zusammen: Menschen im Euroraum machen [2,2 Käufe am Tag](https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2026.en.html), also etwa 66 im Monat. 2026 haben sie im Laden zum ersten Mal öfter mit Karte als bar bezahlt.
+
+<BarChart title="So wird im Laden bezahlt, Euroraum, 2026" unit=" %" data="Karte:45|Bargeld:44|Mobile App:9" highlight="Karte" note="Anteil an der Zahl der Zahlungen. Quelle: Europäische Zentralbank, SPACE 2026." />
+
+66 Käufe im Monat eintippen: Hier geben die meisten auf. In Lumi wird inzwischen etwa die Hälfte aller Einträge automatisch erfasst:
+
+<BarChart title="So kommen Ausgaben in Lumi" unit=" %" data="Von Hand:39|Apple-Wallet-Automation:33|Bank-Mitteilungen auf dem iPhone:14|Zahlungsmitteilungen auf Android:3|Sprache, Belege, Widgets und anderes:11" highlight="Bank-Mitteilungen auf dem iPhone" note="Anteil an allen Einträgen, 25. November bis 25. Dezember 2026. In diesem Monat kamen die Bank-Mitteilungen auf dem iPhone aus 30 Ländern in 25 Währungen." />
+
+## Einrichtung auf dem iPhone
+
+Du brauchst iOS 27. Es läuft auf dem iPhone 11 und neueren Modellen.
+
+1. Schalte in deiner Bank-App Mitteilungen ein, bei denen Betrag und Händler sichtbar sind.
+2. Öffne in Lumi **Einstellungen → Bank-Mitteilungen** und tippe auf **Kurzbefehl hinzufügen**.
+3. Wähle im Kurzbefehl deine Bank. Mit **+** fügst du weitere hinzu.
+4. Klappe die Aktion auf und tippe auf **Aktivieren**.
+5. Geh zurück zu Lumi und tippe auf **Prüfen**. Lumi macht einen Test und bestätigt die Verbindung.
+
+Auf einem älteren iPhone nutzt du die [Apple-Wallet-Automation](/blog/how-to-track-apple-pay-spending). Sie geht ab iOS 17, aber nur für Apple Pay.
+
+<ArticleCTA />
+
+## Einrichtung auf Android
+
+1. Installiere Lumi aus dem [Google Play Store](https://play.google.com/store/apps/details?id=com.andrey5454germanov.moneytracker).
+2. Öffne in den Einstellungen **Kartenzahlungen automatisch erfassen** und erlaube den Zugriff auf Mitteilungen.
+3. Wähle die Zahlungs-Apps, die Lumi lesen darf. Alle anderen ignoriert Lumi.
+
+## Was erfasst wird und was nicht
+
+| Mitteilung | Was Lumi macht |
+|---|---|
+| Karten- oder Onlinekauf, Abo | Erfasst eine Ausgabe |
+| Geld, das du sendest oder bekommst | Überspringt es. Auf dem iPhone kannst du es einschalten |
+| Abgelehnte Zahlung, vorläufige Reservierung | Überspringt sie |
+| Erstattung, Bargeldabhebung | Überspringt sie: trag sie von Hand ein |
+| Werbung, Cashback, Einmalcode | Überspringt sie |
+
+## Mitteilungen oder Kontoverbindung?
+
+| | Mitteilungen | Kontoverbindung |
+|---|---|---|
+| Bank-Login | Nie nötig | Du gibst den Zugriff bei deiner Bank frei |
+| Banken | Jede, die Mitteilungen schickt (iPhone) | Nur Banken auf der Liste des Anbieters |
+| Frühere Käufe | Nein, nur neue | Meist ja |
+| Kontostand | Nein | Ja |
+
+Brauchst du Kontostand und alte Umsätze, ist eine Verbindung besser. Willst du nur neue Käufe erfassen und keinen Zugriff teilen, reichen Mitteilungen. Mehr dazu: [was deine Budget-App über dich weiß](/blog/what-your-budgeting-app-knows-about-you).
+
+## Was mit dem Text passiert
+
+Auf dem iPhone entfernt Lumi zuerst Kartennummern, Kontostände und Einmalcodes, direkt auf dem Gerät. Ist das Format neu, geht der restliche Text an einen KI-Dienst (Claude von Anthropic), der Betrag und Händler findet. Hat Lumi ein Format gelernt, kann es dieses auf dem Gerät lesen. Auf Android wird die Mitteilung auf dem Gerät gelesen. Bei einem unbekannten Händler schickt Lumi Name und Betrag an die KI, um eine Kategorie zu wählen.
+
+## Das solltest du wissen
+
+- **Die Mitteilung muss die Details zeigen.** Versteckt deine Bank den Betrag, gibt es nichts zu lesen.
+- **Gesperrte Apps gehen nicht.** Schützt du die Bank-App mit der iPhone-Einstellung „Face ID erforderlich“, gibt iOS ihre Mitteilungen nicht weiter.
+- **Bargeld bleibt unsichtbar.** Trag es [per Sprache oder Back Tap](/blog/how-to-log-expenses-without-typing) ein.
+- **Kostenloser Plan:** die ersten 30 automatischen Ausgaben. Danach brauchst du Premium: 4,99 $ im Monat oder 39,99 $ im Jahr. Eintippen ist kostenlos und ohne Limit.
+
+## FAQ
+
+### Kann ich mehrere Banken in einer App erfassen?
+
+Ja. Füge jede Bank-App zur Automation hinzu. Alle Käufe landen in einer Liste, mit einer Summe in deiner Hauptwährung.
+
+### Ist es sicher, wenn eine App Bank-Mitteilungen liest?
+
+Das Risiko ist kleiner als bei einem Bank-Login: Eine Mitteilung kann kein Geld bewegen und öffnet kein Konto. Auf dem iPhone erreichen Lumi nur Mitteilungen der Apps, die du auswählst. Auf Android gilt der Zugriff für alle Mitteilungen, Lumi liest aber nur die gewählten Apps.
+
+### Was ist, wenn ich offline bin oder Lumi geschlossen ist?
+
+Lumi muss nicht geöffnet sein. Ohne Internet behält Lumi die Mitteilung und schließt den Eintrag ab, wenn du die App das nächste Mal öffnest.
+
+### Wird ein Kauf doppelt erfasst?
+
+Schickt deine Bank denselben Text zweimal innerhalb einer Minute, speichert Lumi ihn einmal. Nutze für dieselbe Karte nicht gleichzeitig die Apple-Wallet-Automation und Bank-Mitteilungen, denn das sind zwei verschiedene Quellen.

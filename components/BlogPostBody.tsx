@@ -6,6 +6,8 @@ import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import BankPushDemoArt from "@/components/blog/BankPushDemo";
+import BarChart from "@/components/blog/BarChart";
 import StoreButtons from "@/components/StoreButtons";
 import PreferredSourceBadge from "@/components/PreferredSourceBadge";
 import { APP_STORE_URL, BRAND_ENTITY_NAME, FOUNDER, FOUNDER_BYLINE, SITE_URL } from "@/lib/constants";
@@ -66,11 +68,22 @@ function Screenshot({ src, alt, caption }: { src: string; alt: string; caption?:
   );
 }
 
+/** Silent looping screen recording: <PhoneVideo src="…" caption="…" />. */
+function PhoneVideo({ src, caption }: { src: string; caption: string }) {
+  return (
+    <figure className="not-prose my-8 flex flex-col items-center">
+      <video src={src} autoPlay muted loop playsInline preload="metadata" aria-label={caption} width={360} height={744} className="w-full max-w-[260px] rounded-3xl border border-black/5" />
+      <figcaption className="mt-2 text-center text-xs text-text-muted sm:text-sm">{caption}</figcaption>
+    </figure>
+  );
+}
+
 export default function BlogPostBody({ post, locale }: { post: BlogPost; locale: Locale }) {
   const t = (k: string) => translate(locale, k);
   const intl = INTL_LOCALE[locale];
   const ArticleCTA = makeCta(t("blog.ctaBoth"));
   const a = makeAnchor(locale);
+  const BankPushDemo = () => <BankPushDemoArt locale={locale} />;
   const blogHref = locale === "en" ? "/blog" : `${localePath(locale)}/blog`;
   const canonicalPath = locale === "en" ? `/blog/${post.slug}` : `${localePath(locale)}/blog/${post.slug}`;
 
@@ -162,7 +175,7 @@ export default function BlogPostBody({ post, locale }: { post: BlogPost; locale:
           <div className="prose mt-12">
             <MDXRemote
               source={post.content}
-              components={{ ArticleCTA, a, Screenshots, Screenshot }}
+              components={{ ArticleCTA, a, Screenshots, Screenshot, BankPushDemo, BarChart, PhoneVideo }}
               options={{
                 mdxOptions: {
                   remarkPlugins: [remarkGfm],

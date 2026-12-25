@@ -26,6 +26,12 @@ export function cleanMdx(content: string): string {
             `![${alt}](${SITE_URL}${src})${caption ? `\n*${caption}*` : ""}\n`
         )
     )
+    // Charts become a list, so the numbers are not lost in the Markdown version.
+    .replace(/<BarChart\s+([^>]*?)\/>/g, (_, attrs: string) => {
+      const get = (name: string) => attrs.match(new RegExp(`${name}="([^"]*)"`))?.[1] ?? "";
+      const rows = get("data").split("|").map((row) => `- ${row.replace(/:(?=[^:]*$)/, ": ")}${get("unit")}`);
+      return [`**${get("title")}**`, "", ...rows, "", get("note")].join("\n");
+    })
     .replace(/^\s*<\/?[A-Z][A-Za-z0-9]*[^>]*>\s*$/gm, "")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
