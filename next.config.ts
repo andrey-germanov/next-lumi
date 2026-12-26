@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { NextConfig } from "next";
 import { MERGED_POSTS } from "./lib/blogRedirects";
-import { SITE_URL } from "./lib/constants";
+import { APP_STORE_URL, PLAY_STORE_URL, SITE_URL } from "./lib/constants";
 import type { Locale } from "./lib/i18n";
 
 const BLOG_DIR = path.join(process.cwd(), "content/blog");
@@ -95,6 +95,17 @@ const nextConfig: NextConfig = {
     // URLs to the English equivalents so link equity isn't lost to 404s.
     return [
       ...blogRedirects(),
+      // One download link for all phones. Computers get the page itself.
+      // Query parameters (ct, referrer, utm_*) are passed on to the store.
+      ...[
+        { ua: ".*(iPhone|iPad|iPod).*", destination: APP_STORE_URL },
+        { ua: ".*Android.*", destination: PLAY_STORE_URL },
+      ].map(({ ua, destination }) => ({
+        source: "/get-app",
+        has: [{ type: "header" as const, key: "user-agent", value: ua }],
+        destination,
+        permanent: false,
+      })),
       // The Android beta page is gone; the app is on Google Play now.
       { source: "/android", destination: "/", permanent: true },
       { source: "/:locale(ru|uk|ro|de|es|it)/android", destination: "/:locale", permanent: true },
