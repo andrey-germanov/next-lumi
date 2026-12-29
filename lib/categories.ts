@@ -35,6 +35,13 @@ export const DEFAULT_EXPENSE_CATEGORIES: Category[] = [
   { id: "car_maintenance", name: "Car Maintenance", icon: "🔧", color: "#F59E0B" },
   { id: "internet", name: "Internet & Phone", icon: "📡", color: "#84CC16" },
   { id: "loan_payment", name: "Loan Payment", icon: "💳", color: "#6B7280" },
+  { id: "taxi", name: "Taxi", icon: "🚕", color: "#FACC15" },
+  { id: "fast_food", name: "Fast Food", icon: "🍔", color: "#F97316" },
+  { id: "hotels", name: "Hotels", icon: "🏨", color: "#0EA5E9" },
+  { id: "games", name: "Games", icon: "🎮", color: "#8B5CF6" },
+  { id: "hobbies", name: "Hobbies", icon: "🎨", color: "#EC4899" },
+  { id: "services", name: "Services & Repairs", icon: "🧰", color: "#64748B" },
+  { id: "delivery", name: "Delivery & Post", icon: "📦", color: "#D97706" },
   { id: "other", name: "Other", icon: "📋", color: "#6B7280" },
   { id: "savings_deposit", name: "Savings", icon: "🏦", color: "#6C63FF" },
 ];

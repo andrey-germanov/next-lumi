@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "test:mcp": "npx -y tsx --test lib/server/mcp/create.test.ts",
     "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {

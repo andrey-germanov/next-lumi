@@ -2,6 +2,7 @@
 title: "Cum folosești ChatGPT pentru buget cu cifrele tale reale"
 description: "Folosește ChatGPT pentru buget cu cheltuielile tale reale, nu cu estimări. Date lipite vs. CSV vs. conector MCP live — comparație și pași de configurare."
 date: "2026-10-31"
+updated: "2026-12-29"
 author: "Lumi Team"
 image: "/images/blog/lumi-mcp-claude-chatgpt.png"
 tags: ["ChatGPT", "ChatGPT pentru buget", "MCP", "buget cu AI", "finanțe personale", "conector ChatGPT"]
@@ -39,7 +40,7 @@ https://lumi.herman-apps.com/api/mcp
 ```
 
 5. Alege **OAuth** ca metodă de autentificare și salvează. ChatGPT se înregistrează automat la Lumi — nu ai nevoie de client ID sau secret.
-6. Se deschide o pagină de autentificare Lumi. Autentifică-te cu contul Lumi și apasă **Permite** (**Allow**) pe ecranul de permisiuni doar în citire.
+6. Se deschide o pagină de autentificare Lumi. Autentifică-te cu contul Lumi și apasă **Permite** (**Allow**) pe ecranul de permisiuni. Caseta de acolo îi permite lui ChatGPT să adauge înregistrări noi; debifeaz-o dacă vrei să oferi doar acces de citire.
 7. Într-un chat nou, deschide meniul **+**, alege **Lumi** din conectorii tăi (sau din instrumentele modului dezvoltator) și pune întrebarea.
 
 Ai nevoie de **Lumi Premium** ($4.99/lună sau $39.99/an) ca să primești date prin conector, pentru că acesta citește datele tale sincronizate în cloud.
@@ -75,14 +76,14 @@ Dacă deja plătești pentru unul dintre ele, folosește-l pe acela. Dacă abia 
 ## Limite pe care e bine să le știi
 
 - **ChatGPT nu face înregistrarea.** Analizează date care există deja. Ai nevoie în continuare de obiceiul de a-ți nota cheltuielile — Lumi automatizează mare parte din asta cu [importul automat din Apple Pay](/blog/how-to-track-apple-pay-spending), voce și scanarea bonurilor.
-- **Doar în citire.** Conectorul Lumi nu poate adăuga sau edita tranzacții. Cere-i lui ChatGPT sfaturi, apoi acționează în aplicație.
+- **Adaugă, dar nu editează.** Dacă îi permiți, ChatGPT poate adăuga în Lumi cheltuieli, bugete, obiective și alte înregistrări noi. Ca să modifici sau să ștergi ceva, deschide aplicația.
 - **Nu este un consilier financiar.** ChatGPT e excelent la identificarea tiparelor și la simularea scenariilor, dar verifică orice ține de taxe, datorii sau investiții cu un specialist calificat.
 - **Venitul contează.** Dacă nu îți înregistrezi venitul în Lumi, răspunsurile despre rata de economisire vor fi greșite. În acest caz, conectorul îi spune AI-ului să te întrebe care îți este venitul — răspunde-i.
 
 ## Întrebări frecvente
 
 **Este sigur să-i dau lui ChatGPT acces la bugetul meu?**
-Cu conectorul Lumi, ChatGPT primește acces doar în citire prin OAuth standard și nu îți vede niciodată parola sau datele de autentificare bancară. Nu îți poate modifica datele. Ce citește devine parte din chat, așa că verifică setările de control al datelor din ChatGPT (de exemplu, cele privind antrenarea modelelor) dacă asta te îngrijorează.
+Cu conectorul Lumi, ChatGPT primește acces prin OAuth standard și nu îți vede niciodată parola sau datele de autentificare bancară. Îți poate citi datele și, dacă îi permiți, poate adăuga înregistrări noi, dar nu le poate edita sau șterge pe cele existente. Ce citește devine parte din chat, așa că verifică setările de control al datelor din ChatGPT (de exemplu, cele privind antrenarea modelelor) dacă asta te îngrijorează.
 
 **Se poate conecta ChatGPT direct la contul meu bancar?**
 Nu prin Lumi — Lumi nu se conectează la bănci. ChatGPT vede ce înregistrezi în Lumi. Tocmai de aceea funcționează în orice țară și cu orice bancă.

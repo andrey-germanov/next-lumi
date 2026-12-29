@@ -1,20 +1,21 @@
 ---
 title: "Lumi MCP: Verbinde dein Budget mit Claude, ChatGPT und jedem KI-Agenten"
 seoTitle: "Lumi MCP: Budget mit Claude & ChatGPT verbinden"
-description: "Mit dem MCP-Server von Lumi verbindest du dein Budget mit KI: Claude, ChatGPT & Co. lesen deine echten Ausgaben, Budgets und Ziele – nur lesend."
+description: "Mit dem MCP-Server von Lumi verbindest du dein Budget mit KI: Claude, ChatGPT & Co. lesen deine echten Ausgaben, Budgets und Ziele und legen neue Einträge an."
 date: "2026-10-31"
+updated: "2026-12-29"
 author: "Andrew, Founder of Lumi"
 image: "/images/blog/lumi-mcp-claude-chatgpt.png"
 tags: ["MCP", "MCP-Server Finanzen", "Claude", "ChatGPT", "Budget mit KI", "KI-Finanzassistent"]
 ---
 
-Mit dem neuen MCP-Server von Lumi kannst du dein Budget mit KI verbinden: Claude, ChatGPT oder jeder andere MCP-fähige KI-Agent bekommt Zugriff auf deine Lumi-Daten, und du kannst Fragen stellen wie *„Wie kann ich jeden Monat 15 % mehr sparen?“* – der Assistent antwortet dann auf Basis deiner tatsächlichen Ausgaben, Einnahmen, Budgets und Sparziele statt mit allgemeinen Tipps. Der Zugriff ist rein lesend, funktioniert über eine einzige URL und ist Teil von Lumi Premium.
+Mit dem neuen MCP-Server von Lumi kannst du dein Budget mit KI verbinden: Claude, ChatGPT oder jeder andere MCP-fähige KI-Agent bekommt Zugriff auf deine Lumi-Daten, und du kannst Fragen stellen wie *„Wie kann ich jeden Monat 15 % mehr sparen?“* – der Assistent antwortet dann auf Basis deiner tatsächlichen Ausgaben, Einnahmen, Budgets und Sparziele statt mit allgemeinen Tipps. Wenn du es erlaubst, kann der Assistent auch neue Einträge für dich anlegen: *„Trag das Mittagessen ein, 14 Euro, heute.“* Bestehende Einträge kann er weder bearbeiten noch löschen. Das Ganze funktioniert über eine einzige URL und ist Teil von Lumi Premium.
 
 Auf dieser Seite erfährst du, was der Connector macht, was die KI sehen kann und was nicht, wie du ihn in jedem Assistenten einrichtest und bei welchen Fragen er wirklich glänzt.
 
 ## Was ist der Lumi-MCP-Server?
 
-Der Lumi-MCP-Server ist eine sichere, rein lesende Brücke zwischen deinem Lumi-Konto und KI-Assistenten. Er nutzt das [Model Context Protocol](#was-ist-der-lumi-mcp-server) – den offenen Standard, über den Claude, ChatGPT, Cursor, VS Code und viele andere KI-Tools externe Daten anbinden. Sobald er verbunden ist, kann der Assistent deine Ausgabenübersichten bei Bedarf abrufen, während er dir antwortet.
+Der Lumi-MCP-Server ist eine sichere Brücke zwischen deinem Lumi-Konto und KI-Assistenten. Er nutzt das [Model Context Protocol](#was-ist-der-lumi-mcp-server) – den offenen Standard, über den Claude, ChatGPT, Cursor, VS Code und viele andere KI-Tools externe Daten anbinden. Sobald er verbunden ist, kann der Assistent deine Ausgabenübersichten bei Bedarf abrufen, während er dir antwortet, und neue Einträge speichern, wenn du ihn darum bittest.
 
 Ohne ihn heißt eine Frage an den Chatbot zu deinem Budget: CSV exportieren, Zahlen in den Chat kopieren und das Ganze jeden Monat wiederholen. Mit ihm holt sich der Assistent selbst, was er braucht – genau in dem Moment, in dem du fragst.
 
@@ -43,7 +44,7 @@ So sieht eine typische Antwort aus. Fragst du *„Wie kann ich jeden Monat 15 % 
 
 ## Welche Daten die KI sehen kann
 
-Der Connector stellt acht rein lesende Tools bereit. Welche davon der Assistent aufruft, entscheidet er anhand deiner Frage:
+Zehn Tools des Connectors lesen nur Daten. Welche davon der Assistent aufruft, entscheidet er anhand deiner Frage:
 
 | Tool | Was es liefert |
 |------|-----------------|
@@ -55,14 +56,32 @@ Der Connector stellt acht rein lesende Tools bereit. Welche davon der Assistent 
 | Budgets und Ziele | Limit und Fortschritt jedes Budgets, Fortschritt und nötiger Monatsbetrag jedes Sparziels |
 | Konten | Deine Karten, dein Bargeld und deine Konten mit aktuellen Salden |
 | Transaktionen | Einzelne Transaktionen, gefiltert nach Datum, Kategorie, Text oder Betrag |
+| Schulden | Wer dir Geld schuldet und wem du etwas schuldest, offener Betrag und Fälligkeit |
+| Kategorien | Deine Kategorien für Ausgaben und Einnahmen, vorgegebene und eigene |
 
 Alle Beträge werden in deine Hauptwährung umgerechnet (oder in jede Währung, die du verlangst), sodass auch Nutzer mit mehreren Währungen ein einheitliches Bild bekommen. Überweisungen auf Sparziele zählen als Sparen, nicht als Ausgaben – deine „Ausgaben“ werden also nicht durch Geld aufgebläht, das du zurückgelegt hast.
 
+## Was die KI hinzufügen kann
+
+Wenn du beim Verbinden neue Einträge erlaubst, kann der Assistent sie auch in Lumi speichern:
+
+- **Ausgaben und Einnahmen**, bis zu 50 pro Anfrage. Füg zum Beispiel eine Liste von einer Reise ein und lass sie eintragen.
+- **Wiederkehrende Zahlungen** wie Miete, Abos oder Gehalt
+- **Umbuchungen** zwischen deinen eigenen Konten
+- **Konten, Ausgabenkategorien und Monatsbudgets**
+- **Sparziele** sowie Geld, das du einzahlst oder entnimmst
+- **Schulden** und die Zahlungen dazu
+
+Lumi prüft jeden Eintrag vor dem Speichern: Betrag, Datum, Währung und ob es das Konto und die Kategorie gibt. Enthält ein Eintrag einer Anfrage einen Fehler, wird aus dieser Anfrage nichts gespeichert. Sieht eine Transaktion aus wie eine bereits vorhandene, soll der Assistent zuerst bei dir nachfragen.
+
+Die meisten neuen Einträge erscheinen sofort in der App. Umbuchungen und Schulden erscheinen nach der nächsten vollständigen Synchronisierung, zum Beispiel wenn du die App neu startest.
+
 ## Was die KI nicht kann
 
-- **Sie kann nichts verändern.** Es gibt keine Schreib-Tools. Der Assistent kann keine Transaktionen, Budgets oder Ziele anlegen, bearbeiten oder löschen.
+- **Sie kann deine Einträge nicht bearbeiten oder löschen.** Dafür gibt es keine Tools. Wenn du etwas korrigieren oder entfernen willst, öffne die Lumi-App.
+- **Sie kann kein echtes Geld bewegen.** Eine Umbuchung oder Schuldenzahlung in Lumi hält nur fest, was du bereits getan hast.
 - **Sie sieht deinen Bank-Login nicht.** Lumi verbindet sich gar nicht erst mit deiner Bank – lies dazu, [warum wir einen Ausgaben-Tracker ohne Bankkonto gebaut haben](/blog/expense-tracker-without-bank-account).
-- **Sie läuft nicht im Hintergrund.** Der Assistent liest deine Daten nur, wenn du ihn im Chat etwas fragst. Es gibt keine Überwachung und keine automatischen Nachrichten.
+- **Sie läuft nicht im Hintergrund.** Der Assistent arbeitet nur mit deinen Daten, wenn du ihn im Chat benutzt. Es gibt keine Überwachung und keine automatischen Nachrichten.
 
 ## So verbindest du ihn
 
@@ -70,7 +89,7 @@ Die Einrichtung dauert in jedem Assistenten, der Remote-MCP-Server mit Anmeldung
 
 1. Füge einen benutzerdefinierten Connector hinzu (manchmal auch MCP-Server oder App genannt) und füge `https://lumi.herman-apps.com/api/mcp` ein.
 2. Es öffnet sich eine Lumi-Anmeldeseite. Melde dich mit demselben Konto an, das du in der Lumi-App nutzt.
-3. Prüfe die Berechtigungsseite – Lesezugriff auf deine Lumi-Finanzen – und tippe auf **Zulassen** (*Allow*).
+3. Prüfe die Berechtigungsseite. Sie zeigt, was der Assistent sehen kann, und enthält ein Kontrollkästchen für neue Einträge, das standardmäßig aktiviert ist. Deaktiviere es, wenn du nur Lesezugriff geben willst, und tippe dann auf **Zulassen** (*Allow*).
 
 Anleitungen für die einzelnen Assistenten:
 
@@ -101,7 +120,8 @@ Außerdem kannst du damit schnell eine Entscheidung gegenchecken, bevor du sie t
 
 Wir haben den Connector so gebaut, dass du ihn bedenkenlos verbunden lassen kannst:
 
-- **Grundsätzlich nur lesend.** Jedes Tool ist als rein lesend gekennzeichnet; es gibt keinen Codepfad, der in deine Daten schreibt.
+- **Du bestimmst den Zugriff.** Lesen und Hinzufügen sind getrennte Berechtigungen. Ohne die zweite kann der Connector nur lesen. Kein Tool bearbeitet oder löscht bestehende Einträge.
+- **Grenzen für neue Einträge.** Jeder Eintrag wird vor dem Speichern geprüft, und ein Assistent kann höchstens 500 Einträge pro Tag anlegen.
 - **Standard-Anmeldung per OAuth.** Der Assistent sieht dein Lumi-Passwort nie. Er erhält ein kurzlebiges Zugriffstoken (eine Stunde), das nur für diesen Connector gilt, und Tokens werden bei uns nur gehasht gespeichert.
 - **Nur deine Daten.** Jedes Token ist an dein Konto gebunden; der Server kann keine Datensätze anderer Personen zurückgeben.
 - **Einfach zu trennen.** Entferne den Lumi-Connector in den Einstellungen deines Assistenten, und er kommt nicht mehr an deine Daten.
@@ -111,13 +131,16 @@ Ein ehrlicher Hinweis: Alles, was der Assistent liest, wird Teil dieses Chats un
 ## FAQ
 
 **Gibt es einen Lumi-MCP-Server für Claude und ChatGPT?**
-Ja. Der MCP-Server von Lumi ist unter `https://lumi.herman-apps.com/api/mcp` erreichbar. Füge ihn in Claude, ChatGPT oder einem anderen MCP-kompatiblen Client als benutzerdefinierten Connector hinzu, melde dich mit deinem Lumi-Konto an und erlaube den Lesezugriff.
+Ja. Der MCP-Server von Lumi ist unter `https://lumi.herman-apps.com/api/mcp` erreichbar. Füge ihn in Claude, ChatGPT oder einem anderen MCP-kompatiblen Client als benutzerdefinierten Connector hinzu, melde dich mit deinem Lumi-Konto an und erlaube den Zugriff.
 
 **Kann die KI meine Transaktionen oder Budgets ändern?**
-Nein. Der Connector stellt nur Lese-Tools bereit. Er kann deine Daten zusammenfassen, filtern und analysieren, aber nichts anlegen, bearbeiten oder löschen.
+Sie kann neue anlegen, wenn du das beim Verbinden erlaubst. Bestehende Einträge kann sie weder bearbeiten noch löschen. Wenn du das Kontrollkästchen für neue Einträge deaktivierst, kann sie nur lesen.
+
+**Ich habe Lumi schon früher verbunden. Warum kann der Assistent keine Einträge anlegen?**
+Ältere Verbindungen haben nur Lesezugriff. Entferne Lumi in den Connector-Einstellungen deines Assistenten, verbinde es neu und lass das Kontrollkästchen für neue Einträge aktiviert.
 
 **Funktioniert das im kostenlosen Lumi-Plan?**
-Noch nicht. Der Connector liest deine synchronisierten Cloud-Daten, und die sind eine Premium-Funktion – du brauchst also Lumi Premium. Verbindest du dich ohne, sagt dir der Assistent, dass ein Upgrade nötig ist.
+Noch nicht. Der Connector liest deine synchronisierten Cloud-Daten, und die sind eine Premium-Funktion – du brauchst also Lumi Premium. Verbindest du dich ohne, sagt dir der Assistent, dass der Connector nur für Premium-Konten verfügbar ist.
 
 **Beobachtet die KI meine Ausgaben im Hintergrund?**
 Nein. Sie liest deine Daten nur, wenn du im Chat eine Frage stellst. Nichts läuft nach Zeitplan, und der Assistent schreibt dir nie von sich aus.

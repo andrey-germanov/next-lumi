@@ -3,12 +3,13 @@ title: "How to Connect Claude to Your Budget: Step-by-Step MCP Guide"
 seoTitle: "How to Connect Claude to Your Budget (2026 Guide)"
 description: "Connect Claude to your real spending in a minute with Lumi's MCP connector. Steps for Claude web, desktop, mobile and Claude Code, plus prompts to try."
 date: "2026-10-31"
+updated: "2026-12-29"
 author: "Lumi Team"
 image: "/images/blog/lumi-mcp-claude-chatgpt.png"
 tags: ["Claude", "Claude connector", "MCP", "AI budgeting", "personal finance", "Claude for budgeting"]
 ---
 
-To connect Claude to your budget, add Lumi as a custom connector in Claude's settings using the URL `https://lumi.herman-apps.com/api/mcp`, sign in with your Lumi account, and allow read-only access. After that, Claude can answer questions like "Where did my money go last month?" using your real transactions, budgets and savings goals. The whole setup takes about a minute.
+To connect Claude to your budget, add Lumi as a custom connector in Claude's settings using the URL `https://lumi.herman-apps.com/api/mcp`, sign in with your Lumi account, and allow access. After that, Claude can answer questions like "Where did my money go last month?" using your real transactions, budgets and savings goals, and it can add new records if you allow it. The whole setup takes about a minute.
 
 Below: the exact steps for Claude on the web and desktop, how it carries over to the iPhone app, the one-line command for Claude Code, and the first questions worth asking.
 
@@ -47,10 +48,10 @@ Claude now shows Lumi in your connectors list with a **Connect** button.
 
 1. Click **Connect**. A Lumi page opens.
 2. Sign in with the same account you use in the Lumi app.
-3. You'll see what Claude is asking for: **read-only access to your Lumi finances**. Click **Allow**.
+3. You'll see what Claude can read and a checkbox that also lets it **add new records**. The checkbox is on by default; clear it if you want read access only. Click **Allow**.
 4. You're sent back to Claude, and the connector shows as connected.
 
-Claude never sees your Lumi password — it receives a token that can only read through this connector and that you can cut off at any time by removing the connector.
+Claude never sees your Lumi password — it receives a token that works only for this connector and that you can cut off at any time by removing the connector.
 
 ## Step 3: Turn it on in a chat and ask
 
@@ -58,7 +59,7 @@ In a new chat, open the tools menu (the sliders or **+** icon under the message 
 
 > How can I save 15% more each month?
 
-Claude will call Lumi's tools — you'll see steps like "get financial overview" and "get spending by category" appear — and then answer with a plan built from your categories and merchants. The first time each tool runs, Claude may ask you to approve it; you can choose to always allow Lumi's tools since they're read-only.
+Claude will call Lumi's tools — you'll see steps like "get financial overview" and "get spending by category" appear — and then answer with a plan built from your categories and merchants. The first time each tool runs, Claude may ask you to approve it; you can always allow the tools that only read, and keep approval on for the tools that add records.
 
 <ArticleCTA />
 
@@ -86,12 +87,15 @@ Start broad, then drill down — Claude handles follow-ups well because it can k
 - "Which of my budgets am I likely to exceed this month?"
 - "Am I on track for my savings goals? What would I need to change?"
 - "Build me a realistic monthly budget based on what I actually spend."
+- "Add yesterday's lunch: 14 euros at Green Fork."
 
 More ideas: [35 AI budgeting prompts for Claude and ChatGPT](/blog/ai-prompts-for-budgeting).
 
 ## Troubleshooting
 
-**"The Lumi connector needs an active Lumi Pro subscription."** Your Lumi account doesn't have Premium. Upgrade in the app, then ask again — no need to reconnect.
+**"This Lumi account has no synced data that the connector can read."** Your Lumi account doesn't have Premium. Upgrade in the app, then ask again — no need to reconnect.
+
+**Claude says that Lumi is connected with read access only.** You connected before new records were available, or you cleared the checkbox. Remove Lumi in Claude's connector settings, connect it again and leave the checkbox on.
 
 **"No synced transactions found."** Open the Lumi app while signed in and give it a moment to sync, then retry. Make sure you signed in to the connector with the same account as in the app.
 
@@ -106,7 +110,7 @@ More ideas: [35 AI budgeting prompts for Claude and ChatGPT](/blog/ai-prompts-fo
 ## FAQ
 
 **Is connecting Claude to my budget safe?**
-The connector is read-only, uses standard OAuth sign-in, and each token only works for your own account. Claude can analyze your data but can't change it. Keep in mind that what Claude reads becomes part of the chat, so it falls under your Claude privacy settings.
+The connector uses standard OAuth sign-in, and each token only works for your own account. Claude can analyze your data and, if you allow it, add new records. It can't edit or delete existing ones. Keep in mind that what Claude reads becomes part of the chat, so it falls under your Claude privacy settings.
 
 **Does Claude get access to my bank?**
 No. Lumi doesn't connect to banks at all — your data comes from what you log in Lumi (Apple Pay auto-import, voice, receipts, manual entries). Claude only sees that.

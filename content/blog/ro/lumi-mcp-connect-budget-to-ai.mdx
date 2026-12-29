@@ -1,20 +1,21 @@
 ---
 title: "Lumi MCP: conectează-ți bugetul la Claude, ChatGPT și orice agent AI"
 seoTitle: "Lumi MCP: conectează-ți bugetul la Claude și ChatGPT"
-description: "Serverul MCP Lumi conectează bugetul la AI: Claude, ChatGPT și alți agenți îți citesc cheltuielile, bugetele și obiectivele, doar în citire, cu cifrele tale."
+description: "Serverul MCP Lumi conectează bugetul la AI: Claude, ChatGPT și alți agenți îți citesc cheltuielile, bugetele și obiectivele și adaugă înregistrări noi."
 date: "2026-10-31"
+updated: "2026-12-29"
 author: "Andrew, Founder of Lumi"
 image: "/images/blog/lumi-mcp-claude-chatgpt.png"
 tags: ["MCP", "server MCP pentru finanțe personale", "Claude", "ChatGPT", "buget cu AI", "asistent financiar AI"]
 ---
 
-Lumi are acum un server MCP, așa că îți poți conecta bugetul la AI: Claude, ChatGPT sau orice alt agent AI compatibil cu MCP poate citi datele tale din Lumi și poate răspunde la întrebări precum *„Cum pot economisi cu 15% mai mult în fiecare lună?”* — pornind de la cheltuielile, veniturile, bugetele și obiectivele tale de economisire reale, nu de la sfaturi generice. Accesul este doar în citire, totul funcționează cu un singur URL și face parte din Lumi Premium.
+Lumi are acum un server MCP, așa că îți poți conecta bugetul la AI: Claude, ChatGPT sau orice alt agent AI compatibil cu MCP poate citi datele tale din Lumi și poate răspunde la întrebări precum *„Cum pot economisi cu 15% mai mult în fiecare lună?”* — pornind de la cheltuielile, veniturile, bugetele și obiectivele tale de economisire reale, nu de la sfaturi generice. Dacă îi permiți, asistentul poate și să adauge înregistrări noi: *„Adaugă prânzul, 14 euro, azi.”* Nu poate edita sau șterge ce ai deja. Totul funcționează cu un singur URL și face parte din Lumi Premium.
 
 Pe pagina aceasta afli ce face conectorul, ce poate și ce nu poate vedea AI-ul, cum îl configurezi în fiecare asistent și la ce fel de întrebări se descurcă cu adevărat bine.
 
 ## Ce este serverul MCP Lumi?
 
-Serverul MCP Lumi este o punte securizată, doar în citire, între contul tău Lumi și asistenții AI. Folosește [Model Context Protocol](#ce-este-serverul-mcp-lumi) — standardul deschis prin care Claude, ChatGPT, Cursor, VS Code și multe alte instrumente AI se conectează la date externe. Odată conectat, asistentul poate prelua la cerere rezumatele cheltuielilor tale chiar în timp ce îți răspunde.
+Serverul MCP Lumi este o punte securizată între contul tău Lumi și asistenții AI. Folosește [Model Context Protocol](#ce-este-serverul-mcp-lumi) — standardul deschis prin care Claude, ChatGPT, Cursor, VS Code și multe alte instrumente AI se conectează la date externe. Odată conectat, asistentul poate prelua la cerere rezumatele cheltuielilor tale chiar în timp ce îți răspunde și poate salva înregistrări noi când i-o ceri.
 
 Fără el, ca să întrebi un chatbot despre buget trebuie să exporți un CSV, să lipești cifrele în chat și să repeți totul în fiecare lună. Cu el, asistentul își ia singur ce are nevoie, exact în momentul în care întrebi.
 
@@ -43,7 +44,7 @@ Iată ce fel de răspuns primești. Întreabă *„Cum pot economisi cu 15% mai 
 
 ## Ce date poate vedea AI-ul
 
-Conectorul oferă opt instrumente doar în citire. Asistentul decide pe care să le folosească, în funcție de întrebare:
+Zece instrumente ale conectorului doar citesc date. Asistentul decide pe care să le folosească, în funcție de întrebare:
 
 | Instrument | Ce returnează |
 |------|-----------------|
@@ -55,14 +56,32 @@ Conectorul oferă opt instrumente doar în citire. Asistentul decide pe care să
 | Bugete și obiective | Limita și progresul fiecărui buget, progresul fiecărui obiectiv de economisire și suma lunară necesară |
 | Conturi | Cardurile, numerarul și conturile tale, cu soldurile curente |
 | Tranzacții | Tranzacții individuale, filtrate după dată, categorie, text sau sumă |
+| Datorii | Cine îți datorează bani și cui îi datorezi tu, partea rămasă și termenul |
+| Categorii | Categoriile tale de cheltuieli și venituri, predefinite și personalizate |
 
 Toate sumele sunt convertite în moneda ta principală (sau în orice monedă ceri), așa că cei care folosesc mai multe valute primesc o imagine unitară. Transferurile către obiectivele de economisire sunt considerate economii, nu cheltuieli — deci „cheltuielile” tale nu sunt umflate de banii pe care i-ai pus deoparte.
 
+## Ce poate adăuga AI-ul
+
+Dacă permiți înregistrări noi la conectare, asistentul le poate și salva în Lumi:
+
+- **Cheltuieli și venituri**, până la 50 într-o singură cerere. Lipește lista dintr-o călătorie și cere-i să o înregistreze.
+- **Plăți recurente**, cum ar fi chiria, abonamentele sau salariul
+- **Transferuri** între propriile conturi
+- **Conturi, categorii de cheltuieli și bugete lunare**
+- **Obiective de economisire**, plus banii pe care îi depui sau îi retragi
+- **Datorii** și plățile aferente
+
+Lumi verifică fiecare înregistrare înainte de salvare: suma, data, moneda și dacă există contul și categoria. Dacă o înregistrare din cerere are o eroare, nu se salvează nimic din acea cerere. Dacă o tranzacție seamănă cu una pe care o ai deja, asistentul primește indicația să te întrebe mai întâi.
+
+Majoritatea înregistrărilor noi apar imediat în aplicație. Transferurile și datoriile apar după următoarea sincronizare completă, de exemplu când repornești aplicația.
+
 ## Ce nu poate face AI-ul
 
-- **Nu poate modifica nimic.** Nu există instrumente de scriere. Asistentul nu poate adăuga, edita sau șterge tranzacții, bugete sau obiective.
+- **Nu îți poate edita sau șterge înregistrările.** Nu există instrumente pentru asta. Ca să corectezi sau să elimini ceva, deschide aplicația Lumi.
+- **Nu poate muta bani reali.** Un transfer sau plata unei datorii în Lumi doar notează ce ai făcut deja.
 - **Nu îți poate vedea datele de autentificare bancară.** Lumi nu se conectează deloc la banca ta — vezi [de ce am construit o aplicație de cheltuieli fără cont bancar](/blog/expense-tracker-without-bank-account).
-- **Nu poate rula în fundal.** Asistentul îți citește datele doar atunci când îl întrebi ceva într-un chat. Nu există monitorizare și nici mesaje automate.
+- **Nu poate rula în fundal.** Asistentul lucrează cu datele tale doar atunci când îl folosești într-un chat. Nu există monitorizare și nici mesaje automate.
 
 ## Cum îl conectezi
 
@@ -70,7 +89,7 @@ Configurarea durează cam un minut în orice asistent care acceptă servere MCP 
 
 1. Adaugă un conector personalizat (uneori numit server MCP sau aplicație) și lipește `https://lumi.herman-apps.com/api/mcp`.
 2. Se deschide o pagină de autentificare Lumi. Conectează-te cu același cont pe care îl folosești în aplicația Lumi.
-3. Verifică ecranul de permisiuni — acces doar în citire la finanțele tale din Lumi — și apasă **Permite** (**Allow**).
+3. Verifică ecranul de permisiuni. Acesta arată ce poate vedea asistentul și are o casetă pentru adăugarea de înregistrări noi, bifată implicit. Debifeaz-o dacă vrei să oferi doar acces de citire, apoi apasă **Permite** (**Allow**).
 
 Ghiduri pentru fiecare asistent:
 
@@ -101,7 +120,8 @@ E și o metodă rapidă de a verifica o decizie înainte s-o iei: „Îmi permit
 
 Am construit conectorul astfel încât să-l poți lăsa conectat fără griji:
 
-- **Doar în citire, prin design.** Fiecare instrument este marcat ca fiind doar în citire; nu există nicio cale în cod care să scrie în datele tale.
+- **Tu alegi accesul.** Citirea și adăugarea sunt permisiuni separate. Fără a doua, conectorul poate doar să citească. Niciun instrument nu editează și nu șterge înregistrări existente.
+- **Limite pentru înregistrările noi.** Fiecare înregistrare este verificată înainte de salvare, iar un asistent poate adăuga cel mult 500 de înregistrări pe zi.
 - **Autentificare OAuth standard.** Asistentul nu îți vede niciodată parola Lumi. Primește un token de acces de scurtă durată (o oră), care funcționează doar pentru acest conector, iar tokenurile sunt stocate la noi sub formă de hash.
 - **Doar datele tale.** Fiecare token este legat de contul tău; serverul nu poate returna înregistrările altcuiva.
 - **Ușor de deconectat.** Elimină conectorul Lumi din setările asistentului și acesta nu îți mai poate accesa datele.
@@ -111,13 +131,16 @@ O precizare sinceră: tot ce citește asistentul devine parte din acel chat, dec
 ## Întrebări frecvente
 
 **Există un server MCP Lumi pentru Claude și ChatGPT?**
-Da. Serverul MCP Lumi se află la `https://lumi.herman-apps.com/api/mcp`. Adaugă-l ca conector personalizat în Claude, ChatGPT sau orice client compatibil cu MCP, autentifică-te cu contul Lumi și permite accesul doar în citire.
+Da. Serverul MCP Lumi se află la `https://lumi.herman-apps.com/api/mcp`. Adaugă-l ca conector personalizat în Claude, ChatGPT sau orice client compatibil cu MCP, autentifică-te cu contul Lumi și permite accesul.
 
 **Poate AI-ul să-mi modifice tranzacțiile sau bugetele?**
-Nu. Conectorul oferă doar instrumente de citire. Poate rezuma, filtra și analiza datele tale, dar nu poate crea, edita sau șterge nimic.
+Poate adăuga unele noi, dacă îi permiți la conectare. Nu poate edita sau șterge înregistrările existente. Dacă debifezi caseta pentru înregistrări noi, poate doar să citească.
+
+**Am conectat Lumi mai demult. De ce nu poate asistentul să adauge înregistrări?**
+Conexiunile mai vechi au doar acces de citire. Elimină Lumi din setările de conectori ale asistentului, conectează-l din nou și lasă bifată caseta pentru înregistrări noi.
 
 **Funcționează pe planul gratuit Lumi?**
-Încă nu. Conectorul citește datele sincronizate în cloud, o funcție Premium, așa că are nevoie de Lumi Premium. Dacă te conectezi fără el, asistentul îți va spune că e nevoie de un upgrade.
+Încă nu. Conectorul citește datele sincronizate în cloud, o funcție Premium, așa că are nevoie de Lumi Premium. Dacă te conectezi fără el, asistentul îți va spune că acest conector este disponibil doar pentru conturile Premium.
 
 **Îmi urmărește AI-ul cheltuielile în fundal?**
 Nu. Îți citește datele doar când pui o întrebare într-un chat. Nimic nu rulează programat, iar asistentul nu îți scrie niciodată din proprie inițiativă.

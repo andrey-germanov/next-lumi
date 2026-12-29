@@ -3,12 +3,13 @@ title: "Come collegare Claude al tuo budget: guida MCP passo passo"
 seoTitle: "Come collegare Claude al tuo budget (guida 2026)"
 description: "Collega Claude al tuo budget e alle spese reali in un minuto con il connettore MCP di Lumi. Passaggi per web, desktop, mobile e Claude Code, più prompt utili."
 date: "2026-10-31"
+updated: "2026-12-29"
 author: "Lumi Team"
 image: "/images/blog/lumi-mcp-claude-chatgpt.png"
 tags: ["Claude", "connettore Claude", "MCP", "budget con l'intelligenza artificiale", "finanza personale", "Claude per il budget"]
 ---
 
-Per collegare Claude al tuo budget, aggiungi Lumi come connettore personalizzato nelle impostazioni di Claude usando l'URL `https://lumi.herman-apps.com/api/mcp`, accedi con il tuo account Lumi e consenti l'accesso in sola lettura. Da quel momento Claude può rispondere a domande come «Dove sono finiti i miei soldi il mese scorso?» usando le tue transazioni, i tuoi budget e i tuoi obiettivi di risparmio reali. L'intera configurazione richiede circa un minuto.
+Per collegare Claude al tuo budget, aggiungi Lumi come connettore personalizzato nelle impostazioni di Claude usando l'URL `https://lumi.herman-apps.com/api/mcp`, accedi con il tuo account Lumi e consenti l'accesso. Da quel momento Claude può rispondere a domande come «Dove sono finiti i miei soldi il mese scorso?» usando le tue transazioni, i tuoi budget e i tuoi obiettivi di risparmio reali e, se lo consenti, aggiungere nuove voci. L'intera configurazione richiede circa un minuto.
 
 Qui sotto trovi i passaggi esatti per Claude sul web e su desktop, come funziona poi nell'app per iPhone, il comando di una riga per Claude Code e le prime domande che vale la pena fare.
 
@@ -47,10 +48,10 @@ Ora Claude mostra Lumi nell'elenco dei connettori, con un pulsante **Connetti** 
 
 1. Fai clic su **Connetti**. Si apre una pagina di Lumi.
 2. Accedi con lo stesso account che usi nell'app Lumi.
-3. Vedrai cosa chiede Claude: **accesso in sola lettura alle tue finanze di Lumi**. Fai clic su **Consenti** (**Allow**).
+3. Vedrai cosa può leggere Claude e una casella che gli permette anche di **aggiungere nuove voci**. È attiva per impostazione predefinita; disattivala se vuoi concedere solo la lettura. Fai clic su **Consenti** (**Allow**).
 4. Vieni rimandato a Claude e il connettore risulta collegato.
 
-Claude non vede mai la tua password di Lumi: riceve un token che può solo leggere tramite questo connettore e che puoi revocare in qualsiasi momento rimuovendo il connettore.
+Claude non vede mai la tua password di Lumi: riceve un token che funziona solo per questo connettore e che puoi revocare in qualsiasi momento rimuovendo il connettore.
 
 ## Passo 3: attivalo in una chat e fai la tua domanda
 
@@ -58,7 +59,7 @@ In una nuova chat, apri il menu degli strumenti (l'icona dei cursori o il **+** 
 
 > Come posso risparmiare il 15% in più ogni mese?
 
-Claude userà gli strumenti di Lumi (vedrai comparire passaggi come «get financial overview» e «get spending by category») e poi risponderà con un piano costruito sulle tue categorie e sui tuoi esercenti. La prima volta che viene eseguito ciascuno strumento, Claude potrebbe chiederti di approvarlo; puoi scegliere di consentire sempre gli strumenti di Lumi, visto che sono in sola lettura.
+Claude userà gli strumenti di Lumi (vedrai comparire passaggi come «get financial overview» e «get spending by category») e poi risponderà con un piano costruito sulle tue categorie e sui tuoi esercenti. La prima volta che viene eseguito ciascuno strumento, Claude potrebbe chiederti di approvarlo; puoi consentire sempre quelli che leggono soltanto e mantenere l'approvazione per quelli che aggiungono voci.
 
 <ArticleCTA />
 
@@ -86,12 +87,15 @@ Parti da domande ampie, poi scendi nel dettaglio: Claude gestisce bene le domand
 - «Quali dei miei budget rischio di sforare questo mese?»
 - «Sono in linea con i miei obiettivi di risparmio? Cosa dovrei cambiare?»
 - «Costruiscimi un budget mensile realistico basato su quanto spendo davvero.»
+- «Aggiungi il pranzo di ieri: 14 euro da Green Fork.»
 
 Altre idee: [35 prompt IA per il budget con Claude e ChatGPT](/blog/ai-prompts-for-budgeting).
 
 ## Risoluzione dei problemi
 
-**«The Lumi connector needs an active Lumi Pro subscription.»** Il tuo account Lumi non ha Premium. Passa a Premium nell'app, poi rifai la domanda: non serve ricollegarsi.
+**«This Lumi account has no synced data that the connector can read.»** Il tuo account Lumi non ha Premium. Passa a Premium nell'app, poi rifai la domanda: non serve ricollegarsi.
+
+**Claude dice che Lumi è collegato in sola lettura.** L'hai collegato prima che fosse possibile aggiungere voci, oppure hai disattivato la casella. Rimuovi Lumi nelle impostazioni dei connettori di Claude, ricollegalo e lascia attiva la casella.
 
 **«No synced transactions found.»** Apri l'app Lumi con l'accesso effettuato e attendi un momento che si sincronizzi, poi riprova. Assicurati di aver effettuato l'accesso al connettore con lo stesso account dell'app.
 
@@ -106,7 +110,7 @@ Altre idee: [35 prompt IA per il budget con Claude e ChatGPT](/blog/ai-prompts-f
 ## Domande frequenti
 
 **Collegare Claude al mio budget è sicuro?**
-Il connettore è in sola lettura, usa l'accesso OAuth standard e ogni token funziona solo per il tuo account. Claude può analizzare i tuoi dati ma non modificarli. Tieni presente che ciò che Claude legge entra a far parte della chat, quindi rientra nelle tue impostazioni sulla privacy di Claude.
+Il connettore usa l'accesso OAuth standard e ogni token funziona solo per il tuo account. Claude può analizzare i tuoi dati e, se lo consenti, aggiungere nuove voci. Non può modificare né eliminare quelle esistenti. Tieni presente che ciò che Claude legge entra a far parte della chat, quindi rientra nelle tue impostazioni sulla privacy di Claude.
 
 **Claude ottiene l'accesso alla mia banca?**
 No. Lumi non si collega affatto alle banche: i tuoi dati provengono da ciò che registri in Lumi (importazione automatica di Apple Pay, voce, scontrini, inserimenti manuali). Claude vede solo quello.

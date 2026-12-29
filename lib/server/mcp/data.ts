@@ -1,4 +1,4 @@
-// Read side of the MCP connector: loads a user's synced Lumi data with the
+// Read side of the MCP connector (the write side is create.ts): loads a user's synced Lumi data with the
 // Admin SDK and normalizes it into one flat shape the analytics can work on.
 //
 // Source of truth for the document shapes is the app's syncService mappers
@@ -88,6 +88,22 @@ export interface Category {
   name: string;
 }
 
+export interface Debt {
+  id: string;
+  direction: "owe" | "owed";
+  person: string;
+  currency: string;
+  amount: number;
+  /** Not paid back and not written off yet. */
+  remaining: number;
+  dueDate?: Date;
+  note?: string;
+  status: string;
+  createdAt?: Date;
+  /** Cash the debt moved on accounts: positive = into the account, in its currency. */
+  cash: { accountId: string; amount: number; currency: string }[];
+}
+
 export interface UserData {
   txns: Txn[];
   recurring: RecurringTemplate[];
@@ -96,6 +112,7 @@ export interface UserData {
   accounts: Account[];
   transfers: Transfer[];
   categories: Category[];
+  debts: Debt[];
 }
 
 type Doc = Record<string, unknown>;
@@ -176,6 +193,32 @@ function incomeToTxn(d: Doc): Txn | null {
   };
 }
 
+/** Signs mirror the app's debtService.entryCashSign. */
+function docToDebt(d: Doc): Debt {
+  const direction = d.direction === "owe" ? "owe" : "owed";
+  const entries = Array.isArray(d.entries) ? (d.entries as Doc[]) : [];
+  const paid = entries.filter((e) => e.kind !== "open").reduce((s, e) => s + num(e.amount), 0);
+  return {
+    id: String(d.id),
+    direction,
+    person: str(d.person) ?? "",
+    currency: str(d.currency) || "USD",
+    amount: num(d.amount),
+    remaining: Math.max(0, Math.round((num(d.amount) - paid) * 100) / 100),
+    dueDate: toDate(d.dueDate),
+    note: str(d.note),
+    status: str(d.status) ?? "open",
+    createdAt: toDate(d.createdAt),
+    cash: entries
+      .filter((e) => str(e.accountId) && typeof e.accountAmount === "number")
+      .map((e) => ({
+        accountId: String(e.accountId),
+        amount: num(e.accountAmount) * ((e.kind === "open") === (direction === "owe") ? 1 : -1),
+        currency: str(e.accountCurrency) || str(d.currency) || "USD",
+      })),
+  };
+}
+
 async function readAll(db: Firestore, uid: string, name: string): Promise<Doc[]> {
   const snap = await db.collection("users").doc(uid).collection(name).get();
   return snap.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
@@ -183,8 +226,8 @@ async function readAll(db: Firestore, uid: string, name: string): Promise<Doc[]>
 
 async function load(uid: string): Promise<UserData> {
   const db = adminDb();
-  const [receipts, incomes, templates, budgets, goals, accounts, transfers, categories] = await Promise.all(
-    ["receipts", "incomes", "recurringTemplates", "budgets", "savingsGoals", "accounts", "transfers", "categories"].map(
+  const [receipts, incomes, templates, budgets, goals, accounts, transfers, categories, debts] = await Promise.all(
+    ["receipts", "incomes", "recurringTemplates", "budgets", "savingsGoals", "accounts", "transfers", "categories", "debts"].map(
       (name) => readAll(db, uid, name),
     ),
   );
@@ -249,6 +292,7 @@ async function load(uid: string): Promise<UserData> {
       }))
       .filter((t): t is Transfer => !!t.date),
     categories: categories.map((c) => ({ id: String(c.id), name: str(c.name) ?? String(c.id) })),
+    debts: debts.map(docToDebt),
   };
 }
 
@@ -256,6 +300,15 @@ async function load(uid: string): Promise<UserData> {
 // cache keeps that from re-reading thousands of documents each time.
 const CACHE_TTL_MS = 2 * 60_000;
 const cache = new Map<string, { at: number; data: Promise<UserData> }>();
+
+/**
+ * Drops data loaded before the user's last write. `before` comes from the grant,
+ * so a write handled by another server instance is noticed here too.
+ */
+export function dropStaleUserData(uid: string, before = Infinity): void {
+  const hit = cache.get(uid);
+  if (hit && hit.at <= before) cache.delete(uid);
+}
 
 export function loadUserData(uid: string): Promise<UserData> {
   const hit = cache.get(uid);

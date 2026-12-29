@@ -1,6 +1,6 @@
 // Backend of the /oauth/authorize consent page.
-//   GET  ?client_id&redirect_uri&code_challenge&… → { clientName, redirectHost } or an error to show
-//   POST (Firebase ID token) { …same params, decision } → { redirectTo }
+//   GET  ?client_id&redirect_uri&code_challenge&… → { clientName, redirectHost, asksForWrite } or an error to show
+//   POST (Firebase ID token) { …same params, decision, allowWrite } → { redirectTo }
 // The page never builds redirect URLs itself: only parameters validated here
 // against the registered client can produce one.
 import { requireUser } from "@/lib/server/http";
@@ -8,6 +8,7 @@ import { isPremium } from "@/lib/server/premium";
 import { SITE_URL } from "@/lib/constants";
 import {
   OAuthError,
+  asksForWrite,
   createAuthorizationCode,
   validateAuthorizeRequest,
   type AuthorizeParams,
@@ -43,7 +44,11 @@ export async function GET(req: Request) {
     const search = new URL(req.url).searchParams;
     const params = paramsFrom((k) => search.get(k));
     const client = await validateAuthorizeRequest(params);
-    return oauthJson({ clientName: client.clientName, redirectHost: new URL(params.redirectUri).host });
+    return oauthJson({
+      clientName: client.clientName,
+      redirectHost: new URL(params.redirectUri).host,
+      asksForWrite: asksForWrite(params),
+    });
   });
 }
 
@@ -60,9 +65,9 @@ export async function POST(req: Request) {
       return oauthJson({ redirectTo: redirectWith(params, { error: "access_denied" }) });
     }
     if (!(await isPremium(user.uid))) {
-      throw new OAuthError("premium_required", "Connecting AI assistants is part of Lumi Pro", 403);
+      throw new OAuthError("premium_required", "Connecting AI assistants is included in Lumi Premium accounts only", 403);
     }
-    const code = await createAuthorizationCode(user.uid, params, client);
+    const code = await createAuthorizationCode(user.uid, params, client, body.allowWrite === true);
     return oauthJson({ redirectTo: redirectWith(params, { code }) });
   });
 }

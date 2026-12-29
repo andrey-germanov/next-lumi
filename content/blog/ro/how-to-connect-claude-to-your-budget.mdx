@@ -3,12 +3,13 @@ title: "Cum conectezi Claude la bugetul tău: ghid MCP pas cu pas"
 seoTitle: "Cum conectezi Claude la bugetul tău (ghid 2026)"
 description: "Cum conectezi Claude la buget într-un minut cu conectorul MCP Lumi. Pași pentru Claude pe web, desktop, mobil și Claude Code, plus prompturi de încercat."
 date: "2026-10-31"
+updated: "2026-12-29"
 author: "Lumi Team"
 image: "/images/blog/lumi-mcp-claude-chatgpt.png"
 tags: ["Claude", "conector Claude", "MCP", "buget cu AI", "finanțe personale", "Claude pentru buget"]
 ---
 
-Ca să conectezi Claude la bugetul tău, adaugă Lumi ca conector personalizat în setările Claude folosind URL-ul `https://lumi.herman-apps.com/api/mcp`, autentifică-te cu contul Lumi și permite accesul doar în citire. După aceea, Claude poate răspunde la întrebări precum „Unde mi s-au dus banii luna trecută?” pornind de la tranzacțiile, bugetele și obiectivele tale de economisire reale. Toată configurarea durează cam un minut.
+Ca să conectezi Claude la bugetul tău, adaugă Lumi ca conector personalizat în setările Claude folosind URL-ul `https://lumi.herman-apps.com/api/mcp`, autentifică-te cu contul Lumi și permite accesul. După aceea, Claude poate răspunde la întrebări precum „Unde mi s-au dus banii luna trecută?” pornind de la tranzacțiile, bugetele și obiectivele tale de economisire reale și poate adăuga înregistrări noi, dacă îi permiți. Toată configurarea durează cam un minut.
 
 Mai jos găsești pașii exacți pentru Claude pe web și pe desktop, cum se transferă totul în aplicația de iPhone, comanda de un rând pentru Claude Code și primele întrebări care merită puse.
 
@@ -47,10 +48,10 @@ Claude afișează acum Lumi în lista de conectori, cu un buton **Conectează** 
 
 1. Apasă **Conectează**. Se deschide o pagină Lumi.
 2. Autentifică-te cu același cont pe care îl folosești în aplicația Lumi.
-3. Vei vedea ce cere Claude: **acces doar în citire la finanțele tale din Lumi**. Apasă **Permite** (**Allow**).
+3. Vei vedea ce poate citi Claude și o casetă care îi permite și să **adauge înregistrări noi**. Este bifată implicit; debifeaz-o dacă vrei să oferi doar acces de citire. Apasă **Permite** (**Allow**).
 4. Ești trimis înapoi în Claude, iar conectorul apare ca fiind conectat.
 
-Claude nu îți vede niciodată parola Lumi — primește un token care poate doar să citească prin acest conector și pe care îl poți tăia oricând, eliminând conectorul.
+Claude nu îți vede niciodată parola Lumi — primește un token care funcționează doar pentru acest conector și pe care îl poți tăia oricând, eliminând conectorul.
 
 ## Pasul 3: activează-l într-un chat și întreabă
 
@@ -58,7 +59,7 @@ Claude nu îți vede niciodată parola Lumi — primește un token care poate do
 
 > Cum pot economisi cu 15% mai mult în fiecare lună?
 
-Claude va apela instrumentele Lumi — vei vedea apărând pași precum „get financial overview” și „get spending by category” — și apoi va răspunde cu un plan construit din categoriile și comercianții tăi. Prima dată când rulează fiecare instrument, Claude te poate ruga să-l aprobi; poți alege să permiți mereu instrumentele Lumi, fiindcă sunt doar în citire.
+Claude va apela instrumentele Lumi — vei vedea apărând pași precum „get financial overview” și „get spending by category” — și apoi va răspunde cu un plan construit din categoriile și comercianții tăi. Prima dată când rulează fiecare instrument, Claude te poate ruga să-l aprobi; poți permite mereu instrumentele care doar citesc și poți păstra aprobarea pentru cele care adaugă înregistrări.
 
 <ArticleCTA />
 
@@ -86,12 +87,15 @@ Apoi pornește Claude Code, rulează `/mcp`, alege **lumi** și autentifică-te 
 - „Ce bugete risc să depășesc luna aceasta?”
 - „Sunt pe drumul cel bun cu obiectivele de economisire? Ce ar trebui să schimb?”
 - „Fă-mi un buget lunar realist, pe baza a ceea ce cheltuiesc de fapt.”
+- „Adaugă prânzul de ieri: 14 euro la Green Fork.”
 
 Mai multe idei: [35 de prompturi AI pentru buget, pentru Claude și ChatGPT](/blog/ai-prompts-for-budgeting).
 
 ## Rezolvarea problemelor
 
-**„The Lumi connector needs an active Lumi Pro subscription.”** Contul tău Lumi nu are Premium. Fă upgrade în aplicație, apoi întreabă din nou — nu trebuie să te reconectezi.
+**„This Lumi account has no synced data that the connector can read.”** Contul tău Lumi nu are Premium. Fă upgrade în aplicație, apoi întreabă din nou — nu trebuie să te reconectezi.
+
+**Claude spune că Lumi este conectat doar cu acces de citire.** L-ai conectat înainte să existe înregistrările noi sau ai debifat caseta. Elimină Lumi din setările de conectori din Claude, conectează-l din nou și lasă caseta bifată.
 
 **„No synced transactions found.”** Deschide aplicația Lumi cât timp ești autentificat și lasă-i un moment să se sincronizeze, apoi reîncearcă. Asigură-te că te-ai autentificat în conector cu același cont ca în aplicație.
 
@@ -106,7 +110,7 @@ Mai multe idei: [35 de prompturi AI pentru buget, pentru Claude și ChatGPT](/bl
 ## Întrebări frecvente
 
 **Este sigur să conectez Claude la bugetul meu?**
-Conectorul este doar în citire, folosește autentificarea standard OAuth și fiecare token funcționează doar pentru contul tău. Claude îți poate analiza datele, dar nu le poate modifica. Ține minte că tot ce citește Claude devine parte din chat, așa că intră sub incidența setărilor tale de confidențialitate din Claude.
+Conectorul folosește autentificarea standard OAuth și fiecare token funcționează doar pentru contul tău. Claude îți poate analiza datele și, dacă îi permiți, poate adăuga înregistrări noi. Nu le poate edita sau șterge pe cele existente. Ține minte că tot ce citește Claude devine parte din chat, așa că intră sub incidența setărilor tale de confidențialitate din Claude.
 
 **Primește Claude acces la banca mea?**
 Nu. Lumi nu se conectează deloc la bănci — datele tale provin din ce înregistrezi în Lumi (import automat din Apple Pay, voce, bonuri, introducere manuală). Claude vede doar atât.

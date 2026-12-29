@@ -2,6 +2,7 @@
 title: "ChatGPT fürs Budget nutzen – mit deinen echten Zahlen"
 description: "ChatGPT fürs Budget nutzen – mit echten Ausgaben statt Schätzungen. Zahlen einfügen, CSV-Upload oder Live-MCP-Connector im Vergleich, mit Anleitung."
 date: "2026-10-31"
+updated: "2026-12-29"
 author: "Lumi Team"
 image: "/images/blog/lumi-mcp-claude-chatgpt.png"
 tags: ["ChatGPT", "ChatGPT Budget planen", "MCP", "Budget mit KI", "persönliche Finanzen", "ChatGPT Connector"]
@@ -39,7 +40,7 @@ https://lumi.herman-apps.com/api/mcp
 ```
 
 5. Wähle **OAuth** als Authentifizierungsmethode und speichere. ChatGPT registriert sich automatisch bei Lumi – eine Client ID oder ein Secret brauchst du nicht.
-6. Es öffnet sich eine Lumi-Anmeldeseite. Melde dich mit deinem Lumi-Konto an und klick auf der Seite mit der Leseberechtigung auf **Zulassen** (*Allow*).
+6. Es öffnet sich eine Lumi-Anmeldeseite. Melde dich mit deinem Lumi-Konto an und klick auf der Berechtigungsseite auf **Zulassen** (*Allow*). Das Kontrollkästchen dort erlaubt ChatGPT, neue Einträge anzulegen; deaktiviere es, wenn du nur Lesezugriff geben willst.
 7. Öffne in einem neuen Chat das **+**-Menü, wähle **Lumi** unter deinen Connectoren (oder den Tools im Entwicklermodus) und stell deine Frage.
 
 Damit der Connector Daten liefert, brauchst du **Lumi Premium** ($4.99/Monat oder $39.99/Jahr), denn er liest deine synchronisierten Cloud-Daten.
@@ -75,14 +76,14 @@ Wenn du für einen der beiden schon zahlst, nimm den. Wenn du dich erst entschei
 ## Grenzen, die du kennen solltest
 
 - **ChatGPT erfasst nichts für dich.** Es analysiert Daten, die schon da sind. Du brauchst trotzdem die Gewohnheit, Ausgaben festzuhalten – Lumi automatisiert das meiste davon mit [Apple-Pay-Auto-Import](/blog/how-to-track-apple-pay-spending), Spracheingabe und Belegscan.
-- **Nur lesend.** Der Lumi-Connector kann keine Transaktionen hinzufügen oder bearbeiten. Hol dir bei ChatGPT Rat und setz ihn dann in der App um.
+- **Hinzufügen ja, bearbeiten nein.** Wenn du es erlaubst, kann ChatGPT Ausgaben, Budgets, Ziele und andere neue Einträge in Lumi anlegen. Zum Ändern oder Löschen öffnest du die App.
 - **Es ist kein Finanzberater.** ChatGPT ist großartig darin, Muster zu erkennen und Szenarien durchzuspielen, aber alles zu Steuern, Schulden oder Geldanlage solltest du mit einer qualifizierten Fachperson gegenchecken.
 - **Das Einkommen zählt.** Wenn du dein Einkommen nicht in Lumi erfasst, liegen Antworten zur Sparquote daneben. Der Connector weist die KI an, dich in diesem Fall nach deinem Einkommen zu fragen – beantworte das.
 
 ## FAQ
 
 **Ist es sicher, ChatGPT Zugriff auf mein Budget zu geben?**
-Mit dem Lumi-Connector bekommt ChatGPT Lesezugriff über die Standard-Anmeldung per OAuth und sieht weder dein Passwort noch deine Bankzugangsdaten. Es kann deine Daten nicht verändern. Was es liest, wird Teil des Chats – prüfe also deine Datenkontrollen in ChatGPT (zum Beispiel die Einstellungen zum Modelltraining), wenn dir das wichtig ist.
+Mit dem Lumi-Connector bekommt ChatGPT Zugriff über die Standard-Anmeldung per OAuth und sieht weder dein Passwort noch deine Bankzugangsdaten. Es kann deine Daten lesen und, wenn du es erlaubst, neue Einträge anlegen, aber bestehende weder bearbeiten noch löschen. Was es liest, wird Teil des Chats – prüfe also deine Datenkontrollen in ChatGPT (zum Beispiel die Einstellungen zum Modelltraining), wenn dir das wichtig ist.
 
 **Kann sich ChatGPT direkt mit meinem Bankkonto verbinden?**
 Nicht über Lumi – Lumi verbindet sich nicht mit Banken. ChatGPT sieht, was du in Lumi erfasst. Genau deshalb funktioniert es auch in jedem Land und mit jeder Bank.

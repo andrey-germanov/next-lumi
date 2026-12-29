@@ -3,12 +3,13 @@ title: "Claude mit deinem Budget verbinden: Schritt-für-Schritt-Anleitung für 
 seoTitle: "Claude mit deinem Budget verbinden (Anleitung 2026)"
 description: "Claude in einer Minute mit deinem Budget verbinden: per MCP-Connector von Lumi. Schritte für Claude im Web, Desktop, Mobil und Claude Code, plus Prompts."
 date: "2026-10-31"
+updated: "2026-12-29"
 author: "Lumi Team"
 image: "/images/blog/lumi-mcp-claude-chatgpt.png"
 tags: ["Claude", "Claude Connector", "MCP", "Budget mit KI", "persönliche Finanzen", "Claude für Budgetplanung"]
 ---
 
-Um Claude mit deinem Budget zu verbinden, fügst du Lumi in den Claude-Einstellungen als benutzerdefinierten Connector mit der URL `https://lumi.herman-apps.com/api/mcp` hinzu, meldest dich mit deinem Lumi-Konto an und erlaubst den Lesezugriff. Danach beantwortet Claude Fragen wie „Wo ist mein Geld letzten Monat hin?“ anhand deiner echten Transaktionen, Budgets und Sparziele. Die ganze Einrichtung dauert etwa eine Minute.
+Um Claude mit deinem Budget zu verbinden, fügst du Lumi in den Claude-Einstellungen als benutzerdefinierten Connector mit der URL `https://lumi.herman-apps.com/api/mcp` hinzu, meldest dich mit deinem Lumi-Konto an und erlaubst den Zugriff. Danach beantwortet Claude Fragen wie „Wo ist mein Geld letzten Monat hin?“ anhand deiner echten Transaktionen, Budgets und Sparziele und kann neue Einträge anlegen, wenn du es erlaubst. Die ganze Einrichtung dauert etwa eine Minute.
 
 Weiter unten: die genauen Schritte für Claude im Web und auf dem Desktop, wie das Ganze in die iPhone-App übernommen wird, der Einzeiler für Claude Code und die ersten Fragen, die sich lohnen.
 
@@ -47,10 +48,10 @@ Claude zeigt Lumi jetzt in deiner Connector-Liste mit einem **Verbinden**-Button
 
 1. Klick auf **Verbinden**. Eine Lumi-Seite öffnet sich.
 2. Melde dich mit demselben Konto an, das du in der Lumi-App nutzt.
-3. Du siehst, was Claude anfragt: **Lesezugriff auf deine Lumi-Finanzen**. Klick auf **Zulassen** (*Allow*).
+3. Du siehst, was Claude lesen kann, und ein Kontrollkästchen, mit dem Claude auch **neue Einträge anlegen** darf. Es ist standardmäßig aktiviert; deaktiviere es, wenn du nur Lesezugriff geben willst. Klick auf **Zulassen** (*Allow*).
 4. Du wirst zu Claude zurückgeleitet, und der Connector wird als verbunden angezeigt.
 
-Claude sieht dein Lumi-Passwort nie – es erhält ein Token, das nur über diesen Connector lesen kann und das du jederzeit kappen kannst, indem du den Connector entfernst.
+Claude sieht dein Lumi-Passwort nie – es erhält ein Token, das nur für diesen Connector gilt und das du jederzeit kappen kannst, indem du den Connector entfernst.
 
 ## Schritt 3: Im Chat aktivieren und fragen
 
@@ -58,7 +59,7 @@ Claude sieht dein Lumi-Passwort nie – es erhält ein Token, das nur über dies
 
 > Wie kann ich jeden Monat 15 % mehr sparen?
 
-Claude ruft die Tools von Lumi auf – du siehst Schritte wie „get financial overview“ und „get spending by category“ erscheinen – und antwortet dann mit einem Plan, der auf deinen Kategorien und Händlern basiert. Beim ersten Aufruf eines Tools fragt Claude eventuell nach deiner Freigabe; du kannst die Tools von Lumi dauerhaft erlauben, da sie nur lesen.
+Claude ruft die Tools von Lumi auf – du siehst Schritte wie „get financial overview“ und „get spending by category“ erscheinen – und antwortet dann mit einem Plan, der auf deinen Kategorien und Händlern basiert. Beim ersten Aufruf eines Tools fragt Claude eventuell nach deiner Freigabe; du kannst die Tools, die nur lesen, dauerhaft erlauben und die Freigabe für Tools behalten, die Einträge anlegen.
 
 <ArticleCTA />
 
@@ -86,12 +87,15 @@ Fang breit an und geh dann ins Detail – Claude kommt mit Nachfragen gut klar, 
 - „Welche meiner Budgets werde ich diesen Monat wahrscheinlich überschreiten?“
 - „Liege ich bei meinen Sparzielen im Plan? Was müsste ich ändern?“
 - „Erstelle mir ein realistisches Monatsbudget auf Basis dessen, was ich tatsächlich ausgebe.“
+- „Trag das Mittagessen von gestern ein: 14 Euro bei Green Fork.“
 
 Mehr Ideen: [35 KI-Prompts fürs Budget für Claude und ChatGPT](/blog/ai-prompts-for-budgeting).
 
 ## Fehlerbehebung
 
-**„The Lumi connector needs an active Lumi Pro subscription.“** Dein Lumi-Konto hat kein Premium. Führe in der App ein Upgrade durch und frag noch einmal – neu verbinden musst du nicht.
+**„This Lumi account has no synced data that the connector can read.“** Dein Lumi-Konto hat kein Premium. Führe in der App ein Upgrade durch und frag noch einmal – neu verbinden musst du nicht.
+
+**Claude sagt, dass Lumi nur mit Lesezugriff verbunden ist.** Du hast Lumi verbunden, bevor es neue Einträge gab, oder das Kontrollkästchen deaktiviert. Entferne Lumi in den Connector-Einstellungen von Claude, verbinde es neu und lass das Kontrollkästchen aktiviert.
 
 **„No synced transactions found.“** Öffne die Lumi-App, während du angemeldet bist, warte kurz auf die Synchronisierung und versuch es erneut. Achte darauf, dass du dich beim Connector mit demselben Konto angemeldet hast wie in der App.
 
@@ -106,7 +110,7 @@ Mehr Ideen: [35 KI-Prompts fürs Budget für Claude und ChatGPT](/blog/ai-prompt
 ## FAQ
 
 **Ist es sicher, Claude mit meinem Budget zu verbinden?**
-Der Connector ist rein lesend, nutzt die Standard-Anmeldung per OAuth, und jedes Token funktioniert nur für dein eigenes Konto. Claude kann deine Daten analysieren, aber nicht verändern. Denk daran, dass alles, was Claude liest, Teil des Chats wird und damit unter deine Claude-Datenschutzeinstellungen fällt.
+Der Connector nutzt die Standard-Anmeldung per OAuth, und jedes Token funktioniert nur für dein eigenes Konto. Claude kann deine Daten analysieren und, wenn du es erlaubst, neue Einträge anlegen. Bestehende kann es weder bearbeiten noch löschen. Denk daran, dass alles, was Claude liest, Teil des Chats wird und damit unter deine Claude-Datenschutzeinstellungen fällt.
 
 **Bekommt Claude Zugriff auf meine Bank?**
 Nein. Lumi verbindet sich überhaupt nicht mit Banken – deine Daten stammen aus dem, was du in Lumi erfasst (Apple-Pay-Auto-Import, Sprache, Belege, manuelle Einträge). Nur das sieht Claude.

@@ -8,6 +8,7 @@
 //   income       — incomes that are not savings-goal withdrawals
 //   savedToGoals — net money moved into savings goals
 //   net          — income − expenses (what was left, before goal transfers)
+import { DEFAULT_EXPENSE_CATEGORIES } from "@/lib/categories";
 import {
   amountIn,
   detectBaseCurrency,
@@ -40,7 +41,9 @@ export async function makeCtx(uid: string, currency?: string, timezone?: string)
     throw new Error(`Unknown timezone "${tz}". Use an IANA name like "Europe/Berlin".`);
   }
   const [data, rates] = await Promise.all([loadUserData(uid), getRates()]);
-  const base = (currency || detectBaseCurrency(data.txns)).toUpperCase();
+  // No transactions yet: the currency of an account is the best guess.
+  const detected = data.txns.length ? detectBaseCurrency(data.txns) : data.accounts.find((a) => !a.isArchived)?.currency ?? "USD";
+  const base = (currency || detected).toUpperCase();
   if (!rates[base]) throw new Error(`Unsupported currency "${base}".`);
   const convert = makeConverter(rates);
   const dayKey = (d: Date) => fmt.format(d);
@@ -326,7 +329,7 @@ function budgetApplies(b: Budget, year: number, month0: number, now: Date): bool
 
 export function budgetsForMonth(ctx: Ctx, month: string) {
   const [y, m] = month.split("-").map(Number);
-  const names = new Map<string, string>();
+  const names = new Map<string, string>(DEFAULT_EXPENSE_CATEGORIES.map((c) => [c.id, c.name]));
   for (const c of ctx.data.categories) names.set(c.id, c.name);
   const spent = new Map<string, number>(); // categoryId → in base
   for (const t of ctx.data.txns) {
@@ -366,6 +369,7 @@ export function savingsGoals(ctx: Ctx) {
       .filter((c) => recentMonths.has(ctx.dayKey(c.date).slice(0, 7)))
       .reduce((s, c) => s + c.amount, 0);
     return {
+      id: g.id,
       name: g.name,
       currency: g.currency,
       target: g.targetAmount,
@@ -383,7 +387,7 @@ export function savingsGoals(ctx: Ctx) {
 
 /** Per-account balance in the account's own currency, the way the app computes it. */
 export function accountBalances(ctx: Ctx) {
-  const { accounts, transfers, txns } = ctx.data;
+  const { accounts, transfers, txns, debts } = ctx.data;
   return accounts.map((a) => {
     let balance = a.initialBalance;
     for (const t of txns) {
@@ -395,7 +399,11 @@ export function accountBalances(ctx: Ctx) {
       if (tr.fromAccountId === a.id) balance -= tr.amount;
       if (tr.toAccountId === a.id) balance += tr.toAmount ?? tr.amount;
     }
+    for (const d of debts) {
+      for (const c of d.cash) if (c.accountId === a.id) balance += ctx.convert(c.amount, c.currency, a.currency);
+    }
     return {
+      id: a.id,
       account: a.name,
       currency: a.currency,
       balance: round(balance),
@@ -403,4 +411,27 @@ export function accountBalances(ctx: Ctx) {
       archived: a.isArchived,
     };
   });
+}
+
+/** Debts between the user and other people. They are not income or expenses. */
+export function debtsList(ctx: Ctx, includeClosed: boolean) {
+  const open = ctx.data.debts.filter((d) => d.status === "open");
+  const sum = (direction: "owe" | "owed") =>
+    round(open.filter((d) => d.direction === direction).reduce((s, d) => s + ctx.convert(d.remaining, d.currency, ctx.base), 0));
+  return {
+    userOwesTotal: sum("owe"),
+    owedToUserTotal: sum("owed"),
+    debts: (includeClosed ? ctx.data.debts : open).map((d) => ({
+      id: d.id,
+      direction: d.direction,
+      person: d.person,
+      amount: d.amount,
+      remaining: d.remaining,
+      currency: d.currency,
+      status: d.status,
+      created: d.createdAt ? ctx.dayKey(d.createdAt) : null,
+      dueDate: d.dueDate ? ctx.dayKey(d.dueDate) : null,
+      note: d.note,
+    })),
+  };
 }

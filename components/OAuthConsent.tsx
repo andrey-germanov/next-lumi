@@ -20,12 +20,12 @@ import { firebaseAuth, authErrorMessage } from "@/lib/firebase";
 
 const OAUTH_PARAMS = ["response_type", "client_id", "redirect_uri", "code_challenge", "code_challenge_method", "state", "scope", "resource"];
 
-type ClientInfo = { clientName: string; redirectHost: string };
+type ClientInfo = { clientName: string; redirectHost: string; asksForWrite: boolean };
 
 const SHARED = [
-  "Expenses and income, with categories, merchants and notes",
+  "Expenses and income, with categories, merchants, notes, tags, city and who added them",
   "Budgets, savings goals and recurring payments",
-  "Accounts and their balances",
+  "Accounts, their balances and debts",
 ];
 
 const errorCode = (err: unknown) =>
@@ -37,6 +37,7 @@ export default function OAuthConsent() {
   const [fatal, setFatal] = useState<string | null>(null);
   const [user, setUser] = useState<User | null | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
+  const [allowWrite, setAllowWrite] = useState(true);
   const [busy, setBusy] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -90,7 +91,7 @@ export default function OAuthConsent() {
       const res = await fetch("/api/oauth/authorize", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${idToken}` },
-        body: JSON.stringify({ ...params, decision }),
+        body: JSON.stringify({ ...params, decision, allowWrite: !!client?.asksForWrite && allowWrite }),
       });
       const body = await res.json().catch(() => ({}));
       if (res.ok && body.redirectTo) {
@@ -99,7 +100,7 @@ export default function OAuthConsent() {
       }
       setError(
         body.error === "premium_required"
-          ? "Connecting AI assistants is part of Lumi Pro. Upgrade in the Lumi app, then try connecting again."
+          ? "This account can't be connected. AI assistant access is included in Lumi Premium accounts only."
           : body.error_description ?? "Something went wrong. Please try again.",
       );
     });
@@ -171,20 +172,31 @@ export default function OAuthConsent() {
   return card(
     <>
       <p className="label" style={{ marginBottom: 10 }}>Connect an AI assistant</p>
-      {title(`${client.clientName} wants to read your Lumi finances`)}
+      {title(`${client.clientName} wants to use your Lumi finances`)}
       <p style={{ ...muted, marginBottom: 18 }}>
-        It will be able to see, but not change:
+        It will be able to see:
       </p>
       <ul style={{ display: "grid", gap: 8, marginBottom: 18, paddingLeft: 18, listStyle: "disc", ...muted, color: "#0A0A0A" }}>
         {SHARED.map((line) => <li key={line}>{line}</li>)}
       </ul>
+      {client.asksForWrite && (
+        <label style={{ display: "flex", gap: 10, alignItems: "flex-start", marginBottom: 18, cursor: "pointer", ...muted }}>
+          <input type="checkbox" checked={allowWrite} onChange={(e) => setAllowWrite(e.target.checked)}
+            style={{ width: 18, height: 18, marginTop: 2, flexShrink: 0, accentColor: "#6C63FF" }} />
+          <span>
+            <span style={{ color: "#0A0A0A", fontWeight: 600 }}>Also let it add new records</span>
+            <br />
+            Expenses, income, transfers, accounts, categories, budgets, goals, recurring payments and debts. It can&apos;t delete records.
+          </span>
+        </label>
+      )}
       <p style={{ ...muted, fontSize: 13, marginBottom: 24 }}>
         What you ask is processed by {client.clientName} under its own privacy terms. You can disconnect it at any time from {client.clientName}&apos;s connector settings.
       </p>
       <div style={{ display: "grid", gap: 10 }}>
         <button type="button" disabled={busy} onClick={() => decide("allow")} className="btn-violet w-full"
           style={{ fontSize: 15, padding: "13px 16px", opacity: busy ? 0.7 : 1 }}>
-          {busy ? "Connecting…" : "Allow read access"}
+          {busy ? "Connecting…" : client.asksForWrite && allowWrite ? "Allow access" : "Allow read access"}
         </button>
         <button type="button" disabled={busy} onClick={() => decide("deny")} style={secondaryButton}>
           Cancel

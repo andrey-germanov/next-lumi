@@ -1,20 +1,21 @@
 ---
 title: "Lumi MCP: Connect Your Budget to Claude, ChatGPT and Any AI Agent"
 seoTitle: "Lumi MCP: Connect Your Budget to Claude & ChatGPT"
-description: "Lumi's MCP server lets Claude, ChatGPT and other AI agents read your real spending, budgets and goals — read-only — and answer with your numbers."
+description: "Lumi's MCP server lets Claude, ChatGPT and other AI agents read your real spending, budgets and goals, answer with your numbers and add new records."
 date: "2026-10-31"
+updated: "2026-12-29"
 author: "Andrew, Founder of Lumi"
 image: "/images/blog/lumi-mcp-claude-chatgpt.png"
 tags: ["MCP", "personal finance MCP server", "Claude", "ChatGPT", "AI budgeting", "AI financial assistant"]
 ---
 
-Lumi now has an MCP server. In practice, that means you can connect Claude, ChatGPT or any other MCP-compatible AI agent to your Lumi data and ask questions like *"How can I save 15% more each month?"* — and the assistant answers from your actual expenses, income, budgets and savings goals instead of generic advice. Access is read-only, it works with one URL, and it's part of Lumi Premium.
+Lumi now has an MCP server. In practice, that means you can connect Claude, ChatGPT or any other MCP-compatible AI agent to your Lumi data and ask questions like *"How can I save 15% more each month?"* — and the assistant answers from your actual expenses, income, budgets and savings goals instead of generic advice. If you allow it, the assistant can also add new records for you: *"Add lunch, 14 euros, today."* It can't edit or delete what you already have. It works with one URL, and it's part of Lumi Premium.
 
 This page explains what the connector does, what the AI can and cannot see, how to set it up in each assistant, and the kinds of questions it's genuinely good at.
 
 ## What is the Lumi MCP server?
 
-The Lumi MCP server is a secure, read-only bridge between your Lumi account and AI assistants. It uses the [Model Context Protocol](#what-is-the-lumi-mcp-server) — the open standard that Claude, ChatGPT, Cursor, VS Code and many other AI tools use to plug into outside data. Once connected, the assistant can pull your spending summaries on demand while it answers you.
+The Lumi MCP server is a secure bridge between your Lumi account and AI assistants. It uses the [Model Context Protocol](#what-is-the-lumi-mcp-server) — the open standard that Claude, ChatGPT, Cursor, VS Code and many other AI tools use to plug into outside data. Once connected, the assistant can pull your spending summaries on demand while it answers you, and save new records when you ask for it.
 
 Without it, asking a chatbot about your budget means exporting a CSV, pasting numbers into the chat, and repeating that every month. With it, the assistant fetches what it needs itself, at the moment you ask.
 
@@ -43,7 +44,7 @@ Here's the kind of answer you get. Ask *"How can I save 15% more each month?"* a
 
 ## What data the AI can see
 
-The connector exposes eight read-only tools. The assistant decides which ones to call based on your question:
+Ten of the connector's tools only read data. The assistant decides which ones to call based on your question:
 
 | Tool | What it returns |
 |------|-----------------|
@@ -55,14 +56,32 @@ The connector exposes eight read-only tools. The assistant decides which ones to
 | Budgets and goals | Each budget's limit and progress, each savings goal's progress and required monthly amount |
 | Accounts | Your cards, cash and accounts with current balances |
 | Transactions | Individual transactions, filtered by date, category, text or amount |
+| Debts | Who owes you and whom you owe, the open part and the due date |
+| Categories | Your expense and income categories, built-in and custom |
 
 All amounts are converted into your main currency (or any currency you ask for), so multi-currency users get one consistent picture. Transfers into savings goals are counted as saving, not spending — so your "expenses" aren't inflated by money you set aside.
 
+## What the AI can add
+
+If you allow new records when you connect, the assistant can also save them to Lumi:
+
+- **Expenses and income**, up to 50 in one request. Paste a list from a trip and ask the assistant to log it.
+- **Recurring payments** such as rent, subscriptions or salary
+- **Transfers** between your own accounts
+- **Accounts, expense categories and monthly budgets**
+- **Savings goals**, plus money you put into them or take out
+- **Debts** and the payments on them
+
+Lumi checks every record before it saves it: the amount, the date, the currency, and that the account and category exist. If one record in a request has an error, nothing from that request is saved. If a transaction looks like one you already have, the assistant is told to ask you first.
+
+Most new records appear in the app right away. Transfers and debts appear after the next full sync, for example when you restart the app.
+
 ## What the AI cannot do
 
-- **It cannot change anything.** There are no write tools. The assistant can't add, edit or delete transactions, budgets or goals.
+- **It cannot edit or delete your records.** There are no tools for that. To correct or remove something, open the Lumi app.
+- **It cannot move real money.** A transfer or a debt payment in Lumi is only a record of what you already did.
 - **It cannot see your bank login.** Lumi never connects to your bank in the first place — see [why we built an expense tracker without a bank account](/blog/expense-tracker-without-bank-account).
-- **It cannot run in the background.** The assistant only reads your data when you ask it something in a chat. There's no monitoring and no automatic messages.
+- **It cannot run in the background.** The assistant works with your data only when you use it in a chat. There's no monitoring and no automatic messages.
 
 ## How to connect it
 
@@ -70,7 +89,7 @@ Setup takes about a minute in any assistant that supports remote MCP servers wit
 
 1. Add a custom connector (sometimes called an MCP server or app) and paste `https://lumi.herman-apps.com/api/mcp`.
 2. A Lumi sign-in page opens. Sign in with the same account you use in the Lumi app.
-3. Review the permission screen — read-only access to your Lumi finances — and tap **Allow**.
+3. Review the permission screen. It lists what the assistant can see and has a checkbox for adding new records, which is on by default. Clear it if you want read access only, then tap **Allow**.
 
 Assistant-specific guides:
 
@@ -101,7 +120,8 @@ It's also a fast way to sanity-check a decision before you make it: "Can I affor
 
 We designed the connector so it's safe to leave connected:
 
-- **Read-only by design.** Every tool is marked read-only; there is no code path that writes to your data.
+- **You choose the access.** Reading and adding are separate permissions. Without the second one, the connector can only read. No tool edits or deletes existing records.
+- **Limits on new records.** Each record is checked before it is saved, and one assistant can add at most 500 records per day.
 - **Standard OAuth sign-in.** The assistant never sees your Lumi password. It gets a short-lived access token (one hour) that only works for this connector, and tokens are stored hashed on our side.
 - **Only your data.** Each token is tied to your account; the server cannot return anyone else's records.
 - **Easy to disconnect.** Remove the Lumi connector in your assistant's settings and it can no longer reach your data.
@@ -111,13 +131,16 @@ One honest caveat: whatever the assistant reads becomes part of that chat, so it
 ## FAQ
 
 **Is there a Lumi MCP server for Claude and ChatGPT?**
-Yes. Lumi's MCP server lives at `https://lumi.herman-apps.com/api/mcp`. Add it as a custom connector in Claude, ChatGPT or any MCP-compatible client, sign in with your Lumi account and allow read-only access.
+Yes. Lumi's MCP server lives at `https://lumi.herman-apps.com/api/mcp`. Add it as a custom connector in Claude, ChatGPT or any MCP-compatible client, sign in with your Lumi account and allow access.
 
 **Can the AI change my transactions or budgets?**
-No. The connector only exposes read tools. It can summarize, filter and analyze your data, but it cannot create, edit or delete anything.
+It can add new ones if you allow it when you connect. It cannot edit or delete existing records. If you clear the checkbox for new records, it can only read.
+
+**I connected Lumi before. Why can't the assistant add records?**
+Older connections have read access only. Remove Lumi in your assistant's connector settings, connect it again and leave the checkbox for new records on.
 
 **Does it work on the free Lumi plan?**
-Not yet. The connector reads your synced cloud data, which is a Premium feature, so it requires Lumi Premium. If you connect without it, the assistant will tell you an upgrade is needed.
+Not yet. The connector reads your synced cloud data, which is a Premium feature, so it requires Lumi Premium. If you connect without it, the assistant will tell you that the connector is available to Premium accounts only.
 
 **Does the AI watch my spending in the background?**
 No. It reads your data only when you ask a question in a chat. Nothing runs on a schedule and the assistant never messages you on its own.

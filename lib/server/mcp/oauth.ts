@@ -16,7 +16,11 @@ import { FieldValue, Timestamp } from "firebase-admin/firestore";
 import { adminDb } from "../firebaseAdmin";
 import { SITE_URL } from "@/lib/constants";
 
-export const MCP_SCOPE = "finance.read";
+export const SCOPE_READ = "finance.read";
+/** Create new records. No tool changes or deletes existing ones. */
+export const SCOPE_WRITE = "finance.write";
+const SCOPES = [SCOPE_READ, SCOPE_WRITE];
+export const ALL_SCOPES = SCOPES.join(" ");
 export const MCP_RESOURCE = `${SITE_URL}/api/mcp`;
 export const RESOURCE_METADATA_URL = `${SITE_URL}/.well-known/oauth-protected-resource/api/mcp`;
 
@@ -47,6 +51,8 @@ export interface AccessGrant {
   grantId: string;
   scopes: string[];
   expiresAt: number;
+  /** When a create tool last wrote under this grant (ms), 0 if never. */
+  lastWriteAt: number;
 }
 
 const hash = (value: string) => createHash("sha256").update(value).digest("hex");
@@ -59,7 +65,7 @@ export function authorizationServerMetadata() {
     token_endpoint: `${SITE_URL}/api/oauth/token`,
     registration_endpoint: `${SITE_URL}/api/oauth/register`,
     revocation_endpoint: `${SITE_URL}/api/oauth/revoke`,
-    scopes_supported: [MCP_SCOPE],
+    scopes_supported: SCOPES,
     response_types_supported: ["code"],
     grant_types_supported: ["authorization_code", "refresh_token"],
     code_challenge_methods_supported: ["S256"],
@@ -72,7 +78,7 @@ export function protectedResourceMetadata() {
   return {
     resource: MCP_RESOURCE,
     authorization_servers: [SITE_URL],
-    scopes_supported: [MCP_SCOPE],
+    scopes_supported: SCOPES,
     bearer_methods_supported: ["header"],
     resource_name: "Lumi",
     resource_documentation: `${SITE_URL}/faq`,
@@ -124,7 +130,7 @@ export async function registerClient(body: Record<string, unknown>): Promise<Rec
     grant_types: ["authorization_code", "refresh_token"],
     response_types: ["code"],
     token_endpoint_auth_method: "none",
-    scope: MCP_SCOPE,
+    scope: ALL_SCOPES,
   };
 }
 
@@ -159,8 +165,8 @@ export async function validateAuthorizeRequest(params: AuthorizeParams): Promise
   if (params.codeChallengeMethod !== "S256" || !/^[A-Za-z0-9_-]{43,128}$/.test(params.codeChallenge)) {
     throw new OAuthError("invalid_request", "PKCE with S256 is required");
   }
-  if (params.scope && !params.scope.split(" ").every((s) => s === MCP_SCOPE)) {
-    throw new OAuthError("invalid_scope", `Only ${MCP_SCOPE} is supported`);
+  if (params.scope && !params.scope.split(" ").every((s) => SCOPES.includes(s))) {
+    throw new OAuthError("invalid_scope", `Supported scopes: ${ALL_SCOPES}`);
   }
   if (params.resource && params.resource.replace(/\/$/, "") !== MCP_RESOURCE) {
     throw new OAuthError("invalid_target", "Unknown resource");
@@ -168,8 +174,20 @@ export async function validateAuthorizeRequest(params: AuthorizeParams): Promise
   return client;
 }
 
-/** The user approved on the consent page — issue a one-time code. */
-export async function createAuthorizationCode(uid: string, params: AuthorizeParams, client: OAuthClient): Promise<string> {
+/** A client that names no scope asks for everything; the user still decides on the consent page. */
+export const asksForWrite = (params: AuthorizeParams): boolean => !params.scope || params.scope.split(" ").includes(SCOPE_WRITE);
+
+/**
+ * The user approved on the consent page — issue a one-time code. `allowWrite`
+ * is the user's own choice there; reading is always part of the approval.
+ */
+export async function createAuthorizationCode(
+  uid: string,
+  params: AuthorizeParams,
+  client: OAuthClient,
+  allowWrite: boolean,
+): Promise<string> {
+  const scopes = allowWrite && asksForWrite(params) ? SCOPES : [SCOPE_READ];
   const db = adminDb();
   const grantId = hash(`${uid}:${client.clientId}`).slice(0, 32);
   await db.collection("mcpGrants").doc(grantId).set(
@@ -177,7 +195,7 @@ export async function createAuthorizationCode(uid: string, params: AuthorizePara
       uid,
       clientId: client.clientId,
       clientName: client.clientName,
-      scopes: [MCP_SCOPE],
+      scopes,
       revoked: false,
       approvedAt: FieldValue.serverTimestamp(),
     },
@@ -191,6 +209,7 @@ export async function createAuthorizationCode(uid: string, params: AuthorizePara
     clientId: client.clientId,
     redirectUri: params.redirectUri,
     codeChallenge: params.codeChallenge,
+    scopes,
     expiresAt: Timestamp.fromMillis(Date.now() + CODE_TTL_MS),
   });
   return code;
@@ -198,17 +217,20 @@ export async function createAuthorizationCode(uid: string, params: AuthorizePara
 
 // ── Tokens ──────────────────────────────────────────────────────────────────
 
-async function issueTokens(uid: string, clientId: string, grantId: string) {
+/** Codes and tokens from before the write scope existed carry no scopes: read only. */
+const scopesOf = (data: Record<string, unknown>): string[] => (Array.isArray(data.scopes) ? data.scopes : [SCOPE_READ]);
+
+async function issueTokens(uid: string, clientId: string, grantId: string, scopes: string[]) {
   const db = adminDb();
   const access = token("la");
   const refresh = token("lr");
   const now = Date.now();
   const batch = db.batch();
   batch.set(db.collection("mcpOAuthTokens").doc(hash(access)), {
-    kind: "access", uid, clientId, grantId, expiresAt: Timestamp.fromMillis(now + ACCESS_TTL_MS),
+    kind: "access", uid, clientId, grantId, scopes, expiresAt: Timestamp.fromMillis(now + ACCESS_TTL_MS),
   });
   batch.set(db.collection("mcpOAuthTokens").doc(hash(refresh)), {
-    kind: "refresh", uid, clientId, grantId, expiresAt: Timestamp.fromMillis(now + REFRESH_TTL_MS),
+    kind: "refresh", uid, clientId, grantId, scopes, expiresAt: Timestamp.fromMillis(now + REFRESH_TTL_MS),
   });
   batch.update(db.collection("mcpGrants").doc(grantId), { lastTokenAt: FieldValue.serverTimestamp() });
   await batch.commit();
@@ -217,7 +239,7 @@ async function issueTokens(uid: string, clientId: string, grantId: string) {
     token_type: "Bearer",
     expires_in: ACCESS_TTL_MS / 1000,
     refresh_token: refresh,
-    scope: MCP_SCOPE,
+    scope: scopes.join(" "),
   };
 }
 
@@ -250,7 +272,7 @@ export async function exchangeToken(form: URLSearchParams) {
     if (data.redirectUri !== form.get("redirect_uri")) throw new OAuthError("invalid_grant", "redirect_uri mismatch");
     if (!pkceMatches(verifier, data.codeChallenge)) throw new OAuthError("invalid_grant", "PKCE verification failed");
     await assertGrantActive(data.grantId);
-    return issueTokens(data.uid, clientId, data.grantId);
+    return issueTokens(data.uid, clientId, data.grantId, scopesOf(data));
   }
 
   if (grantType === "refresh_token") {
@@ -264,7 +286,7 @@ export async function exchangeToken(form: URLSearchParams) {
     if (!data || data.expiresAt.toMillis() < Date.now()) throw new OAuthError("invalid_grant", "Refresh token is invalid or expired");
     if (clientId && data.clientId !== clientId) throw new OAuthError("invalid_grant", "Token was issued to another client");
     await assertGrantActive(data.grantId);
-    return issueTokens(data.uid, data.clientId, data.grantId);
+    return issueTokens(data.uid, data.clientId, data.grantId, scopesOf(data));
   }
 
   throw new OAuthError("unsupported_grant_type", "Use authorization_code or refresh_token");
@@ -284,5 +306,14 @@ export async function verifyAccessToken(value: string): Promise<AccessGrant | nu
   if (data.kind !== "access" || data.expiresAt.toMillis() < Date.now()) return null;
   const grant = await db.collection("mcpGrants").doc(data.grantId).get();
   if (!grant.exists || grant.data()!.revoked) return null;
-  return { uid: data.uid, clientId: data.clientId, grantId: data.grantId, scopes: [MCP_SCOPE], expiresAt: data.expiresAt.toMillis() };
+  // The grant holds the user's latest choice: a token from an earlier, wider approval must not outlive it.
+  const allowed = scopesOf(grant.data()!);
+  return {
+    uid: data.uid,
+    clientId: data.clientId,
+    grantId: data.grantId,
+    scopes: scopesOf(data).filter((s) => allowed.includes(s)),
+    expiresAt: data.expiresAt.toMillis(),
+    lastWriteAt: grant.data()!.lastWriteAt?.toMillis() ?? 0,
+  };
 }

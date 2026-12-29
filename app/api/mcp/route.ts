@@ -6,8 +6,9 @@ import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/
 import { AdminConfigError } from "@/lib/server/firebaseAdmin";
 import { HttpError } from "@/lib/server/http";
 import { isPremium } from "@/lib/server/premium";
-import { RESOURCE_METADATA_URL, MCP_SCOPE, verifyAccessToken } from "@/lib/server/mcp/oauth";
+import { ALL_SCOPES, RESOURCE_METADATA_URL, verifyAccessToken } from "@/lib/server/mcp/oauth";
 import { CORS_HEADERS, preflight } from "@/lib/server/mcp/http";
+import { dropStaleUserData } from "@/lib/server/mcp/data";
 import { createLumiMcpServer } from "@/lib/server/mcp/server";
 
 export const runtime = "nodejs";
@@ -17,7 +18,7 @@ export const maxDuration = 60;
 const MCP_CORS = { ...CORS_HEADERS, "Access-Control-Expose-Headers": "WWW-Authenticate, Mcp-Session-Id" };
 
 function unauthorized(error?: string): Response {
-  const params = [`resource_metadata="${RESOURCE_METADATA_URL}"`, `scope="${MCP_SCOPE}"`];
+  const params = [`resource_metadata="${RESOURCE_METADATA_URL}"`, `scope="${ALL_SCOPES}"`];
   if (error) params.push(`error="${error}"`);
   return Response.json(
     { error: error ?? "unauthorized" },
@@ -33,8 +34,9 @@ export async function POST(req: Request) {
     const grant = await verifyAccessToken(token);
     if (!grant) return unauthorized("invalid_token");
 
+    dropStaleUserData(grant.uid, grant.lastWriteAt);
     const premium = await isPremium(grant.uid);
-    const server = createLumiMcpServer(grant.uid, premium);
+    const server = createLumiMcpServer(grant, premium);
     const transport = new WebStandardStreamableHTTPServerTransport({
       sessionIdGenerator: undefined,
       enableJsonResponse: true,

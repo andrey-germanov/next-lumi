@@ -2,6 +2,7 @@
 title: "How to Use ChatGPT for Budgeting With Your Real Numbers"
 description: "Use ChatGPT for budgeting with your actual spending, not guesses. Pasting data vs. CSV uploads vs. a live MCP connector — compared, with setup steps."
 date: "2026-10-31"
+updated: "2026-12-29"
 author: "Lumi Team"
 image: "/images/blog/lumi-mcp-claude-chatgpt.png"
 tags: ["ChatGPT", "ChatGPT for budgeting", "MCP", "AI budgeting", "personal finance", "ChatGPT connector"]
@@ -39,7 +40,7 @@ https://lumi.herman-apps.com/api/mcp
 ```
 
 5. Choose **OAuth** as the authentication method and save. ChatGPT registers itself with Lumi automatically — you don't need a client ID or secret.
-6. A Lumi sign-in page opens. Sign in with your Lumi account and click **Allow** on the read-only permission screen.
+6. A Lumi sign-in page opens. Sign in with your Lumi account and click **Allow** on the permission screen. The checkbox there lets ChatGPT add new records; clear it if you want read access only.
 7. In a new chat, open the **+** menu, pick **Lumi** under your connectors (or developer mode tools), and ask your question.
 
 You need **Lumi Premium** ($4.99/month or $39.99/year) for the connector to return data, because it reads your synced cloud data.
@@ -75,14 +76,14 @@ If you already pay for one of them, use that one. If you're choosing, Claude's f
 ## Limits worth knowing
 
 - **ChatGPT doesn't do the logging.** It analyzes data that already exists. You still need a habit of capturing expenses — Lumi automates most of that with [Apple Pay auto-import](/blog/how-to-track-apple-pay-spending), voice and receipt scanning.
-- **Read-only.** The Lumi connector can't add or edit transactions. Ask ChatGPT for advice, then act in the app.
+- **It adds, but doesn't edit.** If you allow it, ChatGPT can add expenses, budgets, goals and other new records to Lumi. To change or delete a record, open the app.
 - **It isn't a financial advisor.** ChatGPT is great at spotting patterns and running scenarios, but double-check anything involving taxes, debt or investments with a qualified professional.
 - **Income matters.** If you don't log income in Lumi, savings-rate answers will be off. The connector tells the AI to ask you for your income in that case — answer it.
 
 ## FAQ
 
 **Is it safe to give ChatGPT access to my budget?**
-With the Lumi connector, ChatGPT gets read-only access through standard OAuth and never sees your password or bank credentials. It can't change your data. What it reads becomes part of the chat, so review your ChatGPT data controls (for example, model training settings) if that's a concern.
+With the Lumi connector, ChatGPT gets access through standard OAuth and never sees your password or bank credentials. It can read your data and, if you allow it, add new records, but it can't edit or delete existing ones. What it reads becomes part of the chat, so review your ChatGPT data controls (for example, model training settings) if that's a concern.
 
 **Can ChatGPT connect to my bank account directly?**
 Not through Lumi — Lumi doesn't connect to banks. ChatGPT sees what you track in Lumi. That's also why it works in any country and with any bank.

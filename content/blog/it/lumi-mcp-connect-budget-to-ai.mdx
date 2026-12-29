@@ -1,20 +1,21 @@
 ---
 title: "Lumi MCP: collega il tuo budget a Claude, ChatGPT e a qualsiasi agente IA"
 seoTitle: "Lumi MCP: collega il tuo budget a Claude e ChatGPT"
-description: "Il server MCP di Lumi permette a Claude, ChatGPT e altri agenti IA di leggere spese, budget e obiettivi reali, in sola lettura, e rispondere con i tuoi numeri."
+description: "Il server MCP di Lumi permette a Claude, ChatGPT e altri agenti IA di leggere spese, budget e obiettivi reali, rispondere con i tuoi numeri e aggiungere voci."
 date: "2026-10-31"
+updated: "2026-12-29"
 author: "Andrew, Founder of Lumi"
 image: "/images/blog/lumi-mcp-claude-chatgpt.png"
 tags: ["MCP", "server MCP finanza personale", "Claude", "ChatGPT", "budget con l'intelligenza artificiale", "assistente finanziario IA"]
 ---
 
-Lumi ora ha un server MCP per collegare il tuo budget all'intelligenza artificiale. In pratica, significa che puoi collegare Claude, ChatGPT o qualsiasi altro agente IA compatibile con MCP ai tuoi dati di Lumi e fare domande come *«Come posso risparmiare il 15% in più ogni mese?»*: l'assistente risponde partendo dalle tue spese, entrate, budget e obiettivi di risparmio reali, invece di darti consigli generici. L'accesso è in sola lettura, basta un solo URL ed è incluso in Lumi Premium.
+Lumi ora ha un server MCP per collegare il tuo budget all'intelligenza artificiale. In pratica, significa che puoi collegare Claude, ChatGPT o qualsiasi altro agente IA compatibile con MCP ai tuoi dati di Lumi e fare domande come *«Come posso risparmiare il 15% in più ogni mese?»*: l'assistente risponde partendo dalle tue spese, entrate, budget e obiettivi di risparmio reali, invece di darti consigli generici. Se lo consenti, l'assistente può anche aggiungere nuove voci: *«Aggiungi il pranzo, 14 euro, oggi»*. Non può modificare né eliminare quelle che hai già. Basta un solo URL ed è incluso in Lumi Premium.
 
 In questa pagina trovi cosa fa il connettore, cosa l'IA può e non può vedere, come configurarlo in ciascun assistente e il tipo di domande in cui dà davvero il meglio.
 
 ## Cos'è il server MCP di Lumi?
 
-Il server MCP di Lumi è un ponte sicuro e in sola lettura tra il tuo account Lumi e gli assistenti IA. Usa il [Model Context Protocol](#cosè-il-server-mcp-di-lumi), lo standard aperto con cui Claude, ChatGPT, Cursor, VS Code e molti altri strumenti di IA si collegano a dati esterni. Una volta collegato, l'assistente può recuperare i riepiloghi delle tue spese quando servono, mentre ti risponde.
+Il server MCP di Lumi è un ponte sicuro tra il tuo account Lumi e gli assistenti IA. Usa il [Model Context Protocol](#cosè-il-server-mcp-di-lumi), lo standard aperto con cui Claude, ChatGPT, Cursor, VS Code e molti altri strumenti di IA si collegano a dati esterni. Una volta collegato, l'assistente può recuperare i riepiloghi delle tue spese quando servono, mentre ti risponde, e salvare nuove voci quando glielo chiedi.
 
 Senza connettore, chiedere a un chatbot del tuo budget significa esportare un CSV, incollare i numeri nella chat e ripetere tutto ogni mese. Con il connettore, è l'assistente a recuperare da solo ciò che gli serve, nel momento in cui fai la domanda.
 
@@ -43,7 +44,7 @@ Ecco il tipo di risposta che ottieni. Chiedi *«Come posso risparmiare il 15% in
 
 ## Quali dati può vedere l'IA
 
-Il connettore mette a disposizione otto strumenti in sola lettura. È l'assistente a decidere quali usare in base alla tua domanda:
+Dieci strumenti del connettore leggono soltanto i dati. È l'assistente a decidere quali usare in base alla tua domanda:
 
 | Strumento | Cosa restituisce |
 |------|-----------------|
@@ -55,14 +56,32 @@ Il connettore mette a disposizione otto strumenti in sola lettura. È l'assisten
 | Budget e obiettivi | Limite e avanzamento di ogni budget, avanzamento e importo mensile necessario di ogni obiettivo di risparmio |
 | Conti | Le tue carte, i contanti e i conti con i saldi attuali |
 | Transazioni | Singole transazioni, filtrate per data, categoria, testo o importo |
+| Debiti | Chi ti deve dei soldi e a chi ne devi, la parte ancora aperta e la scadenza |
+| Categorie | Le tue categorie di spese ed entrate, predefinite e personalizzate |
 
 Tutti gli importi vengono convertiti nella tua valuta principale (o in qualsiasi valuta tu chieda), così chi usa più valute ottiene un quadro unico e coerente. I trasferimenti verso gli obiettivi di risparmio contano come risparmio, non come spesa, quindi le tue «uscite» non risultano gonfiate dai soldi che metti da parte.
 
+## Cosa l'IA può aggiungere
+
+Se consenti nuove voci al momento del collegamento, l'assistente può anche salvarle in Lumi:
+
+- **Spese ed entrate**, fino a 50 per richiesta. Incolla l'elenco di un viaggio e chiedigli di registrarlo.
+- **Pagamenti ricorrenti** come affitto, abbonamenti o stipendio
+- **Trasferimenti** tra i tuoi conti
+- **Conti, categorie di spesa e budget mensili**
+- **Obiettivi di risparmio**, con il denaro che versi o prelevi
+- **Debiti** e i relativi pagamenti
+
+Lumi controlla ogni voce prima di salvarla: l'importo, la data, la valuta e che il conto e la categoria esistano. Se una voce della richiesta contiene un errore, non viene salvato nulla di quella richiesta. Se una transazione somiglia a una che hai già, l'assistente riceve l'indicazione di chiedere prima a te.
+
+La maggior parte delle nuove voci compare subito nell'app. Trasferimenti e debiti compaiono dopo la successiva sincronizzazione completa, per esempio quando riavvii l'app.
+
 ## Cosa l'IA non può fare
 
-- **Non può modificare nulla.** Non esistono strumenti di scrittura. L'assistente non può aggiungere, modificare o eliminare transazioni, budget o obiettivi.
+- **Non può modificare né eliminare le tue voci.** Non esistono strumenti per farlo. Per correggere o rimuovere qualcosa, apri l'app Lumi.
+- **Non può spostare denaro reale.** Un trasferimento o il pagamento di un debito in Lumi registra soltanto ciò che hai già fatto.
 - **Non può vedere le credenziali della tua banca.** Lumi non si collega mai alla tua banca, per cominciare: leggi [perché abbiamo creato un'app per le spese senza conto bancario](/blog/expense-tracker-without-bank-account).
-- **Non può lavorare in background.** L'assistente legge i tuoi dati solo quando gli fai una domanda in chat. Nessun monitoraggio, nessun messaggio automatico.
+- **Non può lavorare in background.** L'assistente lavora con i tuoi dati solo quando lo usi in chat. Nessun monitoraggio, nessun messaggio automatico.
 
 ## Come collegarlo
 
@@ -70,7 +89,7 @@ La configurazione richiede circa un minuto in qualsiasi assistente che supporti 
 
 1. Aggiungi un connettore personalizzato (a volte chiamato server MCP o app) e incolla `https://lumi.herman-apps.com/api/mcp`.
 2. Si apre la pagina di accesso di Lumi. Accedi con lo stesso account che usi nell'app Lumi.
-3. Controlla la schermata dei permessi (accesso in sola lettura alle tue finanze di Lumi) e tocca **Consenti** (**Allow**).
+3. Controlla la schermata dei permessi. Mostra cosa può vedere l'assistente e contiene una casella per aggiungere nuove voci, attiva per impostazione predefinita. Disattivala se vuoi concedere solo la lettura, poi tocca **Consenti** (**Allow**).
 
 Guide per i singoli assistenti:
 
@@ -101,7 +120,8 @@ Il connettore è più utile se registri già le tue spese in Lumi, tramite [impo
 
 Abbiamo progettato il connettore in modo che sia sicuro lasciarlo collegato:
 
-- **In sola lettura per progettazione.** Ogni strumento è contrassegnato come di sola lettura; non esiste alcun percorso nel codice che scriva sui tuoi dati.
+- **Scegli tu l'accesso.** Leggere e aggiungere sono permessi separati. Senza il secondo, il connettore può solo leggere. Nessuno strumento modifica o elimina le voci esistenti.
+- **Limiti per le nuove voci.** Ogni voce viene controllata prima del salvataggio e un assistente può aggiungere al massimo 500 voci al giorno.
 - **Accesso OAuth standard.** L'assistente non vede mai la tua password di Lumi. Riceve un token di accesso a breve durata (un'ora) che funziona solo per questo connettore, e i token vengono conservati in forma hash sui nostri server.
 - **Solo i tuoi dati.** Ogni token è legato al tuo account; il server non può restituire i dati di nessun altro.
 - **Facile da scollegare.** Rimuovi il connettore Lumi nelle impostazioni del tuo assistente e non potrà più raggiungere i tuoi dati.
@@ -111,13 +131,16 @@ Una precisazione onesta: tutto ciò che l'assistente legge entra a far parte di 
 ## Domande frequenti
 
 **Esiste un server MCP di Lumi per Claude e ChatGPT?**
-Sì. Il server MCP di Lumi si trova all'indirizzo `https://lumi.herman-apps.com/api/mcp`. Aggiungilo come connettore personalizzato in Claude, ChatGPT o qualsiasi client compatibile con MCP, accedi con il tuo account Lumi e consenti l'accesso in sola lettura.
+Sì. Il server MCP di Lumi si trova all'indirizzo `https://lumi.herman-apps.com/api/mcp`. Aggiungilo come connettore personalizzato in Claude, ChatGPT o qualsiasi client compatibile con MCP, accedi con il tuo account Lumi e consenti l'accesso.
 
 **L'IA può modificare le mie transazioni o i miei budget?**
-No. Il connettore espone solo strumenti di lettura. Può riassumere, filtrare e analizzare i tuoi dati, ma non può creare, modificare o eliminare nulla.
+Può aggiungerne di nuovi, se lo consenti al momento del collegamento. Non può modificare né eliminare le voci esistenti. Se disattivi la casella per le nuove voci, può solo leggere.
+
+**Avevo già collegato Lumi. Perché l'assistente non può aggiungere voci?**
+I collegamenti precedenti hanno solo l'accesso in lettura. Rimuovi Lumi nelle impostazioni dei connettori del tuo assistente, ricollegalo e lascia attiva la casella per le nuove voci.
 
 **Funziona con il piano gratuito di Lumi?**
-Non ancora. Il connettore legge i tuoi dati sincronizzati nel cloud, che sono una funzione Premium, quindi richiede Lumi Premium. Se ti colleghi senza, l'assistente ti dirà che serve un upgrade.
+Non ancora. Il connettore legge i tuoi dati sincronizzati nel cloud, che sono una funzione Premium, quindi richiede Lumi Premium. Se ti colleghi senza, l'assistente ti dirà che il connettore è disponibile solo per gli account Premium.
 
 **L'IA tiene d'occhio le mie spese in background?**
 No. Legge i tuoi dati solo quando fai una domanda in chat. Niente viene eseguito in modo programmato e l'assistente non ti scrive mai di sua iniziativa.
