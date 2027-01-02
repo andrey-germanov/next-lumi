@@ -123,7 +123,7 @@ async function write<T>(env: WriteEnv, records: number, fn: (tx: Tx) => Promise<
 const LIMIT_MULTIPLIER: Record<string, number> = {
   IRR: 10_000, LBP: 10_000,
   VND: 100, IDR: 100, UZS: 100, KRW: 100, COP: 100, UGX: 100, TZS: 100, NGN: 100, ARS: 100, IQD: 100,
-  JPY: 10, INR: 10, RUB: 10, PKR: 10, BDT: 10, KES: 10, CLP: 10, HUF: 10, KZT: 10, AMD: 10, ISK: 10, RSD: 10, KGS: 10, ETB: 10,
+  JPY: 10, INR: 10, RUB: 10, PKR: 10, BDT: 10, LKR: 10, KES: 10, CLP: 10, HUF: 10, KZT: 10, AMD: 10, ISK: 10, RSD: 10, KGS: 10, ETB: 10,
 };
 const LIMIT_EXPENSE = 1_000_000;
 const LIMIT_INCOME = 10_000_000;

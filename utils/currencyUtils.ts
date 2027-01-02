@@ -38,6 +38,7 @@ export const CURRENCIES = {
   SAR: { symbol: '﷼', code: 'SAR', name: 'Saudi Riyal', country: 'Saudi Arabia' },
   PKR: { symbol: '₨', code: 'PKR', name: 'Pakistani Rupee', country: 'Pakistan' },
   BDT: { symbol: '৳', code: 'BDT', name: 'Bangladeshi Taka', country: 'Bangladesh' },
+  LKR: { symbol: 'Rs', code: 'LKR', name: 'Sri Lankan Rupee', country: 'Sri Lanka' },
   EGP: { symbol: '£', code: 'EGP', name: 'Egyptian Pound', country: 'Egypt' },
   NGN: { symbol: '₦', code: 'NGN', name: 'Nigerian Naira', country: 'Nigeria' },
   KES: { symbol: 'KSh', code: 'KES', name: 'Kenyan Shilling', country: 'Kenya' },
